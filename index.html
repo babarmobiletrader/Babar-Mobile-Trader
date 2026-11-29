@@ -4,11 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Babar Mobile Trader | Used iPhones & Wholesale Mobile Deals Pakistan</title>
 <meta name="description" content="Buy and sell used mobile phones, PTA-approved iPhones, Google Pixel and wholesale mobile deals across Pakistan. Contact Babar Mobile Trader.">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.babarmobiletrader.com/">
 <link rel="icon" href="https://babarmobiletrader.com/IMG_4176.jpg" type="image/jpeg">
 <link rel="shortcut icon" href="https://babarmobiletrader.com/IMG_4176.jpg" type="image/jpeg">
+
+<meta property="og:title" content="Babar Mobile Trader">
+<meta property="og:description" content="Used Mobile Phones, Trading and Commercial Import">
+<meta property="og:url" content="https://www.babarmobiletrader.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.babarmobiletrader.com/IMG_4176.jpg">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQZW5H0MXL"></script>
@@ -22,14 +30,21 @@ gtag('config', 'G-SQZW5H0MXL');
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f9ff;color:#102f60}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f9ff;
+ color:#102f60;
+}
+body.drawer-open{overflow:hidden}
 a{text-decoration:none}
+button,input{font:inherit}
 .wrap{width:94%;max-width:1200px;margin:auto}
 
-/* Header */
+/* Header and original logo */
 header.new-header{
  background:#fff;
- padding:18px 0;
+ padding:15px 0;
  border-bottom:3px solid #168bd2;
 }
 .header-logo{
@@ -43,7 +58,6 @@ header.new-header{
  width:108px;
  height:108px;
  flex-shrink:0;
- position:relative;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -74,7 +88,6 @@ header.new-header{
  color:#31577d;
  font-size:clamp(9px,1.8vw,14px);
  line-height:1.5;
- white-space:normal;
 }
 
 /* Navigation */
@@ -84,35 +97,183 @@ nav{background:#075bc5;color:white}
  align-items:center;
  justify-content:space-between;
  gap:12px;
- padding:13px 0;
- flex-wrap:wrap;
+ padding:12px 0;
 }
-nav a{
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-icon{
+ border:0;
+ background:transparent;
  color:white;
+ padding:9px 12px;
+ border-radius:8px;
+ cursor:pointer;
  font-weight:bold;
- font-size:14px;
- padding:8px;
+ font-size:15px;
 }
-nav a:hover{background:#087ff4;border-radius:5px}
+.nav-icon:hover{background:#087ff4}
 #search{
  padding:11px 15px;
  border:0;
  border-radius:22px;
- max-width:230px;
  width:100%;
+ max-width:300px;
+ outline:none;
+}
+
+/* Drawers */
+.drawer-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.48);
+ z-index:1000;
+ display:none;
+}
+.drawer-overlay.show{display:block}
+.side-drawer{
+ position:fixed;
+ top:0;
+ bottom:0;
+ left:0;
+ width:min(340px,88vw);
+ background:white;
+ z-index:1001;
+ transform:translateX(-105%);
+ transition:transform .25s ease;
+ overflow-y:auto;
+ padding:20px;
+ box-shadow:5px 0 25px #0002;
+}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #dbe6f5;
+ padding-bottom:14px;
+ margin-bottom:12px;
+}
+.drawer-head h3{margin:0;color:#075bc5}
+.close-drawer{
+ border:0;
+ background:#eef5ff;
+ color:#075bc5;
+ border-radius:8px;
+ padding:8px 12px;
+ cursor:pointer;
+ font-size:20px;
+}
+.menu-links a{
+ display:block;
+ padding:13px 10px;
+ color:#174477;
+ border-bottom:1px solid #edf2f8;
+ font-weight:bold;
+}
+.menu-links a:hover{background:#eef5ff;color:#075bc5}
+
+/* Cart drawer */
+.cart-drawer{
+ position:fixed;
+ top:0;
+ bottom:0;
+ right:0;
+ width:min(420px,94vw);
+ background:white;
+ z-index:1002;
+ transform:translateX(105%);
+ transition:transform .25s ease;
+ overflow-y:auto;
+ padding:20px;
+ box-shadow:-5px 0 25px #0002;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-item{
+ display:grid;
+ grid-template-columns:65px 1fr;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #e5edf7;
+}
+.cart-item img{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+ background:#f4f7fb;
+ border-radius:8px;
+}
+.cart-item h4{margin:0 0 5px;font-size:14px}
+.cart-item p{margin:3px 0;font-size:13px;color:#536b88}
+.cart-controls{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin-top:7px;
+}
+.cart-controls button{
+ border:1px solid #cbd9eb;
+ background:#f4f8ff;
+ color:#075bc5;
+ border-radius:5px;
+ padding:4px 9px;
+ cursor:pointer;
+}
+.cart-remove{
+ margin-left:auto;
+ color:#c62828!important;
+}
+.cart-total{
+ display:flex;
+ justify-content:space-between;
+ font-size:19px;
+ font-weight:bold;
+ padding:18px 0;
+ border-top:2px solid #dce8f7;
+ margin-top:15px;
+}
+.cart-action{
+ display:block;
+ width:100%;
+ text-align:center;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ margin:9px 0;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.email-order{background:#075bc5}
+.whatsapp-order{background:#0aab55}
+.cart-note{
+ font-size:12px;
+ line-height:1.6;
+ color:#667991;
+}
+.cart-count{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:20px;
+ height:20px;
+ padding:0 5px;
+ border-radius:20px;
+ background:#ffcf35;
+ color:#17345c;
+ font-size:12px;
+ margin-left:4px;
 }
 
 /* Hero */
 .hero{
  background:linear-gradient(120deg,#031c4c,#075bc5,#1596f0);
  color:white;
- padding:45px 0;
+ padding:42px 0;
 }
 .heroGrid{
  display:grid;
  grid-template-columns:1fr 1fr;
  align-items:center;
- gap:20px;
+ gap:25px;
 }
 .hero h1{
  font-size:clamp(38px,6vw,65px);
@@ -133,17 +294,16 @@ nav a:hover{background:#087ff4;border-radius:5px}
  font-weight:bold;
  margin:8px 6px 0 0;
 }
-.heroPhones{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:8px;
-}
+.btn-green{background:#13b85d;color:white}
 .heroPhones img{
- width:45%;
- height:230px;
+ display:block;
+ width:100%;
+ max-width:600px;
+ max-height:330px;
+ height:auto;
  object-fit:contain;
- filter:drop-shadow(0 8px 8px #00112c88);
+ margin:auto;
+ border-radius:12px;
 }
 
 /* Sections */
@@ -184,6 +344,7 @@ h2.sectionTitle{
  box-shadow:0 4px 15px #173f7210;
  display:flex;
  flex-direction:column;
+ min-width:0;
 }
 .product img{
  width:100%;
@@ -199,12 +360,21 @@ h2.sectionTitle{
  font-size:16px;
  margin:12px 0 5px;
 }
+.product h3 a{color:#163d70}
 .spec{font-size:13px;color:#64748b}
 .price{
  font-size:19px;
  font-weight:900;
  color:#075bc5;
  margin:12px 0;
+}
+.old-price{
+ display:block;
+ color:#888;
+ font-size:13px;
+ font-weight:normal;
+ text-decoration:line-through;
+ margin-bottom:4px;
 }
 .available{
  font-size:12px;
@@ -215,18 +385,22 @@ h2.sectionTitle{
  display:flex;
  gap:7px;
  margin-top:auto;
+ flex-wrap:wrap;
 }
-.buttons a{
+.buttons a,.buttons button{
  font-size:12px;
  text-align:center;
  padding:10px 6px;
+ border:0;
  border-radius:6px;
  background:#075bc5;
  color:white;
  flex:1;
  font-weight:bold;
+ cursor:pointer;
 }
-.buttons a:last-child{background:#0aab55}
+.buttons a.whatsapp{background:#0aab55}
+.buttons button.add-cart{background:#173f72}
 .features{
  display:grid;
  grid-template-columns:repeat(4,1fr);
@@ -246,8 +420,9 @@ h2.sectionTitle{
  padding:30px 15px;
  border-radius:12px;
 }
+.wholesale h2{margin-top:0}
 
-/* Explore Pages */
+/* Page directory */
 .page-directory{background:#eef5ff}
 .page-links{
  display:grid;
@@ -278,23 +453,12 @@ h2.sectionTitle{
  line-height:1.5;
 }
 
-/* Footer */
-footer{
- background:#031b40;
- color:white;
- padding:30px 0;
-}
-footer a{color:white}
-footer p{line-height:1.8}
-.small{font-size:12px;color:#c6d8f4}
-
-/* Wholesale Gallery */
+/* Wholesale gallery */
 .bmt-wholesale-gallery{
  max-width:1000px;
- margin:40px auto;
+ margin:25px auto;
  padding:16px;
  text-align:center;
- font-family:Arial,sans-serif;
 }
 .bmt-wholesale-gallery h2{
  color:#174a85;
@@ -324,6 +488,8 @@ footer p{line-height:1.8}
  font-size:16px;
  cursor:pointer;
 }
+
+/* Pagination */
 .pagination{
  display:flex;
  justify-content:center;
@@ -347,26 +513,42 @@ footer p{line-height:1.8}
  color:white;
 }
 .pagination button:disabled{
- opacity:0.4;
+ opacity:.4;
  cursor:not-allowed;
 }
+.status-message{
+ text-align:center;
+ color:#64748b;
+ padding:20px;
+}
 
-/* Mobile */
+/* Footer */
+footer{
+ background:#031b40;
+ color:white;
+ padding:30px 0;
+}
+footer a{color:white}
+footer p{line-height:1.8}
+.small{font-size:12px;color:#c6d8f4}
+
 @media(max-width:800px){
  .heroGrid{grid-template-columns:1fr}
- .heroPhones img{height:175px}
+ .heroPhones img{max-height:240px}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  .features{grid-template-columns:repeat(2,1fr)}
  .brands{grid-template-columns:repeat(2,1fr)}
  .page-links{grid-template-columns:repeat(2,minmax(0,1fr))}
- .navrow{justify-content:center}
- #search{max-width:100%}
  .header-logo{gap:9px}
  .logo-mark{width:85px;height:85px}
  .header-divider{height:65px}
 }
 @media(max-width:600px){
+ .navrow{flex-wrap:wrap}
+ #search{max-width:none;order:3;flex-basis:100%}
  .bmt-stock-slide{height:280px}
+ .hero{padding:30px 0}
+ .hero h1{font-size:42px}
 }
 @media(max-width:400px){
  .cards{gap:8px}
@@ -386,6 +568,7 @@ footer p{line-height:1.8}
 
 <body>
 
+<!-- Header: original BMT logo retained -->
 <header id="home" class="new-header">
  <div class="wrap">
   <div class="header-logo">
@@ -401,37 +584,95 @@ footer p{line-height:1.8}
  </div>
 </header>
 
+<!-- Main navigation -->
 <nav>
  <div class="wrap navrow">
-  <div>
-   <a href="#home">Home</a>
-   <a href="#brands">Mobiles</a>
-   <a href="#explore">Explore Pages</a>
-   <a href="#deals">PTA Deals</a>
-   <a href="wholesale.html">Wholesale Registration</a>
-   <a href="#about">About Us</a>
-   <a href="#contact">Contact</a>
+  <div class="nav-actions">
+   <button class="nav-icon" type="button" id="menuOpen">☰ Menu</button>
+   <button class="nav-icon" type="button" id="cartOpen">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+   </button>
   </div>
   <input id="search" type="search" placeholder="Search mobile model...">
  </div>
 </nav>
 
+<!-- Side menu -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<aside class="side-drawer" id="sideDrawer" aria-label="Main menu">
+ <div class="drawer-head">
+  <h3>BMT Menu</h3>
+  <button class="close-drawer" type="button" id="menuClose" aria-label="Close menu">×</button>
+ </div>
+ <div class="menu-links">
+  <a href="#home">Home</a>
+  <a href="#brands">Top Brands</a>
+  <a href="#explore">Explore Pages</a>
+  <a href="#mobiles">All Mobiles</a>
+  <a href="#" id="menuCartLink">Shopping Cart</a>
+  <a href="new-iphones-karachi.html">New iPhones</a>
+  <a href="used-iphones-karachi.html">Used iPhones</a>
+  <a href="samsung-phones-karachi.html">Samsung Phones</a>
+  <a href="google-pixel-karachi.html">Google Pixel</a>
+  <a href="mobile-accessories-karachi.html">Mobile Accessories</a>
+  <a href="mobile-prices-karachi.html">Mobile Prices</a>
+  <a href="jv-vs-non-pta-iphone-karachi.html">JV vs Non-PTA Guide</a>
+  <a href="wholesale.html">Wholesale Registration</a>
+  <a href="#deals">Why Choose BMT</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact Us</a>
+ </div>
+</aside>
+
+<!-- Shopping cart -->
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+ <div class="drawer-head">
+  <h3>Shopping Cart</h3>
+  <button class="close-drawer" type="button" id="cartClose" aria-label="Close cart">×</button>
+ </div>
+
+ <div id="cartItems">
+  <p class="status-message">Your cart is empty.</p>
+ </div>
+
+ <div class="cart-total">
+  <span>Total</span>
+  <span id="cartTotal">Rs. 0</span>
+ </div>
+
+ <button class="cart-action email-order" type="button" id="emailOrder">
+  Send Order by Email
+ </button>
+
+ <a class="cart-action whatsapp-order" id="cartWhatsApp"
+    href="https://wa.me/923122741845" target="_blank" rel="noopener">
+  Inquiry on WhatsApp
+ </a>
+
+ <p class="cart-note">
+  Email orders open a prepared email in your email app. You must press Send to submit the order. Automatic email delivery will require a secure email service connection.
+ </p>
+</aside>
+
+<!-- Hero -->
 <section class="hero">
  <div class="wrap heroGrid">
   <div>
    <h1>BMT<span>Premium Mobiles</span><span>Best Deals</span></h1>
    <p>Your trusted partner for premium smartphones, PTA-approved iPhones and wholesale mobile deals across Pakistan.</p>
-   <a class="btn" href="#mobiles">Explore Now</a>
-   <a class="btn" style="background:#13b85d;color:white" href="https://wa.me/923122741845">Contact on WhatsApp</a>
+   <a class="btn" href="#mobiles">Explore Mobiles</a>
+   <a class="btn btn-green" href="https://wa.me/923122741845" target="_blank" rel="noopener">Contact on WhatsApp</a>
   </div>
   <div class="heroPhones">
-   <img src="https://corporate.charter.com/static/52c1eac4707d3cae31057cff03d9459f/27792/AppleFoldable_Hero.jpg"
-    alt="Apple Foldable iPhone"
-    style="display:block;width:100%;max-width:1000px;height:auto;margin:0 auto;border-radius:12px;">
+   <img
+    src="https://corporate.charter.com/static/52c1eac4707d3cae31057cff03d9459f/27792/AppleFoldable_Hero.jpg"
+    alt="Featured mobile phone">
   </div>
  </div>
 </section>
 
+<!-- Brand filters -->
 <section id="brands">
  <div class="wrap">
   <h2 class="sectionTitle">Top Brands</h2>
@@ -452,31 +693,18 @@ footer p{line-height:1.8}
  </div>
 </section>
 
-<!-- Explore Pages -->
-<section id="explore" class="page-directory">
- <div class="wrap">
-  <h2 class="sectionTitle">Explore Babar Mobile Trader</h2>
-  <div class="page-links">
-   <a class="page-link" href="new-iphones-karachi.html">New iPhones<span>Explore new PTA-approved iPhone models</span></a>
-   <a class="page-link" href="used-iphones-karachi.html">Used iPhones<span>Browse used iPhones and available deals</span></a>
-   <a class="page-link" href="samsung-phones-karachi.html">Samsung Phones<span>Explore Samsung mobile phones</span></a>
-   <a class="page-link" href="google-pixel-karachi.html">Google Pixel<span>Browse Google Pixel phones</span></a>
-   <a class="page-link" href="mobile-accessories-karachi.html">Mobile Accessories<span>Explore mobile accessories</span></a>
-   <a class="page-link" href="mobile-prices-karachi.html">Mobile Prices<span>Check mobile price information</span></a>
-   <a class="page-link" href="jv-vs-non-pta-iphone-karachi.html">JV vs Non-PTA Guide<span>Understand JV, Non-PTA and PTA-approved iPhones</span></a>
-   <a class="page-link" href="wholesale.html">Wholesale Deals<span>Wholesale and business inquiries</span></a>
-  </div>
- </div>
-</section>
-
+<!-- Featured products -->
 <section id="mobiles">
  <div class="wrap">
   <h2 class="sectionTitle">Featured Mobiles</h2>
-  <div class="cards" id="productList"></div>
+  <div class="cards" id="productList">
+   <p class="status-message">Loading products...</p>
+  </div>
   <div id="pagination" class="pagination"></div>
  </div>
 </section>
 
+<!-- Why choose BMT -->
 <section id="deals">
  <div class="wrap">
   <h2 class="sectionTitle">Why Choose BMT?</h2>
@@ -489,14 +717,16 @@ footer p{line-height:1.8}
  </div>
 </section>
 
+<!-- Wholesale section -->
 <section id="wholesale">
  <div class="wrap wholesale">
   <h2>Wholesale & Importer Deals</h2>
   <p>Special mobile deals for shopkeepers and dealers across Pakistan.</p>
-  <a class="btn" href="wholesale.html">Ask for Wholesale Rates</a>
+  <a class="btn" href="wholesale.html">Wholesale Registration</a>
  </div>
 </section>
 
+<!-- Wholesale stock gallery -->
 <section class="bmt-wholesale-gallery">
  <h2>Wholesale Stock Gallery</h2>
  <p>Mobile Stock & Wholesale Trading</p>
@@ -510,36 +740,324 @@ footer p{line-height:1.8}
       alt="Mobile Wholesale Stock">
 
  <div class="bmt-gallery-controls">
-  <button type="button" id="bmt-prev">❮ پچھلی</button>
-  <button type="button" id="bmt-next">اگلی ❯</button>
+  <button type="button" id="bmt-prev">❮ Previous</button>
+  <button type="button" id="bmt-next">Next ❯</button>
  </div>
 </section>
 
+<!-- Explore pages -->
+<section id="explore" class="page-directory">
+ <div class="wrap">
+  <h2 class="sectionTitle">Explore Babar Mobile Trader</h2>
+  <div class="page-links">
+   <a class="page-link" href="new-iphones-karachi.html">
+    New iPhones
+    <span>Explore new PTA-approved iPhone models</span>
+   </a>
+   <a class="page-link" href="used-iphones-karachi.html">
+    Used iPhones
+    <span>Browse used iPhones and available deals</span>
+   </a>
+   <a class="page-link" href="samsung-phones-karachi.html">
+    Samsung Phones
+    <span>Explore Samsung mobile phones</span>
+   </a>
+   <a class="page-link" href="google-pixel-karachi.html">
+    Google Pixel
+    <span>Browse Google Pixel phones</span>
+   </a>
+   <a class="page-link" href="mobile-accessories-karachi.html">
+    Mobile Accessories
+    <span>Explore mobile accessories</span>
+   </a>
+   <a class="page-link" href="mobile-prices-karachi.html">
+    Mobile Prices
+    <span>Check mobile price information</span>
+   </a>
+   <a class="page-link" href="jv-vs-non-pta-iphone-karachi.html">
+    JV vs Non-PTA Guide
+    <span>Understand JV, Non-PTA and PTA-approved iPhones</span>
+   </a>
+   <a class="page-link" href="wholesale.html">
+    Wholesale Deals
+    <span>Wholesale and business inquiries</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- About -->
 <section id="about">
  <div class="wrap">
   <h2 class="sectionTitle">About Babar Mobile Trader</h2>
-  <p style="text-align:center;line-height:1.8">BMT offers mobile phone sales and purchase, PTA-approved iPhone deals and wholesale inquiries. Contact us to confirm stock, PTA status, colours and final prices before ordering.</p>
+  <p style="text-align:center;line-height:1.8">
+   BMT offers mobile phone sales and purchase, PTA-approved iPhone deals and wholesale inquiries.
+   Contact us to confirm stock, PTA status, colours and final prices before ordering.
+  </p>
  </div>
 </section>
 
+<!-- Footer -->
 <footer id="contact">
  <div class="wrap">
   <h2>BABAR MOBILE TRADER (BMT)</h2>
-  <p>📍 Office D10, Sareena Family Mobile Market, Sakhi Hasan, North Nazimabad, Karachi</p>
-  <p>💬 WhatsApp: <a href="https://wa.me/923122741845">03122741845</a></p>
-  <p>📞 Product inquiries & orders: <a href="https://wa.me/923122741845">0312-2741845</a></p>
-  <p class="small">Email: info@babarmobiletrader.com</p>
-  <p class="small">© 2026 BMT. All rights reserved.</p>
+  <p>Office D10, Sareena Family Mobile Market, Sakhi Hasan, North Nazimabad, Karachi</p>
+  <p>WhatsApp: <a href="https://wa.me/923122741845">0312-2741845</a></p>
+  <p>Email: <a href="mailto:info@babarmobiletrader.com">info@babarmobiletrader.com</a></p>
+  <p class="small">© 2026 Babar Mobile Trader. All rights reserved.</p>
  </div>
 </footer>
 
 <script>
-/* Wholesale Gallery */
+/* Drawer controls */
+const sideDrawer = document.getElementById("sideDrawer");
+const cartDrawer = document.getElementById("cartDrawer");
+const drawerOverlay = document.getElementById("drawerOverlay");
+
+function closeDrawers(){
+ sideDrawer.classList.remove("open");
+ cartDrawer.classList.remove("open");
+ drawerOverlay.classList.remove("show");
+ document.body.classList.remove("drawer-open");
+}
+
+function openMenu(){
+ closeDrawers();
+ sideDrawer.classList.add("open");
+ drawerOverlay.classList.add("show");
+ document.body.classList.add("drawer-open");
+}
+
+function openCart(){
+ closeDrawers();
+ cartDrawer.classList.add("open");
+ drawerOverlay.classList.add("show");
+ document.body.classList.add("drawer-open");
+ renderCart();
+}
+
+document.getElementById("menuOpen").addEventListener("click",openMenu);
+document.getElementById("cartOpen").addEventListener("click",openCart);
+document.getElementById("menuClose").addEventListener("click",closeDrawers);
+document.getElementById("cartClose").addEventListener("click",closeDrawers);
+drawerOverlay.addEventListener("click",closeDrawers);
+
+document.querySelectorAll(".menu-links a").forEach(link=>{
+ link.addEventListener("click",function(event){
+  if(this.id==="menuCartLink"){
+   event.preventDefault();
+   openCart();
+   return;
+  }
+  closeDrawers();
+ });
+});
+
+/* Shopping cart */
+let cartProducts = [];
+
+try{
+ const savedCart = localStorage.getItem("bmtShoppingCart");
+ if(savedCart) cartProducts = JSON.parse(savedCart);
+ if(!Array.isArray(cartProducts)) cartProducts = [];
+}catch(error){
+ cartProducts = [];
+}
+
+function saveCart(){
+ try{
+  localStorage.setItem("bmtShoppingCart",JSON.stringify(cartProducts));
+ }catch(error){
+  console.warn("Cart could not be saved on this device.");
+ }
+}
+
+function formatMoney(value){
+ return "Rs. "+Number(value || 0).toLocaleString("en-PK");
+}
+
+function updateCartCount(){
+ const count = cartProducts.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById("cartCount").textContent=count;
+}
+
+function renderCart(){
+ const container=document.getElementById("cartItems");
+ const totalElement=document.getElementById("cartTotal");
+
+ if(!cartProducts.length){
+  container.innerHTML='<p class="status-message">Your cart is empty.</p>';
+  totalElement.textContent="Rs. 0";
+  updateCartCount();
+  return;
+ }
+
+ let total=0;
+
+ container.innerHTML=cartProducts.map((item,index)=>{
+  const itemTotal=Number(item.price||0)*item.qty;
+  total+=itemTotal;
+
+  return `
+   <div class="cart-item">
+    <img src="${escapeHTML(item.img||"")}" alt="${escapeHTML(item.name)}"
+     onerror="this.style.display='none'">
+    <div>
+     <h4>${escapeHTML(item.name)}</h4>
+     <p>${escapeHTML(item.spec||"")}</p>
+     <p>${item.price ? formatMoney(item.price) : "Price on request"}</p>
+     <div class="cart-controls">
+      <button type="button" data-cart-action="minus" data-index="${index}">−</button>
+      <strong>${item.qty}</strong>
+      <button type="button" data-cart-action="plus" data-index="${index}">+</button>
+      <button type="button" class="cart-remove" data-cart-action="remove" data-index="${index}">Remove</button>
+     </div>
+    </div>
+   </div>
+  `;
+ }).join("");
+
+ totalElement.textContent=formatMoney(total);
+ updateCartCount();
+}
+
+document.getElementById("cartItems").addEventListener("click",function(event){
+ const button=event.target.closest("[data-cart-action]");
+ if(!button) return;
+
+ const index=Number(button.dataset.index);
+ const action=button.dataset.cartAction;
+ if(!cartProducts[index]) return;
+
+ if(action==="plus") cartProducts[index].qty++;
+ if(action==="minus"){
+  cartProducts[index].qty--;
+  if(cartProducts[index].qty<=0) cartProducts.splice(index,1);
+ }
+ if(action==="remove") cartProducts.splice(index,1);
+
+ saveCart();
+ renderCart();
+});
+
+/* Add products to cart */
+document.addEventListener("click",function(event){
+ const button=event.target.closest("[data-add-cart]");
+ if(!button) return;
+
+ const index=Number(button.dataset.addCart);
+ const product=products[index];
+ if(!product) return;
+
+ const existing=cartProducts.find(item=>item.name===product.name);
+
+ if(existing){
+  existing.qty++;
+ }else{
+  cartProducts.push({
+   name:product.name,
+   spec:product.spec||"",
+   price:Number(product.price)||0,
+   img:product.img||"",
+   qty:1
+  });
+ }
+
+ saveCart();
+ renderCart();
+ button.textContent="Added";
+ setTimeout(()=>button.textContent="Add to Cart",1000);
+});
+
+/* Email order: opens the customer's email app */
+document.getElementById("emailOrder").addEventListener("click",function(){
+ if(!cartProducts.length){
+  alert("Your cart is empty.");
+  return;
+ }
+
+ let total=0;
+ let lines=[
+  "Assalam-o-Alaikum Babar Mobile Trader,",
+  "",
+  "I would like to place an order for the following items:",
+  ""
+ ];
+
+ cartProducts.forEach((item,index)=>{
+  const amount=Number(item.price||0)*item.qty;
+  total+=amount;
+  lines.push(
+   (index+1)+". "+item.name+
+   " | "+item.spec+
+   " | Quantity: "+item.qty+
+   " | Unit Price: "+(item.price ? formatMoney(item.price) : "Please confirm")+
+   " | Amount: "+(item.price ? formatMoney(amount) : "Please confirm")
+  );
+ });
+
+ lines.push("");
+ lines.push("Total: "+formatMoney(total));
+ lines.push("");
+ lines.push("Please confirm availability and final prices.");
+ lines.push("");
+ lines.push("Customer Name:");
+ lines.push("Contact Number:");
+
+ const subject=encodeURIComponent("Mobile Order - Babar Mobile Trader");
+ const body=encodeURIComponent(lines.join("\n"));
+ window.location.href="mailto:info@babarmobiletrader.com?subject="+subject+"&body="+body;
+});
+
+/* WhatsApp cart inquiry */
+function updateCartWhatsApp(){
+ const link=document.getElementById("cartWhatsApp");
+ const lines=["Assalam-o-Alaikum BMT, I am interested in these mobiles:"];
+
+ cartProducts.forEach((item,index)=>{
+  lines.push(
+   (index+1)+". "+item.name+
+   " | "+item.spec+
+   " | Qty: "+item.qty+
+   " | Price: "+(item.price ? formatMoney(item.price) : "Please confirm")
+  );
+ });
+
+ if(cartProducts.length){
+  link.href="https://wa.me/923122741845?text="+encodeURIComponent(lines.join("\n"));
+ }else{
+  link.href="https://wa.me/923122741845";
+ }
+}
+
+/* Keep cart inquiry link current */
+const originalRenderCart=renderCart;
+renderCart=function(){
+ originalRenderCart();
+ updateCartWhatsApp();
+};
+
+/* Safe text output */
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[char];
+ });
+}
+
+/* Wholesale gallery */
 (function(){
  const gallery=document.querySelector(".bmt-wholesale-gallery");
- if(!gallery || gallery.dataset.ready) return;
- gallery.dataset.ready="true";
+ if(!gallery) return;
+
  const slides=gallery.querySelectorAll(".bmt-stock-slide");
+ if(!slides.length) return;
+
  let current=0;
 
  function showSlide(index){
@@ -554,82 +1072,119 @@ footer p{line-height:1.8}
  document.getElementById("bmt-next").addEventListener("click",function(){
   showSlide(current+1);
  });
- setInterval(function(){showSlide(current+1);},5000);
-})();
-</script>
 
-<script>
+ setInterval(function(){
+  showSlide(current+1);
+ },5000);
+})();
+
+/* Product data and product listing */
 const inquiryNumber="923122741845";
 let products=[];
-
-fetch("./products.json")
- .then(response=>{
-  if(!response.ok) throw new Error("Could not load products.json");
-  return response.json();
- })
- .then(data=>{
-  products=data;
-  renderProducts();
- })
- .catch(error=>{
-  console.error("Product data could not be loaded:",error);
-  document.getElementById("productList").innerHTML=
-   "<p>Products are temporarily unavailable. Please try again.</p>";
- });
-
 let activeBrand="All";
 let currentPage=1;
 const productsPerPage=10;
 
-function renderProducts(){
- const q=document.getElementById("search").value.toLowerCase();
+function normalizeBrand(value){
+ const brand=String(value||"").trim().toLowerCase();
 
- const shown=products.filter(p=>
-  (activeBrand==="All" || p.brand===activeBrand) &&
-  (p.name+" "+p.spec+" "+p.brand).toLowerCase().includes(q)
- );
+ if(brand==="iphone" || brand==="apple") return "Apple";
+ if(brand==="google pixel" || brand==="pixel") return "Google Pixel";
+
+ return brand;
+}
+
+function renderProducts(){
+ const list=document.getElementById("productList");
+ const searchValue=document.getElementById("search").value.trim().toLowerCase();
+
+ const shown=products.filter(product=>{
+  const brandMatch=
+   activeBrand==="All" ||
+   normalizeBrand(product.brand)===normalizeBrand(activeBrand);
+
+  const searchable=[
+   product.name,
+   product.spec,
+   product.brand,
+   product.condition,
+   product.pta,
+   product.description
+  ].join(" ").toLowerCase();
+
+  return brandMatch && searchable.includes(searchValue);
+ });
 
  const totalPages=Math.ceil(shown.length/productsPerPage);
-
- if(currentPage>totalPages){
-  currentPage=Math.max(1,totalPages);
- }
+ currentPage=Math.min(currentPage,Math.max(1,totalPages));
 
  const start=(currentPage-1)*productsPerPage;
  const pageProducts=shown.slice(start,start+productsPerPage);
 
- document.getElementById("productList").innerHTML=
-  pageProducts.map(p=>{
-   const price=p.price
-    ? "Rs. "+p.price.toLocaleString("en-PK")
-    : "Contact for price";
+ if(!pageProducts.length){
+  list.innerHTML='<p class="status-message">No mobiles found. Try another search.</p>';
+  document.getElementById("pagination").innerHTML="";
+  return;
+ }
 
-   const oldPrice=p.oldPrice
-    ? `<del style="display:block;color:#888;margin-bottom:4px;">Rs. ${Number(p.oldPrice).toLocaleString("en-PK")}</del>`
-    : "";
+ list.innerHTML=pageProducts.map(product=>{
+  const originalIndex=products.indexOf(product);
+  const price=Number(product.price)||0;
+  const oldPrice=Number(product.oldPrice)||0;
 
-   const message=encodeURIComponent(
-    "Assalam-o-Alaikum BMT, I am interested in "+
-    p.name+" "+p.spec+
-    ". Please confirm actual photos, stock, PTA status and final price."
-   );
+  const priceHTML=price
+   ? (oldPrice ? '<span class="old-price">'+formatMoney(oldPrice)+'</span>' : '')+
+     formatMoney(price)
+   : "Contact for price";
 
-   return `<article class="product">
-    <span class="stock">${p.stock}</span>
-    <img loading="lazy" src="${p.img}" alt="${p.name}"
+  const message=encodeURIComponent(
+   "Assalam-o-Alaikum BMT, I am interested in "+
+   product.name+" "+(product.spec||"")+
+   ". Please confirm availability, actual photos, PTA status and final price."
+  );
+
+  return `
+   <article class="product">
+    <span class="stock">${escapeHTML(product.stock||"Check availability")}</span>
+
+    <img loading="lazy"
+     src="${escapeHTML(product.img||"")}"
+     alt="${escapeHTML(product.name)}"
      onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <div style="display:none;background:#f1f6fd;padding:35px 5px;text-align:center;color:#60748e">Product image unavailable</div>
-    <h3><a href="phone.html?name=${encodeURIComponent(p.name)}" style="color:inherit;text-decoration:none">${p.name}</a></h3>
-    <div class="spec">${p.spec}</div>
-    <div class="price">${oldPrice}${price}</div>
-    <div class="available">${p.stock}</div>
-    <div class="buttons">
-     <a href="phone.html?name=${encodeURIComponent(p.name)}">View Details</a>
-     <a target="_blank" rel="noopener" href="https://wa.me/${inquiryNumber}?text=${message}">WhatsApp</a>
-    </div>
-   </article>`;
-  }).join("") || "<p>No mobiles found. Try another search.</p>";
 
+    <div style="display:none;background:#f1f6fd;padding:35px 5px;text-align:center;color:#60748e">
+     Product image unavailable
+    </div>
+
+    <h3>
+     <a href="phone.html?name=${encodeURIComponent(product.name)}">
+      ${escapeHTML(product.name)}
+     </a>
+    </h3>
+
+    <div class="spec">${escapeHTML(product.spec||"")}</div>
+    <div class="price">${priceHTML}</div>
+    <div class="available">
+     ${escapeHTML(product.condition||"")}
+     ${product.pta ? " | "+escapeHTML(product.pta) : ""}
+    </div>
+
+    <div class="buttons">
+     <a href="phone.html?name=${encodeURIComponent(product.name)}">View Details</a>
+     <a class="whatsapp" target="_blank" rel="noopener"
+      href="https://wa.me/${inquiryNumber}?text=${message}">Inquiry</a>
+     <button class="add-cart" type="button" data-add-cart="${originalIndex}">
+      Add to Cart
+     </button>
+    </div>
+   </article>
+  `;
+ }).join("");
+
+ renderPagination(totalPages);
+}
+
+function renderPagination(totalPages){
  const pagination=document.getElementById("pagination");
 
  if(totalPages<=1){
@@ -637,53 +1192,78 @@ function renderProducts(){
   return;
  }
 
- let pageButtons=`
+ let html=`
   <button ${currentPage===1?"disabled":""}
-   onclick="changePage(${currentPage-1})">Previous</button>
+   data-page="${currentPage-1}">Previous</button>
  `;
 
- for(let i=1;i<=totalPages;i++){
-  pageButtons+=`
-   <button class="${i===currentPage?"active":""}"
-    onclick="changePage(${i})">${i}</button>
+ for(let page=1;page<=totalPages;page++){
+  html+=`
+   <button class="${page===currentPage?"active":""}"
+    data-page="${page}">${page}</button>
   `;
  }
 
- pageButtons+=`
+ html+=`
   <button ${currentPage===totalPages?"disabled":""}
-   onclick="changePage(${currentPage+1})">Next</button>
+   data-page="${currentPage+1}">Next</button>
  `;
 
- pagination.innerHTML=pageButtons;
+ pagination.innerHTML=html;
 }
 
-function changePage(page){
- currentPage=page;
+document.getElementById("pagination").addEventListener("click",function(event){
+ const button=event.target.closest("[data-page]");
+ if(!button || button.disabled) return;
+
+ currentPage=Number(button.dataset.page);
  renderProducts();
+
  document.getElementById("mobiles").scrollIntoView({
   behavior:"smooth"
  });
-}
+});
 
 document.querySelectorAll(".brandBtn").forEach(button=>{
- button.addEventListener("click",()=>{
-  activeBrand=button.dataset.brand;
+ button.addEventListener("click",function(){
+  activeBrand=this.dataset.brand;
   currentPage=1;
-  document.querySelectorAll(".brandBtn").forEach(b=>
-   b.classList.toggle("active",b===button)
-  );
+
+  document.querySelectorAll(".brandBtn").forEach(item=>{
+   item.classList.toggle("active",item===this);
+  });
+
   renderProducts();
+  document.getElementById("mobiles").scrollIntoView({behavior:"smooth"});
  });
 });
 
-document.getElementById("search").addEventListener("input",()=>{
+document.getElementById("search").addEventListener("input",function(){
  currentPage=1;
  renderProducts();
 });
 
-renderProducts();
+fetch("./products.json")
+ .then(response=>{
+  if(!response.ok) throw new Error("Could not load products.json");
+  return response.json();
+ })
+ .then(data=>{
+  if(!Array.isArray(data)) throw new Error("Invalid products data");
+  products=data;
+  renderProducts();
+ })
+ .catch(error=>{
+  console.error("Product data could not be loaded:",error);
+  document.getElementById("productList").innerHTML=
+   '<p class="status-message">Products are temporarily unavailable. Please try again later.</p>';
+ });
+
+updateCartCount();
+renderCart();
 </script>
 
+<!-- Existing Supabase connection -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
