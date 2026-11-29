@@ -6,6 +6,10 @@
 
 create extension if not exists pgcrypto;
 
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
 create table if not exists public.manager_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'editor' check (role in ('owner','editor')),
@@ -127,36 +131,41 @@ create index if not exists orders_status_created_idx on public.orders(status, cr
 create index if not exists inquiries_status_created_idx on public.customer_inquiries(status, created_at desc);
 create index if not exists order_items_order_id_idx on public.order_items(order_id);
 
-create or replace function public.bmt_is_manager()
+create or replace function private.bmt_is_manager()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1 from public.manager_users
-    where user_id = auth.uid() and is_active = true
+    where user_id = (select auth.uid()) and is_active = true
   );
 $$;
 
-create or replace function public.bmt_is_owner()
+create or replace function private.bmt_is_owner()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1 from public.manager_users
-    where user_id = auth.uid() and role = 'owner' and is_active = true
+    where user_id = (select auth.uid()) and role = 'owner' and is_active = true
   );
 $$;
+
+revoke all on function private.bmt_is_manager() from public, anon;
+revoke all on function private.bmt_is_owner() from public, anon;
+grant execute on function private.bmt_is_manager() to authenticated;
+grant execute on function private.bmt_is_owner() to authenticated;
 
 create or replace function public.bmt_set_updated_at()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -186,7 +195,7 @@ alter table public.manager_audit_log enable row level security;
 
 drop policy if exists "Managers can view their own access" on public.manager_users;
 create policy "Managers can view their own access" on public.manager_users
-for select to authenticated using (user_id = auth.uid() or public.bmt_is_owner());
+for select to authenticated using (user_id = (select auth.uid()) or (select private.bmt_is_owner()));
 
 drop policy if exists "Owners can manage manager access" on public.manager_users;
 create policy "Owners can manage manager access" on public.manager_users
@@ -194,7 +203,7 @@ for all to authenticated using (public.bmt_is_owner()) with check (public.bmt_is
 
 drop policy if exists "Managers manage categories" on public.categories;
 create policy "Managers manage categories" on public.categories
-for all to authenticated using (public.bmt_is_manager()) with check (public.bmt_is_manager());
+for all to authenticated using ((select private.bmt_is_manager())) with check (public.bmt_is_manager());
 
 drop policy if exists "Managers manage products" on public.products;
 create policy "Managers manage products" on public.products
@@ -226,9 +235,13 @@ for select to authenticated using (public.bmt_is_owner());
 
 drop policy if exists "Managers add audit entries" on public.manager_audit_log;
 create policy "Managers add audit entries" on public.manager_audit_log
-for insert to authenticated with check (public.bmt_is_manager() and actor_user_id = auth.uid());
+for insert to authenticated with check (public.bmt_is_manager() and actor_user_id = (select auth.uid()));
 
 insert into public.site_settings (id) values (1) on conflict (id) do nothing;
+
+grant select, insert, update, delete on public.manager_users, public.categories, public.products, public.orders, public.order_items, public.customer_inquiries, public.homepage_banners, public.site_settings to authenticated;
+grant select, insert on public.manager_audit_log to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
 
 -- Public website access is intentionally not enabled here yet.
 -- We will add narrowly scoped public read/insert policies after the manager
