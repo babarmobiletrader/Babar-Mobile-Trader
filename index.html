@@ -1,158 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<style>
-.bmt-hero {
-  background: linear-gradient(135deg, #0b1f42, #174a85);
-  color: white;
-  padding: 32px 18px;
-  border-radius: 0 0 22px 22px;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-.bmt-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-.bmt-logo {
-  background: white;
-  color: #174a85;
-  border-radius: 12px;
-  padding: 13px 9px;
-  font-weight: 800;
-  font-size: 23px;
-}
-.bmt-brand-name {
-  text-align: left;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-.bmt-tagline {
-  font-size: 11px;
-  color: #d7e7ff;
-  margin-top: 5px;
-}
-.bmt-hero h1 {
-  font-size: clamp(27px, 6vw, 42px);
-  margin: 15px 0 10px;
-}
-.bmt-hero p {
-  color: #e0eaff;
-  line-height: 1.7;
-}
-.bmt-phones {
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  gap: 12px;
-  margin: 28px auto;
-}
-.bmt-phone {
-  width: 27%;
-  max-width: 125px;
-  height: 165px;
-  border: 4px solid #d9e2ef;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #f8fbff, #8ca9ce);
-  box-shadow: 0 10px 25px #06152b88;
-  position: relative;
-}
-.bmt-phone:nth-child(2) {
-  height: 190px;
-  background: linear-gradient(145deg, #b8d9ff, #174a85);
-}
-.bmt-phone:nth-child(3) {
-  background: linear-gradient(145deg, #e6e9ee, #555e6b);
-}
-.bmt-camera {
-  position: absolute;
-  top: 12px;
-  left: 10px;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: #26354c;
-  border: 2px solid #9eb1ca;
-}
-.bmt-camera:before,
-.bmt-camera:after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #111b2b;
-  border: 2px solid #8b9cb3;
-}
-.bmt-camera:before { top: 3px; left: 3px; }
-.bmt-camera:after { bottom: 3px; right: 3px; }
-.bmt-button {
-  display: inline-block;
-  background: white;
-  color: #123d70;
-  padding: 13px 23px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: 800;
-  margin-top: 10px;
-}
-.bmt-menu {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  margin-top: 22px;
-  display: block;
-} .pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 25px 0;
-}
-
-.pagination button {
-  border: 1px solid #075bc5;
-  background: white;
-  color: #075bc5;
-  padding: 10px 14px;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.pagination button.active,
-.pagination button:hover {
-  background: #075bc5;
-  color: white;
-}
-
-.pagination button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-} 
-</style>
-
 <head>
- <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQZW5H0MXL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-SQZW5H0MXL');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Babar Mobile Trader | Used iPhones & Wholesale Mobile Deals Pakistan</title>
 <meta name="description" content="Buy and sell used mobile phones, PTA-approved iPhones, Google Pixel and wholesale mobile deals across Pakistan. Contact Babar Mobile Trader.">
 <meta name="robots" content="index, follow">
-  <link rel="icon" href="https://babarmobiletrader.com/IMG_4176.jpg" type="image/jpeg">
+<link rel="icon" href="https://babarmobiletrader.com/IMG_4176.jpg" type="image/jpeg">
 <link rel="shortcut icon" href="https://babarmobiletrader.com/IMG_4176.jpg" type="image/jpeg">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQZW5H0MXL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SQZW5H0MXL');
+</script>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -160,7 +26,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#f5f9ff;color:#102f60}
 a{text-decoration:none}
 .wrap{width:94%;max-width:1200px;margin:auto}
 
-/* New BMT Header */
+/* Header */
 header.new-header{
  background:#fff;
  padding:18px 0;
@@ -183,10 +49,10 @@ header.new-header{
  justify-content:center;
 }
 .logo-mark img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
 }
 .header-divider{
  width:2px;
@@ -210,58 +76,298 @@ header.new-header{
  line-height:1.5;
  white-space:normal;
 }
+
+/* Navigation */
 nav{background:#075bc5;color:white}
-.navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;flex-wrap:wrap}
-nav a{color:white;font-weight:bold;font-size:14px;padding:8px}
+.navrow{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:13px 0;
+ flex-wrap:wrap;
+}
+nav a{
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+ padding:8px;
+}
 nav a:hover{background:#087ff4;border-radius:5px}
-#search{padding:11px 15px;border:0;border-radius:22px;max-width:230px;width:100%}
+#search{
+ padding:11px 15px;
+ border:0;
+ border-radius:22px;
+ max-width:230px;
+ width:100%;
+}
 
-.hero{background:linear-gradient(120deg,#031c4c,#075bc5,#1596f0);color:white;padding:45px 0}
-.heroGrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
-.hero h1{font-size:clamp(38px,6vw,65px);line-height:1;margin:0}
-.hero h1 span{display:block;color:#21d0ff}
+/* Hero */
+.hero{
+ background:linear-gradient(120deg,#031c4c,#075bc5,#1596f0);
+ color:white;
+ padding:45px 0;
+}
+.heroGrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:20px;
+}
+.hero h1{
+ font-size:clamp(38px,6vw,65px);
+ line-height:1;
+ margin:0;
+}
+.hero h1 span{
+ display:block;
+ color:#21d0ff;
+}
 .hero p{line-height:1.7}
-.btn{display:inline-block;padding:12px 20px;background:#fff;color:#075bc5;border-radius:24px;font-weight:bold;margin:8px 6px 0 0}
-.heroPhones{display:flex;align-items:center;justify-content:center;gap:8px}
-.heroPhones img{width:45%;height:230px;object-fit:contain;filter:drop-shadow(0 8px 8px #00112c88)}
+.btn{
+ display:inline-block;
+ padding:12px 20px;
+ background:#fff;
+ color:#075bc5;
+ border-radius:24px;
+ font-weight:bold;
+ margin:8px 6px 0 0;
+}
+.heroPhones{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+}
+.heroPhones img{
+ width:45%;
+ height:230px;
+ object-fit:contain;
+ filter:drop-shadow(0 8px 8px #00112c88);
+}
 
+/* Sections */
 section{padding:36px 0}
-h2.sectionTitle{text-align:center;margin:0 0 24px;color:#073577}
-.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.brandBtn{border:1px solid #c9dcf5;background:white;color:#075bc5;padding:15px 5px;border-radius:9px;font-weight:bold;cursor:pointer}
-.brandBtn.active,.brandBtn:hover{background:#075bc5;color:white}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.product{background:white;border:1px solid #e0eafa;border-radius:12px;padding:14px;box-shadow:0 4px 15px #173f7210;display:flex;flex-direction:column}
-.product img{width:100%;height:190px;object-fit:contain}
-.stock{font-size:11px;color:#087d42;font-weight:bold}
-.product h3{font-size:16px;margin:12px 0 5px}
+h2.sectionTitle{
+ text-align:center;
+ margin:0 0 24px;
+ color:#073577;
+}
+.brands{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+.brandBtn{
+ border:1px solid #c9dcf5;
+ background:white;
+ color:#075bc5;
+ padding:15px 5px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.brandBtn.active,.brandBtn:hover{
+ background:#075bc5;
+ color:white;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.product{
+ background:white;
+ border:1px solid #e0eafa;
+ border-radius:12px;
+ padding:14px;
+ box-shadow:0 4px 15px #173f7210;
+ display:flex;
+ flex-direction:column;
+}
+.product img{
+ width:100%;
+ height:190px;
+ object-fit:contain;
+}
+.stock{
+ font-size:11px;
+ color:#087d42;
+ font-weight:bold;
+}
+.product h3{
+ font-size:16px;
+ margin:12px 0 5px;
+}
 .spec{font-size:13px;color:#64748b}
-.price{font-size:19px;font-weight:900;color:#075bc5;margin:12px 0}
-.available{font-size:12px;color:#65748a;margin-bottom:12px}
-.buttons{display:flex;gap:7px;margin-top:auto}
-.buttons a{font-size:12px;text-align:center;padding:10px 6px;border-radius:6px;background:#075bc5;color:white;flex:1;font-weight:bold}
+.price{
+ font-size:19px;
+ font-weight:900;
+ color:#075bc5;
+ margin:12px 0;
+}
+.available{
+ font-size:12px;
+ color:#65748a;
+ margin-bottom:12px;
+}
+.buttons{
+ display:flex;
+ gap:7px;
+ margin-top:auto;
+}
+.buttons a{
+ font-size:12px;
+ text-align:center;
+ padding:10px 6px;
+ border-radius:6px;
+ background:#075bc5;
+ color:white;
+ flex:1;
+ font-weight:bold;
+}
 .buttons a:last-child{background:#0aab55}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.feature{background:white;padding:22px 10px;text-align:center;border-radius:10px;font-weight:bold}
-.wholesale{background:#075bc5;color:white;text-align:center;padding:30px 15px;border-radius:12px}
-footer{background:#031b40;color:white;padding:30px 0}
+.features{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+.feature{
+ background:white;
+ padding:22px 10px;
+ text-align:center;
+ border-radius:10px;
+ font-weight:bold;
+}
+.wholesale{
+ background:#075bc5;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ border-radius:12px;
+}
+
+/* Explore Pages */
+.page-directory{background:#eef5ff}
+.page-links{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+.page-link{
+ display:block;
+ background:#fff;
+ border:1px solid #d7e5f8;
+ border-radius:12px;
+ padding:18px 14px;
+ color:#075bc5;
+ font-weight:800;
+ box-shadow:0 4px 14px #173f7210;
+ transition:transform .2s,box-shadow .2s;
+}
+.page-link:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 20px #173f7220;
+}
+.page-link span{
+ display:block;
+ color:#64748b;
+ font-size:12px;
+ font-weight:normal;
+ margin-top:7px;
+ line-height:1.5;
+}
+
+/* Footer */
+footer{
+ background:#031b40;
+ color:white;
+ padding:30px 0;
+}
 footer a{color:white}
 footer p{line-height:1.8}
 .small{font-size:12px;color:#c6d8f4}
 
+/* Wholesale Gallery */
+.bmt-wholesale-gallery{
+ max-width:1000px;
+ margin:40px auto;
+ padding:16px;
+ text-align:center;
+ font-family:Arial,sans-serif;
+}
+.bmt-wholesale-gallery h2{
+ color:#174a85;
+ font-size:28px;
+}
+.bmt-stock-slide{
+ display:none;
+ width:100%;
+ height:380px;
+ object-fit:contain;
+ background:#f1f5fa;
+ border-radius:14px;
+}
+.bmt-stock-slide.active{display:block}
+.bmt-gallery-controls{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ margin-top:14px;
+}
+.bmt-gallery-controls button{
+ background:#174a85;
+ color:white;
+ border:none;
+ border-radius:8px;
+ padding:12px 22px;
+ font-size:16px;
+ cursor:pointer;
+}
+.pagination{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:25px 0;
+}
+.pagination button{
+ border:1px solid #075bc5;
+ background:white;
+ color:#075bc5;
+ padding:10px 14px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.pagination button.active,
+.pagination button:hover{
+ background:#075bc5;
+ color:white;
+}
+.pagination button:disabled{
+ opacity:0.4;
+ cursor:not-allowed;
+}
+
+/* Mobile */
 @media(max-width:800px){
  .heroGrid{grid-template-columns:1fr}
  .heroPhones img{height:175px}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  .features{grid-template-columns:repeat(2,1fr)}
  .brands{grid-template-columns:repeat(2,1fr)}
+ .page-links{grid-template-columns:repeat(2,minmax(0,1fr))}
  .navrow{justify-content:center}
  #search{max-width:100%}
  .header-logo{gap:9px}
  .logo-mark{width:85px;height:85px}
  .header-divider{height:65px}
 }
-
+@media(max-width:600px){
+ .bmt-stock-slide{height:280px}
+}
 @media(max-width:400px){
  .cards{gap:8px}
  .product{padding:9px}
@@ -272,25 +378,27 @@ footer p{line-height:1.8}
  .header-divider{height:55px}
  .header-text h2{font-size:15px}
  .header-text p{font-size:9px;margin-top:5px}
+ .page-links{gap:9px}
+ .page-link{padding:14px 10px;font-size:14px}
 }
 </style>
 </head>
 
 <body>
+
 <header id="home" class="new-header">
  <div class="wrap">
   <div class="header-logo">
-  <div class="logo-mark">
+   <div class="logo-mark">
     <img src="/IMG_4176.jpg" alt="Babar Mobile Trader Logo">
-  </div>
-
-  <div class="header-divider"></div>
-
-  <div class="header-text">
+   </div>
+   <div class="header-divider"></div>
+   <div class="header-text">
     <h2>BABAR MOBILE TRADER</h2>
     <p>Used Mobile Phones &nbsp; | &nbsp; Trading &nbsp; | &nbsp; Commercial Import</p>
+   </div>
   </div>
-</div>
+ </div>
 </header>
 
 <nav>
@@ -298,6 +406,7 @@ footer p{line-height:1.8}
   <div>
    <a href="#home">Home</a>
    <a href="#brands">Mobiles</a>
+   <a href="#explore">Explore Pages</a>
    <a href="#deals">PTA Deals</a>
    <a href="wholesale.html">Wholesale Registration</a>
    <a href="#about">About Us</a>
@@ -316,10 +425,10 @@ footer p{line-height:1.8}
    <a class="btn" style="background:#13b85d;color:white" href="https://wa.me/923122741845">Contact on WhatsApp</a>
   </div>
   <div class="heroPhones">
-    <img src="https://corporate.charter.com/static/52c1eac4707d3cae31057cff03d9459f/27792/AppleFoldable_Hero.jpg"
-     alt="Apple Foldable iPhone"
-     style="display:block;width:100%;max-width:1000px;height:auto;margin:0 auto;border-radius:12px;">
- </div>
+   <img src="https://corporate.charter.com/static/52c1eac4707d3cae31057cff03d9459f/27792/AppleFoldable_Hero.jpg"
+    alt="Apple Foldable iPhone"
+    style="display:block;width:100%;max-width:1000px;height:auto;margin:0 auto;border-radius:12px;">
+  </div>
  </div>
 </section>
 
@@ -334,11 +443,28 @@ footer p{line-height:1.8}
    <button class="brandBtn" data-brand="OPPO">OPPO</button>
    <button class="brandBtn" data-brand="Xiaomi">Xiaomi</button>
    <button class="brandBtn" data-brand="vivo">vivo</button>
-   <button class="brandBtn" data-brand="OnePlus">OnePlus</button> 
-    <button class="brandBtn" data-brand="Infinix">Infinix</button>
-<button class="brandBtn" data-brand="Tecno">Tecno</button>
-<button class="brandBtn" data-brand="Accessories">Accessories</button>
-<button class="brandBtn" data-brand="Watches">Watches</button>
+   <button class="brandBtn" data-brand="OnePlus">OnePlus</button>
+   <button class="brandBtn" data-brand="Infinix">Infinix</button>
+   <button class="brandBtn" data-brand="Tecno">Tecno</button>
+   <button class="brandBtn" data-brand="Accessories">Accessories</button>
+   <button class="brandBtn" data-brand="Watches">Watches</button>
+  </div>
+ </div>
+</section>
+
+<!-- Explore Pages -->
+<section id="explore" class="page-directory">
+ <div class="wrap">
+  <h2 class="sectionTitle">Explore Babar Mobile Trader</h2>
+  <div class="page-links">
+   <a class="page-link" href="new-iphones-karachi.html">New iPhones<span>Explore new PTA-approved iPhone models</span></a>
+   <a class="page-link" href="used-iphones-karachi.html">Used iPhones<span>Browse used iPhones and available deals</span></a>
+   <a class="page-link" href="samsung-phones-karachi.html">Samsung Phones<span>Explore Samsung mobile phones</span></a>
+   <a class="page-link" href="google-pixel-karachi.html">Google Pixel<span>Browse Google Pixel phones</span></a>
+   <a class="page-link" href="mobile-accessories-karachi.html">Mobile Accessories<span>Explore mobile accessories</span></a>
+   <a class="page-link" href="mobile-prices-karachi.html">Mobile Prices<span>Check mobile price information</span></a>
+   <a class="page-link" href="jv-vs-non-pta-iphone-karachi.html">JV vs Non-PTA Guide<span>Understand JV, Non-PTA and PTA-approved iPhones</span></a>
+   <a class="page-link" href="wholesale.html">Wholesale Deals<span>Wholesale and business inquiries</span></a>
   </div>
  </div>
 </section>
@@ -346,7 +472,7 @@ footer p{line-height:1.8}
 <section id="mobiles">
  <div class="wrap">
   <h2 class="sectionTitle">Featured Mobiles</h2>
-  <div class="cards" id="productList"></div>  
+  <div class="cards" id="productList"></div>
   <div id="pagination" class="pagination"></div>
  </div>
 </section>
@@ -370,96 +496,24 @@ footer p{line-height:1.8}
   <a class="btn" href="wholesale.html">Ask for Wholesale Rates</a>
  </div>
 </section>
-  
-<style>
-.bmt-wholesale-gallery {
-  max-width: 1000px;
-  margin: 35px auto;
-  padding: 16px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-}
-.bmt-wholesale-gallery h2 {
-  color: #174a85;
-  font-size: 28px;
-}
-.bmt-stock-slide {
-  display: none;
-  width: 100%;
-  height: 380px;
-  object-fit: contain;
-  background: #f1f5fa;
-  border-radius: 14px;
-}
-.bmt-stock-slide.active {
-  display: block;
-}
-.bmt-gallery-controls {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 14px;
-}
-.bmt-gallery-controls button {
-  background: #174a85;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 22px;
-  font-size: 16px;
-  cursor: pointer;
-}
-@media(max-width:600px) {
-  .bmt-stock-slide { height: 280px; }
-}
-</style>
 
 <section class="bmt-wholesale-gallery">
-  <h2>Wholesale Stock Gallery</h2>
-  <p>Mobile Stock & Wholesale Trading</p>
+ <h2>Wholesale Stock Gallery</h2>
+ <p>Mobile Stock & Wholesale Trading</p>
 
-  <img class="bmt-stock-slide active"
-       src="IMG_4503.jpeg"
-       alt="Wholesale Mobile Stock">
+ <img class="bmt-stock-slide active"
+      src="IMG_4503.jpeg"
+      alt="Wholesale Mobile Stock">
 
-  <img class="bmt-stock-slide"
-       src="IMG_4515.jpeg"
-       alt="Mobile Wholesale Stock">
+ <img class="bmt-stock-slide"
+      src="IMG_4515.jpeg"
+      alt="Mobile Wholesale Stock">
 
-  <div class="bmt-gallery-controls">
-    <button type="button" id="bmt-prev">❮ پچھلی</button>
-    <button type="button" id="bmt-next">اگلی ❯</button>
-  </div>
+ <div class="bmt-gallery-controls">
+  <button type="button" id="bmt-prev">❮ پچھلی</button>
+  <button type="button" id="bmt-next">اگلی ❯</button>
+ </div>
 </section>
-
-<script>
-(function() {
-  const gallery = document.querySelector(".bmt-wholesale-gallery");
-  if (!gallery || gallery.dataset.ready) return;
-  gallery.dataset.ready = "true";
-
-  const slides = gallery.querySelectorAll(".bmt-stock-slide");
-  let current = 0;
-
-  function showSlide(index) {
-    slides[current].classList.remove("active");
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add("active");
-  }
-
-  document.getElementById("bmt-prev").addEventListener("click", function() {
-    showSlide(current - 1);
-  });
-
-  document.getElementById("bmt-next").addEventListener("click", function() {
-    showSlide(current + 1);
-  });
-
-  setInterval(function() {
-    showSlide(current + 1);
-  }, 5000);
-})();
-</script>
 
 <section id="about">
  <div class="wrap">
@@ -480,59 +534,83 @@ footer p{line-height:1.8}
 </footer>
 
 <script>
-const inquiryNumber = "923122741845";
+/* Wholesale Gallery */
+(function(){
+ const gallery=document.querySelector(".bmt-wholesale-gallery");
+ if(!gallery || gallery.dataset.ready) return;
+ gallery.dataset.ready="true";
+ const slides=gallery.querySelectorAll(".bmt-stock-slide");
+ let current=0;
 
-let products = [];
-
-fetch("./products.json")
-  .then(response => {
-    if (!response.ok) throw new Error("Could not load products.json");
-    return response.json();
-  })
-  .then(data => {
-    products = data;
-    renderProducts();
-  })
-  .catch(error => {
-    console.error("Product data could not be loaded:", error);
-    document.getElementById("productList").innerHTML =
-      "<p>Products are temporarily unavailable. Please try again.</p>";
-  });
-
-
-let activeBrand = "All";
-let currentPage = 1;
-const productsPerPage = 10;
-
-function renderProducts() {
- const q = document.getElementById("search").value.toLowerCase();
-
- const shown = products.filter(p =>
-  (activeBrand === "All" || p.brand === activeBrand) &&
-  (p.name + " " + p.spec + " " + p.brand).toLowerCase().includes(q)
- );
-
- const totalPages = Math.ceil(shown.length / productsPerPage);
-
- if (currentPage > totalPages) {
-  currentPage = Math.max(1, totalPages);
+ function showSlide(index){
+  slides[current].classList.remove("active");
+  current=(index+slides.length)%slides.length;
+  slides[current].classList.add("active");
  }
 
- const start = (currentPage - 1) * productsPerPage;
- const pageProducts = shown.slice(start, start + productsPerPage);
+ document.getElementById("bmt-prev").addEventListener("click",function(){
+  showSlide(current-1);
+ });
+ document.getElementById("bmt-next").addEventListener("click",function(){
+  showSlide(current+1);
+ });
+ setInterval(function(){showSlide(current+1);},5000);
+})();
+</script>
 
- document.getElementById("productList").innerHTML =
-  pageProducts.map(p => {
-   const price = p.price
- ? "Rs. " + p.price.toLocaleString("en-PK")
- : "Contact for price";
+<script>
+const inquiryNumber="923122741845";
+let products=[];
 
-const oldPrice = p.oldPrice
- ? `<del style="display:block;color:#888;margin-bottom:4px;">Rs. ${Number(p.oldPrice).toLocaleString("en-PK")}</del>`
- : "";
-   const message = encodeURIComponent(
-    "Assalam-o-Alaikum BMT, I am interested in " +
-    p.name + " " + p.spec +
+fetch("./products.json")
+ .then(response=>{
+  if(!response.ok) throw new Error("Could not load products.json");
+  return response.json();
+ })
+ .then(data=>{
+  products=data;
+  renderProducts();
+ })
+ .catch(error=>{
+  console.error("Product data could not be loaded:",error);
+  document.getElementById("productList").innerHTML=
+   "<p>Products are temporarily unavailable. Please try again.</p>";
+ });
+
+let activeBrand="All";
+let currentPage=1;
+const productsPerPage=10;
+
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+
+ const shown=products.filter(p=>
+  (activeBrand==="All" || p.brand===activeBrand) &&
+  (p.name+" "+p.spec+" "+p.brand).toLowerCase().includes(q)
+ );
+
+ const totalPages=Math.ceil(shown.length/productsPerPage);
+
+ if(currentPage>totalPages){
+  currentPage=Math.max(1,totalPages);
+ }
+
+ const start=(currentPage-1)*productsPerPage;
+ const pageProducts=shown.slice(start,start+productsPerPage);
+
+ document.getElementById("productList").innerHTML=
+  pageProducts.map(p=>{
+   const price=p.price
+    ? "Rs. "+p.price.toLocaleString("en-PK")
+    : "Contact for price";
+
+   const oldPrice=p.oldPrice
+    ? `<del style="display:block;color:#888;margin-bottom:4px;">Rs. ${Number(p.oldPrice).toLocaleString("en-PK")}</del>`
+    : "";
+
+   const message=encodeURIComponent(
+    "Assalam-o-Alaikum BMT, I am interested in "+
+    p.name+" "+p.spec+
     ". Please confirm actual photos, stock, PTA status and final price."
    );
 
@@ -542,7 +620,7 @@ const oldPrice = p.oldPrice
      onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <div style="display:none;background:#f1f6fd;padding:35px 5px;text-align:center;color:#60748e">Product image unavailable</div>
     <h3><a href="phone.html?name=${encodeURIComponent(p.name)}" style="color:inherit;text-decoration:none">${p.name}</a></h3>
-   <div class="spec">${p.spec}</div>
+    <div class="spec">${p.spec}</div>
     <div class="price">${oldPrice}${price}</div>
     <div class="available">${p.stock}</div>
     <div class="buttons">
@@ -552,82 +630,60 @@ const oldPrice = p.oldPrice
    </article>`;
   }).join("") || "<p>No mobiles found. Try another search.</p>";
 
- const pagination = document.getElementById("pagination");
+ const pagination=document.getElementById("pagination");
 
- if (totalPages <= 1) {
-  pagination.innerHTML = "";
+ if(totalPages<=1){
+  pagination.innerHTML="";
   return;
  }
 
- let pageButtons = `
-  <button ${currentPage === 1 ? "disabled" : ""}
-   onclick="changePage(${currentPage - 1})">Previous</button>
+ let pageButtons=`
+  <button ${currentPage===1?"disabled":""}
+   onclick="changePage(${currentPage-1})">Previous</button>
  `;
 
- for (let i = 1; i <= totalPages; i++) {
-  pageButtons += `
-   <button class="${i === currentPage ? "active" : ""}"
+ for(let i=1;i<=totalPages;i++){
+  pageButtons+=`
+   <button class="${i===currentPage?"active":""}"
     onclick="changePage(${i})">${i}</button>
   `;
  }
 
- pageButtons += `
-  <button ${currentPage === totalPages ? "disabled" : ""}
-   onclick="changePage(${currentPage + 1})">Next</button>
+ pageButtons+=`
+  <button ${currentPage===totalPages?"disabled":""}
+   onclick="changePage(${currentPage+1})">Next</button>
  `;
 
- pagination.innerHTML = pageButtons;
+ pagination.innerHTML=pageButtons;
 }
 
-function changePage(page) {
- currentPage = page;
+function changePage(page){
+ currentPage=page;
  renderProducts();
  document.getElementById("mobiles").scrollIntoView({
-  behavior: "smooth"
+  behavior:"smooth"
  });
 }
 
-document.querySelectorAll(".brandBtn").forEach(button => {
- button.addEventListener("click", () => {
-  activeBrand = button.dataset.brand;
-   currentPage = 1;
-  document.querySelectorAll(".brandBtn").forEach(b => b.classList.toggle("active", b === button));
+document.querySelectorAll(".brandBtn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  activeBrand=button.dataset.brand;
+  currentPage=1;
+  document.querySelectorAll(".brandBtn").forEach(b=>
+   b.classList.toggle("active",b===button)
+  );
   renderProducts();
  });
 });
-document.getElementById("search").addEventListener("input", () => {
- currentPage = 1;
+
+document.getElementById("search").addEventListener("input",()=>{
+ currentPage=1;
  renderProducts();
 });
+
 renderProducts();
 </script>
-<style>
-.bmt-wholesale-gallery {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 16px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-}
-.bmt-wholesale-gallery h2 {
-  color: #174a85;
-  font-size: 28px;
-}
-.bmt-stock-slide {
-  display: none;
-  width: 100%;
-  height: 380px;
-  object-fit: contain;
-  background: #f1f5fa;
-  border-radius: 14px;
-}
-.bmt-stock-slide.active {
-  display: block;
-}
-@media(max-width:600px) {
-  .bmt-stock-slide { height: 280px; }
-}
-</style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
