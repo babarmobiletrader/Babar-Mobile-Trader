@@ -6,7 +6,7 @@ async function managerSignIn(email, password) {
   return client.auth.signInWithPassword({ email, password });
 }
 async function managerSendReset(email) {
-  return client.auth.resetPasswordForEmail(email, { redirectTo: new URL("login.html", window.location.href).href });
+  return client.auth.resetPasswordForEmail(email, { redirectTo: new URL("reset-password.html", window.location.href).href });
 }
 async function managerRequireSession() {
   const { data, error } = await client.auth.getSession();
