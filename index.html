@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Babar Mobile">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="/bmt-app-manifest.json">
 <link rel="apple-touch-icon" href="/app-icons/icon-192.png">
 
 
@@ -1021,7 +1021,7 @@ renderCart();
 
 
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("/service-worker.js").catch(error => console.warn("BMT app setup unavailable:", error)); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("/bmt-app-sw.js").catch(error => console.warn("BMT app setup unavailable:", error)); }); }
 </script>
 </body>
 </html>
