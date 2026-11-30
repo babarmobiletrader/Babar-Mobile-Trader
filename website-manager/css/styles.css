@@ -5,3 +5,7 @@
 .btn,.btn.primary,.page-heading>.btn,.form-actions>.btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;min-width:92px!important;opacity:1!important;visibility:visible!important;font-size:13px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;position:relative!important;z-index:1!important;text-indent:0!important;}
 .btn.primary,.form-actions>.btn.primary{background:#1769aa!important;color:#fff!important;border:1px solid #1769aa!important;-webkit-text-fill-color:#fff!important;}
 .form-actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important;justify-content:flex-end!important;padding-top:10px!important;}
+
+/* Website Gallery Manager thumbnails */
+.gallery-thumb{width:88px;height:72px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+#gallery-form-preview img{width:100px;height:100px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:#fff;padding:3px}
