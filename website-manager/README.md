@@ -12,6 +12,7 @@ A standalone website-management application for Babar Mobile Trader.
 - Owner sign-in and password reset
 - Overview dashboard
 - Product catalogue management, product images, prices, stock status and visibility
+- Existing 37 product entries imported from the current catalogue; stock quantities remain `0` until actual counts are entered because the source catalogue only contained text availability labels.
 - Categories
 - Orders and order-status updates
 - Customer inquiries and status updates
