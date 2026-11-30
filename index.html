@@ -416,6 +416,7 @@ footer p{line-height:1.8}
  </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Shared settings */
 const inquiryNumber="923122741845";
@@ -889,29 +890,107 @@ document.getElementById("search").addEventListener("input",function(){
  setInterval(()=>showSlide(current+1),5000);
 })();
 
-/* Load product data */
-fetch("./products.json")
- .then(response=>{
-  if(!response.ok) throw new Error("Could not load products.json");
-  return response.json();
- })
- .then(data=>{
-  if(!Array.isArray(data)) throw new Error("Invalid products data");
-  products=data;
-  renderProducts();
- })
- .catch(error=>{
-  console.error("Product data could not be loaded:",error);
-  document.getElementById("productList").innerHTML=
-   '<p class="status-message">Products are temporarily unavailable. Please try again later.</p>';
- });
+/* Load live catalogue and website content from the separate Business Manager project */
+const BMT_MANAGER_URL="https://ytzlkrbuppdagpvzsbdj.supabase.co";
+const BMT_MANAGER_KEY="sb_publishable_MnHwQCaHoLsnic4v-EN8xA_AFqFLDA5";
+const bmtPublicDb=window.supabase.createClient(BMT_MANAGER_URL,BMT_MANAGER_KEY);
+window.bmtPublicDb=bmtPublicDb;
+
+async function loadPublicCms(){
+ let loadedProducts=false;
+ try{
+  const {data,error}=await bmtPublicDb.from("products")
+   .select("id,title,model,brand,storage,color,price,old_price,stock_status,stock_quantity,description,pta_status,condition,warranty_text,fast_delivery,image_url,gallery_urls,is_featured,is_visible,sort_order")
+   .eq("is_visible",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+  if(error) throw error;
+  if(Array.isArray(data)&&data.length){
+   products=data.map(p=>({
+    id:p.id,name:p.title||p.model||"Mobile Phone",spec:p.storage||"",brand:p.brand||"",
+    price:Number(p.price)||0,oldPrice:Number(p.old_price)||0,
+    img:p.image_url||"",gallery:p.gallery_urls||"",stock:p.stock_status||"Check availability",
+    condition:p.condition||"",pta:p.pta_status||"",description:p.description||"",
+    warranty:p.warranty_text||"",fastDelivery:p.fast_delivery!==false
+   }));
+   loadedProducts=true;renderProducts();
+  }
+ }catch(error){console.error("Live catalogue unavailable; using the existing catalogue.",error);}
+ if(!loadedProducts){
+  try{
+   const response=await fetch("./products.json");
+   if(!response.ok) throw new Error("Could not load products.json");
+   const data=await response.json();
+   if(!Array.isArray(data)) throw new Error("Invalid products data");
+   products=data;renderProducts();
+  }catch(error){
+   console.error("Product data could not be loaded:",error);
+   document.getElementById("productList").innerHTML='<p class="status-message">Products are temporarily unavailable. Please try again later.</p>';
+  }
+ }
+ try{
+  const [bannerResult,galleryResult,settingsResult,faqResult,reviewResult]=await Promise.all([
+   bmtPublicDb.from("homepage_banners").select("title,subtitle,image_url,button_text,button_url").eq("is_active",true).order("sort_order").limit(1),
+   bmtPublicDb.from("website_gallery").select("title,description,image_url,sort_order").eq("is_active",true).order("sort_order"),
+   bmtPublicDb.from("site_settings").select("site_name,tagline,contact_phone,contact_email,whatsapp_number,address,seo_title,seo_description").limit(1),
+   bmtPublicDb.from("website_faqs").select("question,answer,sort_order").eq("is_active",true).order("sort_order"),
+   bmtPublicDb.from("website_reviews").select("customer_name,review_text,rating,sort_order").eq("is_approved",true).order("sort_order")
+  ]);
+  const banner=bannerResult.data&&bannerResult.data[0];
+  if(banner){
+   const hero=document.querySelector(".hero");
+   if(hero){
+    const heading=hero.querySelector("h1"),paragraph=hero.querySelector("p"),button=hero.querySelector(".hero .btn");
+    if(heading&&banner.title) heading.textContent=banner.title;
+    if(paragraph&&banner.subtitle) paragraph.textContent=banner.subtitle;
+    if(button&&banner.button_text){button.textContent=banner.button_text;button.href=banner.button_url||"#mobiles";}
+    const image=hero.querySelector(".heroPhones img");if(image&&banner.image_url)image.src=banner.image_url;
+   }
+  }
+  const settings=settingsResult.data&&settingsResult.data[0];
+  if(settings){
+   const footer=document.querySelector("footer#contact");
+   if(footer){
+    const ps=footer.querySelectorAll("p");
+    if(settings.address&&ps[0])ps[0].textContent=settings.address;
+    if(settings.contact_phone&&ps[1]){const a=ps[1].querySelector("a");if(a){a.href="https://wa.me/"+String(settings.whatsapp_number||settings.contact_phone).replace(/\D/g,"");a.textContent=settings.contact_phone;}}
+    if(settings.contact_email&&ps[2]){const a=ps[2].querySelector("a");if(a){a.href="mailto:"+settings.contact_email;a.textContent=settings.contact_email;}}
+   }
+   if(settings.seo_title)document.title=settings.seo_title;
+   if(settings.seo_description){const m=document.querySelector('meta[name="description"]');if(m)m.content=settings.seo_description;}
+   if(settings.tagline){const p=document.querySelector(".hero p");if(p&&!banner)p.textContent=settings.tagline;}
+  }
+  if(galleryResult.data&&galleryResult.data.length){
+   const gallery=document.querySelector(".bmt-wholesale-gallery");
+   if(gallery){
+    gallery.querySelectorAll(".bmt-stock-slide").forEach(n=>n.remove());
+    const heading=gallery.querySelector("h2");if(heading)heading.textContent="Babar Mobile Trader Gallery";
+    const intro=gallery.querySelector("p");if(intro)intro.textContent="Latest mobile stock and business photos";
+    const controls=gallery.querySelector(".bmt-gallery-controls");
+    galleryResult.data.forEach((photo,i)=>{
+     const img=document.createElement("img");img.className="bmt-stock-slide"+(i===0?" active":"");
+     img.src=photo.image_url;img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";
+     if(controls)gallery.insertBefore(img,controls);else gallery.appendChild(img);
+    });
+   }
+  }
+  const insertSection=(id,title,items,renderItem)=>{
+   if(!items||!items.length)return;
+   const section=document.createElement("section");section.id=id;
+   section.innerHTML='<div class="wrap"><h2 class="sectionTitle">'+title+'</h2><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></div>';
+   const grid=section.querySelector(".cards");
+   items.forEach(item=>{const card=document.createElement("article");card.className="product";card.innerHTML=renderItem(item);grid.appendChild(card);});
+   const footer=document.querySelector("footer#contact");footer.parentNode.insertBefore(section,footer);
+  };
+  insertSection("live-faqs","Frequently Asked Questions",faqResult.data,x=>'<h3>'+escapeHTML(x.question)+'</h3><p>'+escapeHTML(x.answer)+'</p>');
+  insertSection("live-reviews","Customer Reviews",reviewResult.data,x=>'<div style="color:#e69a00;font-size:20px">'+("★".repeat(Math.max(1,Math.min(5,Number(x.rating)||5))))+'</div><h3>'+escapeHTML(x.customer_name)+'</h3><p>'+escapeHTML(x.review_text)+'</p>');
+ }catch(error){console.warn("Some optional CMS content could not be loaded.",error);}
+}
+loadPublicCms();
 
 updateCartCount();
 renderCart();
 </script>
 
 <!-- Existing Supabase connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 </body>
