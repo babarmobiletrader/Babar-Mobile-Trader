@@ -425,7 +425,7 @@ let products=[];
 let cartProducts=[];
 let activeBrand="All";
 let currentPage=1;
-const productsPerPage=10;
+const productsPerPage=12;
 let currentOrderItems=[];
 let currentOrderType="Single Mobile";
 
@@ -920,16 +920,16 @@ async function loadPublicCms(){
  try{
   const {data,error}=await bmtPublicDb.from("products")
    .select("id,title,model,brand,storage,color,price,old_price,stock_status,stock_quantity,description,pta_status,condition,warranty_text,fast_delivery,image_url,gallery_urls,is_featured,is_visible,sort_order")
-   .eq("is_visible",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+   .eq("is_visible",true).order("sort_order",{ascending:true}).order("created_at",{ascending:true});
   if(error) throw error;
   if(Array.isArray(data)){
    products=data.map(p=>({
-    id:p.id,name:p.title||p.model||"Mobile Phone",spec:p.storage||"",brand:p.brand||"",
+    id:p.id,sortOrder:Number(p.sort_order)||999999,name:p.title||p.model||"Mobile Phone",spec:p.storage||"",brand:p.brand||"",
     price:Number(p.price)||0,oldPrice:Number(p.old_price)||0,
     img:p.image_url||"",gallery:p.gallery_urls||"",stock:p.stock_status||"Check availability",
     condition:p.condition||"",pta:p.pta_status||"",description:p.description||"",
     warranty:p.warranty_text||"",fastDelivery:p.fast_delivery!==false
-   }));
+   })).sort((x,y)=>x.sortOrder-y.sortOrder);
    loadedProducts=true;renderProducts();
   }
  }catch(error){console.error("Live catalogue unavailable; using the existing catalogue.",error);}
