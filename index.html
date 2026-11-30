@@ -562,6 +562,7 @@ function addProductToCart(product,button){
  if(existing){existing.qty++;}
  else{
   cartProducts.push({
+   productId:product.id||null,
    name:product.name,
    spec:product.spec||"",
    price:Number(product.price)||0,
@@ -603,6 +604,7 @@ function openOrderForm(items,type){
   return;
  }
  currentOrderItems=items.map(item=>({
+  productId:item.productId||item.id||null,
   name:item.name,
   spec:item.spec||"",
   price:Number(item.price)||0,
@@ -704,8 +706,23 @@ orderForm.addEventListener("submit",function(event){
   })
  })
  .then(response=>response.json())
- .then(result=>{
+ .then(async result=>{
   if(result && (result.success===true || result.success==="true")){
+   try{
+    const orderId=crypto.randomUUID();
+    const {error:orderError}=await bmtPublicDb.from("orders").insert({
+     id:orderId,order_number:Date.now(),customer_name:name,customer_phone:phone,
+     delivery_address:city+", "+address,status:"New",notes:currentOrderType+" | Submitted from website",
+     total_amount:total
+    });
+    if(orderError)throw orderError;
+    const itemRows=currentOrderItems.map(item=>({
+     order_id:orderId,product_id:item.productId||null,product_title:item.name+(item.spec?" | "+item.spec:""),
+     quantity:item.qty,unit_price:item.price,line_total:item.price*item.qty
+    }));
+    const {error:itemError}=await bmtPublicDb.from("order_items").insert(itemRows);
+    if(itemError)throw itemError;
+   }catch(saveError){console.error("Order email sent; saving order in Business Manager failed.",saveError);}
    orderForm.innerHTML=
     '<div style="text-align:center;padding:25px 5px">'+
     '<h2 style="color:#087d42">Order Received!</h2>'+
@@ -827,6 +844,7 @@ document.addEventListener("click",function(event){
   const product=products[Number(orderButton.dataset.orderProduct)];
   if(product){
    openOrderForm([{
+    productId:product.id||null,
     name:product.name,
     spec:product.spec||"",
     price:Number(product.price)||0,
