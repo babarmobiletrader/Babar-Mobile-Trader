@@ -1,0 +1,22 @@
+const cfg = window.BMT_MANAGER_CONFIG;
+const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey);
+window.bmtManagerSupabase = client;
+
+async function managerSignIn(email, password) {
+  return client.auth.signInWithPassword({ email, password });
+}
+async function managerSendReset(email) {
+  return client.auth.resetPasswordForEmail(email, { redirectTo: new URL("login.html", window.location.href).href });
+}
+async function managerRequireSession() {
+  const { data, error } = await client.auth.getSession();
+  if (error || !data.session) {
+    window.location.replace("login.html");
+    return null;
+  }
+  return data.session;
+}
+async function managerSignOut() {
+  await client.auth.signOut();
+  window.location.replace("login.html");
+}
