@@ -891,20 +891,21 @@ document.getElementById("search").addEventListener("input",function(){
  renderProducts();
 });
 
-/* Wholesale gallery */
+/* Wholesale gallery: query the current slides so CMS photos work too */
 (function(){
  const gallery=document.querySelector(".bmt-wholesale-gallery");
  if(!gallery) return;
- const slides=gallery.querySelectorAll(".bmt-stock-slide");
- if(!slides.length) return;
  let current=0;
  function showSlide(index){
-  slides[current].classList.remove("active");
+  const slides=gallery.querySelectorAll(".bmt-stock-slide");
+  if(!slides.length)return;
+  slides.forEach(slide=>slide.classList.remove("active"));
   current=(index+slides.length)%slides.length;
   slides[current].classList.add("active");
  }
- document.getElementById("bmt-prev").addEventListener("click",()=>showSlide(current-1));
- document.getElementById("bmt-next").addEventListener("click",()=>showSlide(current+1));
+ const prev=document.getElementById("bmt-prev"),next=document.getElementById("bmt-next");
+ if(prev)prev.addEventListener("click",()=>showSlide(current-1));
+ if(next)next.addEventListener("click",()=>showSlide(current+1));
  setInterval(()=>showSlide(current+1),5000);
 })();
 
