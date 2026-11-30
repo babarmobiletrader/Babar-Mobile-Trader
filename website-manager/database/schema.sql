@@ -37,6 +37,8 @@ create table if not exists public.products (
   category_id uuid references public.categories(id) on delete set null,
   description text,
   condition text,
+  warranty_text text,
+  fast_delivery boolean not null default true,
   pta_status text check (pta_status is null or pta_status in ('PTA Approved','Non-PTA','JV','Other')),
   storage text,
   color text,
