@@ -1,0 +1,18 @@
+{
+  "id": "/website-manager/",
+  "name": "Babar Mobile Trader Manager",
+  "short_name": "BMT Manager",
+  "start_url": "/website-manager/login.html",
+  "scope": "/website-manager/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1769aa",
+  "icons": [
+    {
+      "src": "../IMG_4176.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
