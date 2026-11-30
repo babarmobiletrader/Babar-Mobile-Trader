@@ -1,0 +1,13 @@
+{
+  "appId": "com.babarmobiletrader.app",
+  "appName": "Babar Mobile Trader",
+  "webDir": "www",
+  "server": {
+    "url": "https://www.babarmobiletrader.com",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
