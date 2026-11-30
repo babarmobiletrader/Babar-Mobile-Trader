@@ -4,6 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075bc5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Babar Mobile">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/app-icons/icon-192.png">
+
 
 <title>Babar Mobile Trader | Used iPhones & Wholesale Mobile Deals Pakistan</title>
 <meta name="description" content="Buy and sell used mobile phones, PTA-approved iPhones, Google Pixel and wholesale mobile deals across Pakistan. Contact Babar Mobile Trader.">
@@ -1012,5 +1019,9 @@ renderCart();
 <!-- Existing Supabase connection -->
 <script src="supabase.js"></script>
 
+
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("/service-worker.js").catch(error => console.warn("BMT app setup unavailable:", error)); }); }
+</script>
 </body>
 </html>
