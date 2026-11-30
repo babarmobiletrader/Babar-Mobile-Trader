@@ -1,5 +1,5 @@
 const cfg = window.BMT_MANAGER_CONFIG;
-const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey);
+const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, { auth: { experimental: { passkey: true } } });
 window.bmtManagerSupabase = client;
 
 async function managerSignIn(email, password) {
@@ -20,3 +20,7 @@ async function managerSignOut() {
   await client.auth.signOut();
   window.location.replace("login.html");
 }
+
+async function managerPasskeySignIn() { return client.auth.signInWithPasskey(); }
+async function managerRegisterPasskey() { return client.auth.registerPasskey(); }
+async function managerListPasskeys() { return client.auth.passkey.list(); }
