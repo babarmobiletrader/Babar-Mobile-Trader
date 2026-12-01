@@ -81,6 +81,23 @@ fetch("products.json")
     if (!canonicalTag) { canonicalTag = document.createElement("link"); canonicalTag.rel = "canonical"; document.head.appendChild(canonicalTag); }
     canonicalTag.href = canonicalUrl;
 
+    function setMeta(selector, attribute, value, keyAttribute, keyValue) {
+      var tag = document.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(keyAttribute, keyValue);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute(attribute, value);
+    }
+    setMeta('meta[property="og:title"]', "content", document.title, "property", "og:title");
+    setMeta('meta[property="og:description"]', "content", seoDescription.slice(0, 300), "property", "og:description");
+    setMeta('meta[property="og:type"]', "content", "product", "property", "og:type");
+    setMeta('meta[property="og:url"]', "content", canonicalUrl, "property", "og:url");
+    setMeta('meta[name="twitter:card"]', "content", "summary_large_image", "name", "twitter:card");
+    setMeta('meta[name="twitter:title"]', "content", document.title, "name", "twitter:title");
+    setMeta('meta[name="twitter:description"]', "content", seoDescription.slice(0, 300), "name", "twitter:description");
+
     // Use the Product Manager's saved image list as the live source of truth.
     // This ensures removing a gallery photo in Admin Manager also removes it here.
     var imageRecord = null;
