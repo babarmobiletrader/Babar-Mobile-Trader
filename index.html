@@ -43,8 +43,8 @@ button,input,textarea{font:inherit}
 .wrap{width:94%;max-width:1200px;margin:auto}
 
 /* Header and original logo */
-header.new-header{background:#fff;padding:15px 0;border-bottom:3px solid #168bd2}
-.header-logo{display:flex;align-items:center;gap:14px;max-width:675px;margin:auto}
+header.new-header{background:#fff;padding:8px 0;border-bottom:1px solid #168bd2}
+.header-logo{display:flex;align-items:center;gap:14px;max-width:570px;margin:auto}
 .logo-mark{width:108px;height:108px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .logo-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .header-divider{width:2px;height:75px;background:#075bc5;flex-shrink:0}
@@ -54,11 +54,11 @@ header.new-header{background:#fff;padding:15px 0;border-bottom:3px solid #168bd2
 
 /* Navigation */
 nav{background:#075bc5;color:white}
-.navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.nav-icon{border:0;background:transparent;color:white;padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px}
+.navrow{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}
+.nav-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.nav-icon{border:0;background:transparent;color:white;padding:8px 9px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:14px;white-space:nowrap}
 .nav-icon:hover{background:#087ff4}
-#search{padding:11px 15px;border:0;border-radius:22px;width:100%;max-width:300px;outline:none}
+#search{padding:10px 14px;border:0;border-radius:22px;width:auto;max-width:none;min-width:0;flex:1;outline:none}
 
 /* Drawers */
 .drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:1000;display:none}
@@ -89,19 +89,20 @@ nav{background:#075bc5;color:white}
 .status-message{text-align:center;color:#64748b;padding:20px}
 
 /* Hero */
-.hero{background:linear-gradient(120deg,#031c4c,#075bc5,#1596f0);color:white;padding:42px 0}
+.hero{background:linear-gradient(120deg,#031c4c,#075bc5,#1596f0);color:white;padding:20px 0}
 .heroGrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px}
 .hero h1{font-size:clamp(38px,6vw,65px);line-height:1;margin:0}
 .hero h1 span{display:block;color:#21d0ff}
 .hero p{line-height:1.7}
 .btn{display:inline-block;padding:12px 20px;background:#fff;color:#075bc5;border-radius:24px;font-weight:bold;margin:8px 6px 0 0}
 .btn-green{background:#13b85d;color:white}
-.heroPhones img{display:block;width:100%;max-width:600px;max-height:330px;height:auto;object-fit:contain;margin:auto;border-radius:12px}
+.heroPhones img{display:block;width:100%;max-width:480px;max-height:150px;height:auto;object-fit:contain;margin:auto;border-radius:12px}
 
 /* Sections */
-section{padding:36px 0}
-h2.sectionTitle{text-align:center;margin:0 0 24px;color:#073577}
+section{padding:24px 0}
+h2.sectionTitle{text-align:center;margin:0 0 16px;color:#073577}
 .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#brands{display:none}
 .brandBtn{border:1px solid #c9dcf5;background:white;color:#075bc5;padding:15px 5px;border-radius:9px;font-weight:bold;cursor:pointer}
 .brandBtn.active,.brandBtn:hover{background:#075bc5;color:white}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -183,13 +184,19 @@ footer p{line-height:1.8}
  .header-divider{height:65px}
 }
 @media(max-width:600px){
- .navrow{flex-wrap:wrap}
- #search{max-width:none;order:3;flex-basis:100%}
+ .navrow{flex-wrap:nowrap;gap:4px}
+ .nav-icon{padding:7px 6px;font-size:12px}
+ #search{max-width:none;min-width:0;flex:1;order:0;padding:10px 10px;font-size:13px}
  .bmt-stock-slide{height:280px}
- .hero{padding:30px 0}
- .hero h1{font-size:42px}
+ .hero{padding:16px 0}
+ .hero h1{font-size:32px}
+ .hero p{font-size:13px;margin:8px 0}
+ .hero .btn{padding:9px 12px;font-size:12px}
+ .heroPhones img{max-height:90px}
 }
 @media(max-width:400px){
+ .nav-icon{padding:6px 5px;font-size:11px}
+ #search{padding:9px 8px;font-size:12px}
  .cards{gap:8px}
  .product{padding:9px}
  .product img{height:145px}
@@ -227,11 +234,11 @@ footer p{line-height:1.8}
 
 <nav>
  <div class="wrap navrow">
+  <button class="nav-icon" type="button" id="menuOpen">☰ Menu</button>
+  <input id="search" type="search" placeholder="Search mobile model...">
   <div class="nav-actions">
-   <button class="nav-icon" type="button" id="menuOpen">☰ Menu</button>
    <button class="nav-icon" type="button" id="cartOpen">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
   </div>
-  <input id="search" type="search" placeholder="Search mobile model...">
  </div>
 </nav>
 
@@ -244,7 +251,18 @@ footer p{line-height:1.8}
  </div>
  <div class="menu-links">
   <a href="#home">Home</a>
-  <a href="#brands">Top Brands</a>
+  <a href="#mobiles">All Mobiles</a>
+  <strong style="display:block;padding:13px 10px 5px;color:#075bc5">Shop by Brand</strong>
+  <a href="#mobiles" data-brand-filter="Apple">Apple</a>
+  <a href="#mobiles" data-brand-filter="Samsung">Samsung</a>
+  <a href="#mobiles" data-brand-filter="Google Pixel">Google Pixel</a>
+  <a href="#mobiles" data-brand-filter="OPPO">OPPO</a>
+  <a href="#mobiles" data-brand-filter="Xiaomi">Xiaomi</a>
+  <a href="#mobiles" data-brand-filter="vivo">vivo</a>
+  <a href="#mobiles" data-brand-filter="OnePlus">OnePlus</a>
+  <a href="#mobiles" data-brand-filter="Infinix">Infinix</a>
+  <a href="#mobiles" data-brand-filter="Tecno">Tecno</a>
+  <a href="#mobiles" data-brand-filter="All">All Mobiles</a>
   <a href="#explore">Explore Pages</a>
   <a href="#mobiles">All Mobiles</a>
   <a href="#" id="menuCartLink">Shopping Cart</a>
@@ -490,6 +508,15 @@ document.querySelectorAll(".menu-links a").forEach(link=>{
   if(this.id==="menuCartLink"){
    event.preventDefault();
    openCart();
+   return;
+  }
+  if(this.dataset.brandFilter){
+   event.preventDefault();
+   activeBrand=this.dataset.brandFilter;
+   currentPage=1;
+   renderProducts();
+   closeDrawers();
+   document.getElementById("mobiles").scrollIntoView({behavior:"smooth"});
    return;
   }
   closeDrawers();
