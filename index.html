@@ -88,17 +88,26 @@ nav{background:#075bc5;color:white}
 .cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#ffcf35;color:#17345c;font-size:12px;margin-left:4px}
 .status-message{text-align:center;color:#64748b;padding:20px}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 45%,#1689e8 0,transparent 34%),linear-gradient(120deg,#031c4c,#075bc5 58%,#087fd2);color:white;padding:30px 0}
-.hero:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-190px;pointer-events:none}
-.heroGrid{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;min-height:270px}
-.hero h1{font-size:clamp(38px,6vw,65px);line-height:1;margin:0;text-shadow:0 3px 16px #001a4540}
-.hero h1 span{display:block;color:#75e1ff}
-.hero p{line-height:1.7;max-width:520px;color:#eef7ff}
-.btn{display:inline-block;padding:12px 20px;background:#fff;color:#075bc5;border-radius:24px;font-weight:bold;margin:8px 6px 0 0;box-shadow:0 5px 16px #001a4530}
-.btn-green{background:#13b85d;color:white}
-.heroPhones{display:flex;align-items:center;justify-content:center;min-height:245px;padding:12px;background:linear-gradient(145deg,#ffffff30,#ffffff12);border:1px solid #ffffff55;border-radius:24px;box-shadow:0 16px 38px #001a4540;backdrop-filter:blur(8px)}
-.heroPhones img{display:block;width:100%;max-width:540px;max-height:285px;height:auto;object-fit:contain;margin:auto;border-radius:16px;filter:drop-shadow(0 12px 16px #001a4540)}
+/* Premium Apple-inspired hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#f7faff 0%,#edf5ff 52%,#e5f1ff 100%);color:#102f60;padding:42px 0 34px}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #075bc510;border-radius:50%;right:-90px;top:-210px;pointer-events:none}
+.heroGrid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:26px;min-height:330px}
+.heroCopy{padding:12px 0}
+.heroEyebrow{display:flex;align-items:center;gap:9px;color:#075bc5;font-size:11px;font-weight:800;letter-spacing:1.7px;margin-bottom:20px}
+.heroEyebrow span{display:inline-block;width:25px;height:2px;background:#1689e8}
+.hero h1{font-size:clamp(42px,5.5vw,68px);line-height:1.04;letter-spacing:-2.2px;margin:0;color:#092b58;font-weight:900}
+.hero h1 span{color:#0875d1}
+.hero p{line-height:1.75;max-width:500px;color:#526b89;font-size:16px;margin:18px 0 14px}
+.heroActions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 21px;background:#075bc5;color:#fff;border-radius:7px;font-weight:700;margin:5px 0 0;box-shadow:0 7px 18px #075bc526;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #075bc533}
+.btn-green{background:#fff;color:#075bc5;border:1px solid #c9dcf5;box-shadow:none}
+.heroTrust{display:flex;flex-wrap:wrap;gap:17px;margin-top:27px;color:#59718e;font-size:11px;font-weight:700}
+.heroTrust span{white-space:nowrap}
+.heroPhones{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+.heroPhone{display:block;width:55%;height:315px;object-fit:contain;filter:drop-shadow(0 18px 20px #163f7225)}
+.heroPhoneBack{position:absolute;left:4%;top:10px;transform:rotate(-8deg) scale(.91);opacity:.96}
+.heroPhoneFront{position:relative;margin-left:23%;transform:rotate(5deg);z-index:1}
 
 /* Sections */
 section{padding:24px 0}
@@ -190,13 +199,18 @@ footer p{line-height:1.8}
  .nav-icon{padding:7px 6px;font-size:12px}
  #search{max-width:none;min-width:0;flex:1;order:0;padding:10px 10px;font-size:13px}
  .bmt-stock-slide{height:280px}
- .hero{padding:20px 0}
- .heroGrid{gap:18px;min-height:0}
- .hero h1{font-size:32px}
- .hero p{font-size:13px;margin:8px 0}
- .hero .btn{padding:9px 12px;font-size:12px}
- .heroPhones{min-height:190px;padding:10px;border-radius:18px}
- .heroPhones img{max-height:220px}
+ .hero{padding:30px 0 24px}
+ .heroGrid{gap:8px;min-height:0}
+ .heroCopy{padding:0}
+ .heroEyebrow{font-size:9px;letter-spacing:1.2px;margin-bottom:13px}
+ .hero h1{font-size:clamp(35px,9vw,48px);letter-spacing:-1.3px}
+ .hero p{font-size:14px;margin:12px 0}
+ .hero .btn{padding:11px 14px;font-size:12px}
+ .heroTrust{gap:9px 13px;margin-top:19px;font-size:10px}
+ .heroPhones{min-height:225px;margin-top:2px}
+ .heroPhone{height:225px;width:58%}
+ .heroPhoneBack{left:5%;top:0}
+ .heroPhoneFront{margin-left:23%}
 }
 @media(max-width:400px){
  .nav-icon{padding:6px 5px;font-size:11px}
@@ -378,14 +392,19 @@ footer p{line-height:1.8}
 
 <section class="hero">
  <div class="wrap heroGrid">
-  <div>
-   <h1>BMT<span>Premium Mobiles</span><span>Best Deals</span></h1>
-   <p>Your trusted partner for premium smartphones, PTA-approved iPhones and wholesale mobile deals across Pakistan.</p>
-   <a class="btn" href="#mobiles">Explore Mobiles</a>
-   <a class="btn btn-green" href="https://wa.me/923122741845" target="_blank" rel="noopener">Contact on WhatsApp</a>
+  <div class="heroCopy">
+   <div class="heroEyebrow"><span></span> PREMIUM SMARTPHONES • WHOLESALE DEALS</div>
+   <h1>Find your next<br><span>perfect phone.</span></h1>
+   <p>Explore quality smartphones, PTA-approved iPhones and trusted wholesale deals — all in one place.</p>
+   <div class="heroActions">
+    <a class="btn" href="#mobiles">Explore Mobiles <span aria-hidden="true">→</span></a>
+    <a class="btn btn-green" href="https://wa.me/923122741845" target="_blank" rel="noopener">Chat with Us</a>
+   </div>
+   <div class="heroTrust"><span>✓ Quality Devices</span><span>✓ Wholesale Deals</span><span>✓ Customer Support</span></div>
   </div>
-  <div class="heroPhones">
-   <img src="https://corporate.charter.com/static/52c1eac4707d3cae31057cff03d9459f/27792/AppleFoldable_Hero.jpg" alt="Featured mobile phone">
+  <div class="heroPhones" aria-label="Featured iPhone collection">
+   <img class="heroPhone heroPhoneBack" src="https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4641.jpeg" alt="Featured iPhone from Babar Mobile Trader">
+   <img class="heroPhone heroPhoneFront" src="https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4912.jpeg" alt="Featured iPhone Pro Max from Babar Mobile Trader">
   </div>
  </div>
 </section>
