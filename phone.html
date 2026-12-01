@@ -196,7 +196,23 @@ fetch("products.json")
 
     orderBtn.onclick = function(){
       form.style.display = (form.style.display === "none") ? "block" : "none";
-      if(form.style.display === "block"){ form.scrollIntoView({behavior:"smooth", block:"start"}); }
+      if(form.style.display === "block"){
+        form.scrollIntoView({behavior:"smooth", block:"start"});
+        (async function(){
+          try{
+            var userResult=await customerOrderDb.auth.getUser();
+            var user=userResult.data&&userResult.data.user;
+            if(!user)return;
+            var profileResult=await customerOrderDb.from("customer_profiles").select("full_name,phone,city").eq("user_id",user.id).maybeSingle();
+            var profile=profileResult.data;
+            if(profile){
+              if(!nameI.value)nameI.value=profile.full_name||"";
+              if(!phoneI.value)phoneI.value=profile.phone||"";
+              if(!cityI.value)cityI.value=profile.city||"";
+            }
+          }catch(prefillError){console.warn("Saved customer details could not be prefilled.",prefillError);}
+        })();
+      }
     };
 
     var sending = false;
