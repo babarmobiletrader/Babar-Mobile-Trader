@@ -93,6 +93,7 @@ h1{font-size:25px;margin:0 0 7px;color:#073b7b}.muted{color:#64748b;line-height:
  async function loadProfile(user){
    const {data,error}=await db.from('profiles').select('user_id,full_name,role,is_active,phone,city').eq('user_id',user.id).maybeSingle();
    if(error) throw error;
+   if(data && (data.role==='admin'||data.role==='staff') && data.is_active===true){location.replace('admin.html');return;}
    if(!data||data.role!=='customer'||data.is_active!==true){
      await db.auth.signOut();
      throw new Error('This is a customer-only area. Please use the correct customer account.');
