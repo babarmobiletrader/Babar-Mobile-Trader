@@ -26,7 +26,12 @@
 <header><a href="index.html">← BMT</a></header>
 <div class="wrap" id="app">Loading...</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+var MANAGER_URL = "https://ytzlkrbuppdagpvzsbdj.supabase.co";
+var MANAGER_KEY = "sb_publishable_MnHwQCaHoLsnic4v-EN8xA_AFqFLDA5";
+var customerOrderDb = window.supabase.createClient(MANAGER_URL, MANAGER_KEY);
+var guestOrderDb = window.supabase.createClient(MANAGER_URL, MANAGER_KEY, {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"bmt-guest-order-session"}});
 var WA = "923122741845";
 var LOGO = "IMG_4176.jpg";
 var ORDER_EMAIL = "info@babarmobiletrader.com";
@@ -195,44 +200,51 @@ fetch("products.json")
     };
 
     var sending = false;
-    send.onclick = function(){
-      if(sending) return;
-      var n = nameI.value.trim(), ph = phoneI.value.trim(), ci = cityI.value.trim(), ad = addrI.value.trim();
-      status.style.color = "#b00020";
-      if(!n || !ph || !ci || !ad){ status.textContent = "Please fill all fields."; return; }
-      if(ph.replace(/\D/g, "").length < 10){ status.textContent = "Please enter a valid phone number."; return; }
-      sending = true;
-      send.textContent = "Sending...";
-      status.textContent = "";
-      fetch("https://formsubmit.co/ajax/" + ORDER_EMAIL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: "New order: " + pname,
-          _template: "table",
-          Product: pname,
-          Price: priceText || "Ask for price",
-          Name: n,
-          Phone: ph,
-          City: ci,
-          Address: ad,
-          Link: location.href
-        })
-      })
-      .then(function(r){ return r.json(); })
-      .then(function(res){
-        if(res && (res.success === true || res.success === "true")){
-          form.textContent = "";
-          var ok = el("b", "", "Order received. We will contact you shortly to confirm.");
-          ok.style.color = "#0a7d2c";
-          form.appendChild(ok);
-        } else { throw new Error("fail"); }
-      })
-      .catch(function(){
-        sending = false;
-        send.textContent = "Send Order";
-        status.textContent = "Could not send. Please order on WhatsApp instead.";
-      });
+    send.onclick = async function(){
+      if(sending)return;
+      var n=nameI.value.trim(),ph=phoneI.value.trim(),ci=cityI.value.trim(),ad=addrI.value.trim();
+      status.style.color="#b00020";
+      if(!n||!ph||!ci||!ad){status.textContent="Please fill all fields.";return;}
+      if(ph.replace(/\\D/g,"").length<10){status.textContent="Please enter a valid phone number.";return;}
+      sending=true;send.textContent="Saving Order...";status.textContent="";
+      try{
+        var db=guestOrderDb,email="";
+        try{
+          var userResult=await customerOrderDb.auth.getUser();
+          var user=userResult.data&&userResult.data.user;
+          if(user){
+            var cp=await customerOrderDb.from("customer_profiles").select("user_id").eq("user_id",user.id).maybeSingle();
+            if(cp.data){db=customerOrderDb;email=user.email||"";}
+          }
+        }catch(authError){console.warn("Guest checkout will be used.",authError);}
+        var unitPrice=Number(p.price)||0;
+        var result=await db.rpc("create_website_order",{
+          p_customer_name:n,p_customer_phone:ph,p_customer_email:email,
+          p_customer_city:ci,p_delivery_address:ad,p_order_type:"Single Mobile",
+          p_items:[{product_id:null,product_title:pname+(p.spec?" | "+p.spec:""),quantity:1,unit_price:unitPrice}],
+          p_total_amount:unitPrice
+        });
+        if(result.error)throw result.error;
+        var saved=Array.isArray(result.data)?result.data[0]:result.data;
+        if(!saved||!saved.order_number)throw new Error("Order was not confirmed by the server.");
+        try{
+          var mail=await fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{
+            method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+            body:JSON.stringify({_subject:"New BMT Website Order #"+saved.order_number,_template:"table",
+              "Order Number":saved.order_number,Product:pname,Price:priceText||"Ask for price",
+              Name:n,Phone:ph,City:ci,Address:ad,Email:email||"Not provided",Website:location.href})
+          });
+          var mailResult=await mail.json();
+          if(!(mailResult&&(mailResult.success===true||mailResult.success==="true")))throw new Error("Email notification not confirmed");
+        }catch(mailError){console.warn("Order saved, email notification may be delayed.",mailError);}
+        form.textContent="";
+        var ok=el("b","","Order #"+saved.order_number+" received and saved. Our team will contact you shortly to confirm.");
+        ok.style.color="#0a7d2c";form.appendChild(ok);
+      }catch(err){
+        console.error("Order save failed.",err);
+        sending=false;send.textContent="Send Order";
+        status.textContent=err.message||"Could not save. Please try again or order on WhatsApp.";
+      }
     };
 
     var askMsg = "Hello, I want details about " + pname + ". " + location.href;
