@@ -104,10 +104,12 @@ nav{background:#075bc5;color:white}
 .btn-green{background:#fff;color:#075bc5;border:1px solid #c9dcf5;box-shadow:none}
 .heroTrust{display:flex;flex-wrap:wrap;gap:17px;margin-top:27px;color:#59718e;font-size:11px;font-weight:700}
 .heroTrust span{white-space:nowrap}
-.heroPhones{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
-.heroPhone{display:block;width:55%;height:315px;object-fit:contain;filter:drop-shadow(0 18px 20px #163f7225)}
-.heroPhoneBack{position:absolute;left:4%;top:10px;transform:rotate(-8deg) scale(.91);opacity:.96}
-.heroPhoneFront{position:relative;margin-left:23%;transform:rotate(5deg);z-index:1}
+.heroShowcase{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px;isolation:isolate}
+.showcase-orbit{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#d7eaff 0%,#e7f2ff 53%,#edf5ff 72%,transparent 73%);z-index:-1}
+.showcase-item{position:absolute;display:block;object-fit:contain;max-width:none;filter:drop-shadow(0 18px 20px #173f7225)}
+.showcase-iphone{height:330px;width:52%;right:15%;bottom:0;z-index:3;transform:rotate(2deg)}
+.showcase-airpods{height:155px;width:35%;left:0;top:35px;z-index:2;transform:rotate(-7deg)}
+.showcase-watch{height:180px;width:38%;left:0;bottom:4px;z-index:2;transform:rotate(-8deg)}
 
 /* Sections */
 section{padding:24px 0}
@@ -207,10 +209,11 @@ footer p{line-height:1.8}
  .hero p{font-size:14px;margin:12px 0}
  .hero .btn{padding:11px 14px;font-size:12px}
  .heroTrust{gap:9px 13px;margin-top:19px;font-size:10px}
- .heroPhones{min-height:225px;margin-top:2px}
- .heroPhone{height:225px;width:58%}
- .heroPhoneBack{left:5%;top:0}
- .heroPhoneFront{margin-left:23%}
+ .heroShowcase{min-height:265px;margin-top:0}
+ .showcase-orbit{width:245px;height:245px}
+ .showcase-iphone{height:250px;width:53%;right:11%}
+ .showcase-airpods{height:115px;width:34%;left:1%;top:24px}
+ .showcase-watch{height:135px;width:37%;left:0;bottom:0}
 }
 @media(max-width:400px){
  .nav-icon{padding:6px 5px;font-size:11px}
@@ -402,9 +405,11 @@ footer p{line-height:1.8}
    </div>
    <div class="heroTrust"><span>✓ Quality Devices</span><span>✓ Wholesale Deals</span><span>✓ Customer Support</span></div>
   </div>
-  <div class="heroPhones" aria-label="Featured iPhone collection">
-   <img class="heroPhone heroPhoneBack" src="https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4641.jpeg" alt="Featured iPhone from Babar Mobile Trader">
-   <img class="heroPhone heroPhoneFront" src="https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4912.jpeg" alt="Featured iPhone Pro Max from Babar Mobile Trader">
+  <div class="heroShowcase" aria-label="Featured Apple devices">
+   <div class="showcase-orbit"></div>
+   <img class="showcase-item showcase-airpods" src="https://www.pngpacks.com/uploads/data/1747/IMG_k8hbKcYnqbwU.png" alt="AirPods Pro">
+   <img class="showcase-item showcase-watch" src="https://images.priceoye.pk/samsung-s-galaxy-fit-3-pakistan-priceoye-afnxo-500x500.webp" alt="Smart watch">
+   <img class="showcase-item showcase-iphone" src="https://bestshop.com.py/img/1000x1000/products/599107242/iphone-18-pro-max-256gb-a3473-ll-a-esim-burgundy-cover-c.jpg" alt="iPhone 18 Pro Max in burgundy">
   </div>
  </div>
 </section>
