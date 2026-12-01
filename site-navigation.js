@@ -36,7 +36,7 @@
       ['New iPhones','new-iphones-karachi.html'],['Used iPhones','used-iphones-karachi.html'],['Samsung Phones','samsung-phones-karachi.html'],
       ['Google Pixel','google-pixel-karachi.html'],['Mobile Accessories','mobile-accessories-karachi.html'],['Mobile Prices','mobile-prices-karachi.html'],
       ['JV vs Non-PTA Guide','jv-vs-non-pta-iphone-karachi.html'],['Wholesale Registration','wholesale.html'],
-      ['Shopping Cart','index.html?openCart=1'],['Profile','customer-account.html'],['Contact Us','index.html#contact']
+      ['Shopping Cart','index.html?openCart=1'],['My Account','customer-account.html'],['Contact Us','index.html#contact']
     ];
     links.forEach(function(item){var a=make('a','',item[0]);a.href=item[1];drawer.appendChild(a);});
     document.body.appendChild(overlay);document.body.appendChild(drawer);
@@ -44,10 +44,10 @@
     function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('show');document.body.style.overflow='';}
     close.addEventListener('click',closeDrawer);overlay.addEventListener('click',closeDrawer);
     var bottom=make('nav','bmt-bottom-nav');bottom.setAttribute('aria-label','Quick navigation');
-    var items=[['⌂','Home','index.html#home'],['⌕','Explore','index.html#explore'],['▦','Categories','index.html#brands'],['🛒','Cart','index.html?openCart=1'],['♙','Profile','customer-account.html']];
+    var items=[['⌂','Home','index.html#home'],['⌕','Explore','index.html#explore'],['▦','Categories','index.html#brands'],['🛒','Cart','index.html?openCart=1'],['♙','Account','customer-account.html']];
     items.forEach(function(item){
       var a=make('a','');a.href=item[2];a.appendChild(make('span','bmt-nav-icon',item[0]));a.appendChild(make('span','',item[1]));
-      if((item[1]==='Home'&&home)||(item[1]==='Profile'&&/customer-account\.html$/i.test(location.pathname)))a.classList.add('active');
+      if((item[1]==='Home'&&home)||((item[1]==='Profile'||item[1]==='Account')&&/customer-account\.html$/i.test(location.pathname)))a.classList.add('active');
       if(item[1]==='Cart'&&home){a.href='#';a.addEventListener('click',function(e){e.preventDefault();var b=document.getElementById('cartOpen');if(b)b.click();});}
       bottom.appendChild(a);
     });
