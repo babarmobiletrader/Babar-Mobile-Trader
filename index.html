@@ -180,10 +180,20 @@ h2.sectionTitle{text-align:center;margin:0 0 16px;color:#073577}
 .order-status.error{color:#b00020}
 .order-status.success{color:#087d42}
 
-/* Footer */
-footer{background:#031b40;color:white;padding:30px 0}
-footer a{color:white}
+/* Premium multi-column footer */
+footer{background:#031b40;color:white;padding:38px 0 22px}
+footer a{color:#d9e8ff;text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff;text-decoration:underline}
 footer p{line-height:1.8}
+.footer-grid{display:grid;grid-template-columns:1.35fr repeat(4,minmax(0,1fr));gap:28px;padding:8px 0 28px}
+.footer-brand h2{margin:0 0 12px;color:#fff;font-size:21px;letter-spacing:.3px}
+.footer-brand p{margin:7px 0;color:#c6d8f4;font-size:13px}
+.footer-column h3{margin:3px 0 15px;color:#fff;font-size:14px}
+.footer-column a{display:block;margin:0 0 11px;font-size:13px;color:#c6d8f4}
+.footer-bottom{border-top:1px solid #ffffff24;padding-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-bottom .small{margin:0}
+@media(max-width:850px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.footer-brand{grid-column:1/-1}}
+@media(max-width:420px){.footer-grid{gap:20px 14px}.footer-column h3{font-size:13px}.footer-column a{font-size:12px}}
 .small{font-size:12px;color:#c6d8f4}
 
 @media(max-width:800px){
@@ -509,11 +519,44 @@ footer p{line-height:1.8}
 
 <footer id="contact">
  <div class="wrap">
-  <h2>BABAR MOBILE TRADER (BMT)</h2>
-  <p>Office D10, Sareena Family Mobile Market, Sakhi Hasan, North Nazimabad, Karachi</p>
-  <p>WhatsApp: <a href="https://wa.me/923122741845">0312-2741845</a></p>
-  <p>Email: <a href="mailto:info@babarmobiletrader.com">info@babarmobiletrader.com</a></p>
-  <p class="small">© 2026 Babar Mobile Trader. All rights reserved.</p>
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <h2>BABAR MOBILE TRADER (BMT)</h2>
+    <p>Office D10, Sareena Family Mobile Market, Sakhi Hasan, North Nazimabad, Karachi</p>
+    <p>WhatsApp: <a href="https://wa.me/923122741845">0312-2741845</a></p>
+    <p>Email: <a href="mailto:info@babarmobiletrader.com">info@babarmobiletrader.com</a></p>
+   </div>
+   <div class="footer-column">
+    <h3>Company</h3>
+    <a href="#home">About Us</a>
+    <a href="#contact">Contact Us</a>
+    <a href="mailto:info@babarmobiletrader.com?subject=Careers%20at%20Babar%20Mobile%20Trader">Careers</a>
+    <a href="#live-reviews">News &amp; Updates</a>
+   </div>
+   <div class="footer-column">
+    <h3>Customer Support</h3>
+    <a href="#live-faqs">FAQs</a>
+    <a href="https://wa.me/923122741845?text=Assalam-o-Alaikum%2C%20I%20need%20help%20from%20BMT%20Support." target="_blank" rel="noopener">Help Center</a>
+    <a href="https://wa.me/923122741845?text=Assalam-o-Alaikum%2C%20I%20have%20a%20question%20about%20warranty%20or%20returns." target="_blank" rel="noopener">Warranty &amp; Returns</a>
+    <a href="https://wa.me/923122741845?text=Assalam-o-Alaikum%2C%20please%20share%20shipping%20information." target="_blank" rel="noopener">Shipping Information</a>
+   </div>
+   <div class="footer-column">
+    <h3>Legal</h3>
+    <a href="mailto:info@babarmobiletrader.com?subject=Privacy%20Policy%20Request">Privacy Policy</a>
+    <a href="mailto:info@babarmobiletrader.com?subject=Terms%20and%20Conditions%20Request">Terms &amp; Conditions</a>
+    <a href="mailto:info@babarmobiletrader.com?subject=Secure%20Payment%20Information">Secure Payments</a>
+   </div>
+   <div class="footer-column">
+    <h3>Our Services</h3>
+    <a href="mailto:info@babarmobiletrader.com?subject=Sell%20Your%20Mobile">Sell Your Mobile</a>
+    <a href="https://wa.me/923122741845?text=Assalam-o-Alaikum%2C%20I%20am%20interested%20in%20a%20mobile%20trade-in." target="_blank" rel="noopener">Trade-In</a>
+    <a href="https://wa.me/923122741845?text=Assalam-o-Alaikum%2C%20please%20share%20PTA%20and%20commercial%20import%20information." target="_blank" rel="noopener">PTA &amp; Import Information</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <p class="small">© 2026 Babar Mobile Trader. All rights reserved.</p>
+   <p class="small">Used Mobile Phones | Trading | Commercial Import</p>
+  </div>
  </div>
 </footer>
 
