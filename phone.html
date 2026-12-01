@@ -63,7 +63,7 @@ var name = (new URLSearchParams(location.search).get("name") || "").trim();
 
 fetch("products.json")
   .then(function(r){ return r.json(); })
-  .then(function(data){
+  .then(async function(data){
     var list = Array.isArray(data) ? data : (data.products || []);
     var p = list.find(function(x){ return String(x.name).trim() === name; });
     app.textContent = "";
