@@ -205,6 +205,7 @@ footer p{line-height:1.8}
  .order-box{padding:16px}
 }
 </style>
+<link rel="stylesheet" href="site-navigation.css">
 </head>
 
 <body>
@@ -1023,5 +1024,6 @@ renderCart();
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("/bmt-app-sw.js").catch(error => console.warn("BMT app setup unavailable:", error)); }); }
 </script>
+<script src="site-navigation.js"></script>
 </body>
 </html>
