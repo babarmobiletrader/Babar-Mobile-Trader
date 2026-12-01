@@ -70,7 +70,16 @@ fetch("products.json")
     if(!p){ app.textContent = "Phone not found."; return; }
 
     var pname = p.name.trim();
-    document.title = pname + " | Babar Mobile Trader";
+    var productDescription = String(p.description || "").trim() || (pname + " available at Babar Mobile Trader in Karachi. Contact us to confirm current price, stock and PTA status.");
+    document.title = pname + " | Price & Availability in Karachi | Babar Mobile Trader";
+    var seoDescription = productDescription + " Check specifications, photos and availability. Contact Babar Mobile Trader, Karachi.";
+    var descriptionTag = document.querySelector('meta[name="description"]');
+    if (!descriptionTag) { descriptionTag = document.createElement("meta"); descriptionTag.name = "description"; document.head.appendChild(descriptionTag); }
+    descriptionTag.content = seoDescription.slice(0, 300);
+    var canonicalUrl = "https://www.babarmobiletrader.com/phone.html?name=" + encodeURIComponent(pname);
+    var canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (!canonicalTag) { canonicalTag = document.createElement("link"); canonicalTag.rel = "canonical"; document.head.appendChild(canonicalTag); }
+    canonicalTag.href = canonicalUrl;
 
     // Use the Product Manager's saved image list as the live source of truth.
     // This ensures removing a gallery photo in Admin Manager also removes it here.
@@ -99,6 +108,28 @@ fetch("products.json")
       if (p.img) pics.unshift(String(p.img).trim());
     }
     pics = pics.filter(function(v,i){ return v && pics.indexOf(v) === i; });
+    var productData = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": pname,
+      "description": seoDescription,
+      "brand": {"@type": "Brand", "name": String(p.brand || "Mobile Phone").trim()},
+      "image": pics,
+      "url": canonicalUrl
+    };
+    if (Number(p.price) > 0) {
+      productData.offers = {
+        "@type": "Offer",
+        "url": canonicalUrl,
+        "priceCurrency": "PKR",
+        "price": String(Number(p.price)),
+        "seller": {"@type": "Organization", "name": "Babar Mobile Trader"}
+      };
+    }
+    var productSchema = document.createElement("script");
+    productSchema.type = "application/ld+json";
+    productSchema.textContent = JSON.stringify(productData);
+    document.head.appendChild(productSchema);
 
     var main = el("img"); main.id = "main"; main.src = pics[0] || ""; main.alt = pname;
     app.appendChild(main);
