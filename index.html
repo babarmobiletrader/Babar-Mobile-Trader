@@ -104,12 +104,13 @@ nav{background:#075bc5;color:white}
 .btn-green{background:#fff;color:#075bc5;border:1px solid #c9dcf5;box-shadow:none}
 .heroTrust{display:flex;flex-wrap:wrap;gap:17px;margin-top:27px;color:#59718e;font-size:11px;font-weight:700}
 .heroTrust span{white-space:nowrap}
-.heroShowcase{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px;isolation:isolate}
-.showcase-orbit{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#d7eaff 0%,#e7f2ff 53%,#edf5ff 72%,transparent 73%);z-index:-1}
-.showcase-item{position:absolute;display:block;object-fit:contain;max-width:none;filter:drop-shadow(0 18px 20px #173f7225)}
-.showcase-iphone{height:330px;width:52%;right:15%;bottom:0;z-index:3;transform:rotate(2deg)}
-.showcase-airpods{height:155px;width:35%;left:0;top:35px;z-index:2;transform:rotate(-7deg)}
-.showcase-watch{height:180px;width:38%;left:0;bottom:4px;z-index:2;transform:rotate(-8deg)}
+.heroShowcase{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:13px;align-items:stretch;min-height:340px;padding:5px}
+.showcase-product{display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;border:1px solid #e4edf8;border-radius:18px;box-shadow:0 12px 28px #173f7210;min-width:0;min-height:0}
+.showcase-product img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;filter:none}
+.showcase-airpods{grid-column:1;grid-row:1}
+.showcase-watch{grid-column:1;grid-row:2}
+.showcase-iphone{grid-column:2;grid-row:1 / span 2}
+.showcase-iphone img{padding:8px}
 
 /* Sections */
 section{padding:24px 0}
@@ -209,11 +210,9 @@ footer p{line-height:1.8}
  .hero p{font-size:14px;margin:12px 0}
  .hero .btn{padding:11px 14px;font-size:12px}
  .heroTrust{gap:9px 13px;margin-top:19px;font-size:10px}
- .heroShowcase{min-height:265px;margin-top:0}
- .showcase-orbit{width:245px;height:245px}
- .showcase-iphone{height:250px;width:53%;right:11%}
- .showcase-airpods{height:115px;width:34%;left:1%;top:24px}
- .showcase-watch{height:135px;width:37%;left:0;bottom:0}
+ .heroShowcase{min-height:260px;gap:8px;padding:0}
+ .showcase-product{border-radius:13px}
+ .showcase-product img{width:100%;height:100%;object-fit:contain}
 }
 @media(max-width:400px){
  .nav-icon{padding:6px 5px;font-size:11px}
@@ -406,10 +405,15 @@ footer p{line-height:1.8}
    <div class="heroTrust"><span>✓ Quality Devices</span><span>✓ Wholesale Deals</span><span>✓ Customer Support</span></div>
   </div>
   <div class="heroShowcase" aria-label="Featured Apple devices">
-   <div class="showcase-orbit"></div>
-   <img class="showcase-item showcase-airpods" src="https://www.pngpacks.com/uploads/data/1747/IMG_k8hbKcYnqbwU.png" alt="AirPods Pro">
-   <img class="showcase-item showcase-watch" src="https://images.priceoye.pk/samsung-s-galaxy-fit-3-pakistan-priceoye-afnxo-500x500.webp" alt="Smart watch">
-   <img class="showcase-item showcase-iphone" src="https://bestshop.com.py/img/1000x1000/products/599107242/iphone-18-pro-max-256gb-a3473-ll-a-esim-burgundy-cover-c.jpg" alt="iPhone 18 Pro Max in burgundy">
+   <div class="showcase-product showcase-airpods">
+    <img src="https://www.apple.com.cn/v/airpods-pro/o/images/overview/welcome/hero__b0eal3mn03ua_large.jpg" alt="AirPods Pro with charging case">
+   </div>
+   <div class="showcase-product showcase-watch">
+    <img src="https://www.switch.sg/cdn/shop/files/IMG-18079955_m_jpeg_1_2c5492f3-d18f-4be6-bc56-e3e936776eff.jpg?v=1757490035" alt="Apple Watch">
+   </div>
+   <div class="showcase-product showcase-iphone">
+    <img src="https://www.onlineshop.docomobusiness.ntt.com/sites/default/files/media/service/mobile/product/iphone18promax/image/18ProMax_256GB_Burgundy_XL.webp" alt="iPhone 18 Pro Max in burgundy">
+   </div>
   </div>
  </div>
 </section>
