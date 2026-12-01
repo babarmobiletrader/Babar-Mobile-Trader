@@ -36,6 +36,7 @@
       ['New iPhones','new-iphones-karachi.html'],['Used iPhones','used-iphones-karachi.html'],['Samsung Phones','samsung-phones-karachi.html'],
       ['Google Pixel','google-pixel-karachi.html'],['Mobile Accessories','mobile-accessories-karachi.html'],['Mobile Prices','mobile-prices-karachi.html'],
       ['JV vs Non-PTA Guide','jv-vs-non-pta-iphone-karachi.html'],['Wholesale Registration','wholesale.html'],
+      ['iOS vs Android','ios-vs-android.html'],['PTA IMEI Check','pta-imei-check.html'],
       ['Shopping Cart','index.html?openCart=1'],['My Account','customer-account.html'],['Contact Us','index.html#contact']
     ];
     links.forEach(function(item){var a=make('a','',item[0]);a.href=item[1];drawer.appendChild(a);});
