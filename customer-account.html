@@ -136,7 +136,7 @@ h1{font-size:26px;margin:0 0 7px;color:#073b7b}h2{font-size:19px;color:#0b3d78;m
   e.preventDefault();const b=$("signupSubmit");b.disabled=true;b.textContent="Creating Account...";
   try{
    const phone=$("signupPhone").value.trim();if(phone.replace(/\D/g,"").length<10)throw new Error("Please enter a valid mobile number.");
-   const {data,error}=await db.auth.signUp({email:$("signupEmail").value.trim().toLowerCase(),password:$("signupPassword").value,options:{data:{full_name:$("fullName").value.trim(),phone}}});
+   const {data,error}=await db.auth.signUp({email:$("signupEmail").value.trim().toLowerCase(),password:$("signupPassword").value,options:{emailRedirectTo:location.origin+"/customer-account.html",data:{full_name:$("fullName").value.trim(),phone}}});
    if(error)throw error;
    if(data.session&&data.user){await loadAccount(data.user);}
    else msg($("authMessage"),"Your account has been created. Please confirm your email using the link sent to your inbox, then sign in here.","success");
@@ -145,7 +145,7 @@ h1{font-size:26px;margin:0 0 7px;color:#073b7b}h2{font-size:19px;color:#0b3d78;m
  });
  $("forgotPassword").addEventListener("click",async()=>{
   const email=$("loginEmail").value.trim();if(!email){msg($("authMessage"),"Enter your email address first.","error");return;}
-  try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/reset-password.html"});if(error)throw error;msg($("authMessage"),"Password recovery email sent. Check your inbox and spam folder.","success");}
+  try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/customer-reset-password.html"});if(error)throw error;msg($("authMessage"),"Password recovery email sent. Check your inbox and spam folder.","success");}
   catch(err){msg($("authMessage"),err.message,"error");}
  });
  $("profileForm").addEventListener("submit",async e=>{
