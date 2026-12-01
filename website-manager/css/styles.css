@@ -34,3 +34,16 @@
  .auth-wrap .brand-mark{width:50px!important;height:50px!important;min-width:50px;flex-basis:50px;padding:4px}
  .auth-wrap .brand-name{font-size:15px}
 }
+
+/* Accessible close controls for the mobile manager sidebar and product image previews. */
+.sidebar-close{display:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;font-size:22px;line-height:1;width:36px;height:36px;align-items:center;justify-content:center}
+.sidebar-backdrop{display:none}
+.image-item{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.image-item img{display:block}
+.image-remove{position:absolute;top:-8px;right:-8px;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#b42318;color:#fff;font-size:19px;line-height:18px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 5px #0003;z-index:2}
+@media(max-width:800px){
+ .sidebar-close{display:inline-flex;position:absolute;top:14px;right:12px;z-index:8}
+ .sidebar>.brand{padding-right:38px}
+ .sidebar-backdrop.show{display:block;position:fixed;inset:0;background:#10203366;z-index:4}
+ .sidebar{z-index:5}
+}
