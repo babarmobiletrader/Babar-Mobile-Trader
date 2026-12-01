@@ -661,102 +661,83 @@ document.addEventListener("keydown",function(event){
  }
 });
 
-/* Send order to the existing FormSubmit email */
-orderForm.addEventListener("submit",function(event){
+/* Save each website order in the Business Manager database, linked to the signed-in customer when available */
+orderForm.addEventListener("submit",async function(event){
  event.preventDefault();
- if(!currentOrderItems.length) return;
-
+ if(!currentOrderItems.length)return;
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
  const city=document.getElementById("customerCity").value.trim();
  const address=document.getElementById("customerAddress").value.trim();
-
  orderStatus.className="order-status error";
- if(!name || !phone || !city || !address){
-  orderStatus.textContent="Please fill all fields.";
-  return;
- }
- if(phone.replace(/\D/g,"").length<10){
-  orderStatus.textContent="Please enter a valid phone number.";
-  return;
- }
-
- orderSubmit.disabled=true;
- orderSubmit.textContent="Sending...";
- orderStatus.textContent="";
-
+ if(!name||!phone||!city||!address){orderStatus.textContent="Please fill all fields.";return;}
+ if(phone.replace(/\\D/g,"").length<10){orderStatus.textContent="Please enter a valid phone number.";return;}
+ orderSubmit.disabled=true;orderSubmit.textContent="Saving Order...";orderStatus.textContent="";
  const total=currentOrderItems.reduce((sum,item)=>sum+(item.price*item.qty),0);
  const orderLines=currentOrderItems.map((item,index)=>
-  (index+1)+". "+item.name+
-  (item.spec?" | "+item.spec:"")+
-  " | Quantity: "+item.qty+
+  (index+1)+". "+item.name+(item.spec?" | "+item.spec:"")+" | Quantity: "+item.qty+
   " | Unit Price: "+(item.price?formatMoney(item.price):"Please confirm")+
   " | Amount: "+(item.price?formatMoney(item.price*item.qty):"Please confirm")
- ).join("\n");
-
- fetch("https://formsubmit.co/ajax/"+orderEmail,{
-  method:"POST",
-  headers:{
-   "Content-Type":"application/json",
-   "Accept":"application/json"
-  },
-  body:JSON.stringify({
-   _subject:document.getElementById("orderSubject").value,
-   _template:"table",
-   Products:orderLines,
-   Total:formatMoney(total),
-   "Order Type":currentOrderType,
-   Name:name,
-   Phone:phone,
-   City:city,
-   Address:address,
-   Website:location.href
-  })
- })
- .then(response=>response.json())
- .then(async result=>{
-  if(result && (result.success===true || result.success==="true")){
-   try{
-    const orderId=crypto.randomUUID();
-    const {error:orderError}=await bmtPublicDb.from("orders").insert({
-     id:orderId,order_number:Date.now(),customer_name:name,customer_phone:phone,
-     delivery_address:city+", "+address,status:"New",notes:currentOrderType+" | Submitted from website",
-     total_amount:total
-    });
-    if(orderError)throw orderError;
-    const itemRows=currentOrderItems.map(item=>({
-     order_id:orderId,product_id:item.productId||null,product_title:item.name+(item.spec?" | "+item.spec:""),
-     quantity:item.qty,unit_price:item.price,line_total:item.price*item.qty
-    }));
-    const {error:itemError}=await bmtPublicDb.from("order_items").insert(itemRows);
-    if(itemError)throw itemError;
-   }catch(saveError){console.error("Order email sent; saving order in Business Manager failed.",saveError);}
-   orderForm.innerHTML=
-    '<div style="text-align:center;padding:25px 5px">'+
-    '<h2 style="color:#087d42">Order Received!</h2>'+
-    '<p>Thank you. We will contact you shortly to confirm your order.</p>'+
-    '<button type="button" class="order-submit" id="finishOrder">Close</button>'+
-    '</div>';
-   if(currentOrderType==="Cart Order"){
-    cartProducts=[];
-    saveCart();
-    renderCart();
+ );
+ const items=currentOrderItems.map(item=>({
+  product_id:item.productId||null,
+  product_title:item.name+(item.spec?" | "+item.spec:""),
+  quantity:item.qty,
+  unit_price:item.price
+ }));
+ try{
+  let orderDb=bmtGuestOrderDb;
+  let customerEmail="";
+  try{
+   const {data:userData}=await bmtPublicDb.auth.getUser();
+   const user=userData&&userData.user;
+   if(user){
+    const {data:customerProfile}=await bmtPublicDb.from("customer_profiles").select("user_id").eq("user_id",user.id).maybeSingle();
+    if(customerProfile){orderDb=bmtPublicDb;customerEmail=user.email||"";}
    }
-   document.getElementById("finishOrder").addEventListener("click",function(){
-    closeOrderForm();
-    location.reload();
+  }catch(authCheckError){console.warn("Guest checkout will be used.",authCheckError);}
+  const {data:savedOrder,error:saveError}=await orderDb.rpc("create_website_order",{
+   p_customer_name:name,
+   p_customer_phone:phone,
+   p_customer_email:customerEmail,
+   p_customer_city:city,
+   p_delivery_address:address,
+   p_order_type:currentOrderType,
+   p_items:items,
+   p_total_amount:total
+  });
+  if(saveError)throw saveError;
+  const orderRecord=Array.isArray(savedOrder)?savedOrder[0]:savedOrder;
+  if(!orderRecord||!orderRecord.order_number)throw new Error("Order was not confirmed by the server.");
+  let emailNotice="";
+  try{
+   const emailResponse=await fetch("https://formsubmit.co/ajax/"+orderEmail,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({
+     _subject:"New BMT Website Order #"+orderRecord.order_number,
+     _template:"table",
+     "Order Number":orderRecord.order_number,
+     "Order Type":currentOrderType,
+     Products:orderLines.join("\\n"),
+     Total:formatMoney(total),
+     Name:name,Phone:phone,City:city,Address:address,
+     Email:customerEmail||"Not provided",
+     Website:location.href
+    })
    });
-  }else{
-   throw new Error("Order submission was not confirmed.");
-  }
- })
- .catch(error=>{
-  console.error(error);
-  orderSubmit.disabled=false;
-  orderSubmit.textContent="Send Order";
+   const emailResult=await emailResponse.json();
+   if(!(emailResult&&(emailResult.success===true||emailResult.success==="true")))throw new Error("Email notification not confirmed");
+  }catch(emailError){console.warn("Order saved, but email notification could not be sent.",emailError);emailNotice=" Our team notification email may be delayed, but your order is saved.";}
+  orderForm.innerHTML='<div style="text-align:center;padding:25px 5px"><h2 style="color:#087d42">Order Received!</h2><p>Your order #'+String(orderRecord.order_number)+' has been saved. Our team will contact you shortly to confirm it.'+emailNotice+'</p><button type="button" class="order-submit" id="finishOrder">Close</button></div>';
+  if(currentOrderType==="Cart Order"){cartProducts=[];saveCart();renderCart();}
+  document.getElementById("finishOrder").addEventListener("click",function(){closeOrderForm();location.reload();});
+ }catch(error){
+  console.error("Website order could not be saved.",error);
+  orderSubmit.disabled=false;orderSubmit.textContent="Send Order";
   orderStatus.className="order-status error";
-  orderStatus.textContent="Could not send your order. Please try again or contact us on WhatsApp.";
- });
+  orderStatus.textContent=error.message||"Could not save your order. Please try again or contact us on WhatsApp.";
+ }
 });
 
 /* Cart Send Order button */
@@ -922,6 +903,9 @@ const BMT_MANAGER_URL="https://ytzlkrbuppdagpvzsbdj.supabase.co";
 const BMT_MANAGER_KEY="sb_publishable_MnHwQCaHoLsnic4v-EN8xA_AFqFLDA5";
 const bmtPublicDb=window.supabase.createClient(BMT_MANAGER_URL,BMT_MANAGER_KEY);
 window.bmtPublicDb=bmtPublicDb;
+const bmtGuestOrderDb=window.supabase.createClient(BMT_MANAGER_URL,BMT_MANAGER_KEY,{
+ auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"bmt-guest-order-session"}
+});
 
 async function loadPublicCms(){
  let loadedProducts=false;
