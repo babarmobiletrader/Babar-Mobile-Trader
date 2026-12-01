@@ -72,12 +72,33 @@ fetch("products.json")
     var pname = p.name.trim();
     document.title = pname + " | Babar Mobile Trader";
 
-    var pics = [];
-    if(p.gallery){
-      pics = String(p.gallery).split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    // Use the Product Manager's saved image list as the live source of truth.
+    // This ensures removing a gallery photo in Admin Manager also removes it here.
+    var imageRecord = null;
+    try {
+      var imageResult = await customerOrderDb.from("products")
+        .select("image_url,gallery_urls")
+        .eq("title", pname)
+        .maybeSingle();
+      if (imageResult && !imageResult.error && imageResult.data) imageRecord = imageResult.data;
+    } catch (imageError) {
+      console.warn("Managed product images could not be loaded.", imageError);
     }
-    if(p.img){ pics.unshift(String(p.img).trim()); }
-    pics = pics.filter(function(v,i){ return pics.indexOf(v) === i; });
+
+    var pics = [];
+    if (imageRecord) {
+      if (imageRecord.image_url) pics.push(String(imageRecord.image_url).trim());
+      if (imageRecord.gallery_urls) {
+        pics = pics.concat(String(imageRecord.gallery_urls).split(",").map(function(s){ return s.trim(); }).filter(Boolean));
+      }
+    } else {
+      // Fallback for products not yet created in Product Manager.
+      if (p.gallery) {
+        pics = String(p.gallery).split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+      }
+      if (p.img) pics.unshift(String(p.img).trim());
+    }
+    pics = pics.filter(function(v,i){ return v && pics.indexOf(v) === i; });
 
     var main = el("img"); main.id = "main"; main.src = pics[0] || ""; main.alt = pname;
     app.appendChild(main);
