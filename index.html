@@ -646,6 +646,19 @@ function openOrderForm(items,type){
  orderSubmit.textContent="Send Order";
  orderModal.classList.add("show");
  document.body.classList.add("drawer-open");
+ (async function(){
+  try{
+   const {data:userData}=await bmtPublicDb.auth.getUser();
+   const user=userData&&userData.user;
+   if(!user)return;
+   const {data:profile}=await bmtPublicDb.from("customer_profiles").select("full_name,phone,city").eq("user_id",user.id).maybeSingle();
+   if(!profile)return;
+   const nameField=document.getElementById("customerName"),phoneField=document.getElementById("customerPhone"),cityField=document.getElementById("customerCity");
+   if(nameField&&!nameField.value)nameField.value=profile.full_name||"";
+   if(phoneField&&!phoneField.value)phoneField.value=profile.phone||"";
+   if(cityField&&!cityField.value)cityField.value=profile.city||"";
+  }catch(prefillError){console.warn("Saved customer details could not be prefilled.",prefillError);}
+ })();
 }
 function closeOrderForm(){
  orderModal.classList.remove("show");
