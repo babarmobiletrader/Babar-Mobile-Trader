@@ -43,9 +43,6 @@
     function openDrawer(){drawer.classList.add('open');overlay.classList.add('show');document.body.style.overflow='hidden';}
     function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('show');document.body.style.overflow='';}
     close.addEventListener('click',closeDrawer);overlay.addEventListener('click',closeDrawer);
-    if(home){
-      var oldMenu=document.getElementById('menuOpen');if(oldMenu)oldMenu.addEventListener('click',openDrawer);
-    }
     var bottom=make('nav','bmt-bottom-nav');bottom.setAttribute('aria-label','Quick navigation');
     var items=[['⌂','Home','index.html#home'],['⌕','Explore','index.html#explore'],['▦','Categories','index.html#brands'],['🛒','Cart','index.html?openCart=1'],['♙','Profile','login.html']];
     items.forEach(function(item){
