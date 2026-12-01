@@ -1,0 +1,23 @@
+/* BMT shared navigation */
+.bmt-topbar{position:sticky;top:0;z-index:900;background:#075bc5;color:#fff;display:flex;align-items:center;gap:9px;padding:9px max(12px,calc((100% - 1100px)/2));box-shadow:0 2px 8px #0002}
+.bmt-topbar button,.bmt-topbar a{border:0;background:transparent;color:#fff;text-decoration:none;font-weight:700;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.bmt-topbar button:active,.bmt-topbar a:active{background:#087ff4}
+.bmt-top-search{flex:1;min-width:60px;border:0;border-radius:22px;padding:11px 14px;font-size:14px;outline:none}
+.bmt-top-actions{display:flex;align-items:center;gap:3px}
+.bmt-bell-wrap{position:relative}
+.bmt-notice{display:none;position:absolute;right:0;top:42px;width:min(270px,80vw);background:#fff;color:#173f72;padding:14px;border-radius:10px;box-shadow:0 6px 24px #0003;font-size:13px;line-height:1.5}
+.bmt-notice.show{display:block}
+.bmt-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:950;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #d8e4f3;box-shadow:0 -3px 14px #173f7218;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bmt-bottom-nav a,.bmt-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;border:0;background:transparent;color:#31577d;text-decoration:none;font-size:11px;font-weight:700;padding:5px 2px;cursor:pointer}
+.bmt-bottom-nav .bmt-nav-icon{font-size:19px;line-height:1.1}
+.bmt-bottom-nav a.active{color:#075bc5}
+.bmt-global-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:1100}
+.bmt-global-overlay.show{display:block}
+.bmt-global-drawer{position:fixed;z-index:1101;top:0;bottom:0;left:0;width:min(330px,88vw);overflow:auto;background:#fff;transform:translateX(-105%);transition:transform .22s ease;padding:18px;box-shadow:5px 0 24px #0003}
+.bmt-global-drawer.open{transform:translateX(0)}
+.bmt-drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2eaf4;padding-bottom:12px;margin-bottom:10px;color:#075bc5}
+.bmt-drawer-head button{border:0;background:#eef5ff;color:#075bc5;border-radius:8px;padding:7px 12px;font-size:22px}
+.bmt-global-drawer a{display:block;padding:12px 8px;border-bottom:1px solid #edf2f8;color:#174477;text-decoration:none;font-weight:700}
+body{padding-bottom:76px}
+@media(min-width:700px){.bmt-bottom-nav{padding-left:max(4px,calc((100% - 760px)/2));padding-right:max(4px,calc((100% - 760px)/2))}}
+@media(max-width:420px){.bmt-topbar{gap:3px;padding-left:7px;padding-right:7px}.bmt-topbar button,.bmt-topbar a{padding:8px 7px;font-size:13px}.bmt-top-search{padding:10px 11px}}
