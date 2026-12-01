@@ -47,7 +47,7 @@
     var items=[['⌂','Home','index.html#home'],['⌕','Explore','index.html#explore'],['▦','Categories','index.html#brands'],['🛒','Cart','index.html?openCart=1'],['♙','Profile','customer-account.html']];
     items.forEach(function(item){
       var a=make('a','');a.href=item[2];a.appendChild(make('span','bmt-nav-icon',item[0]));a.appendChild(make('span','',item[1]));
-      if((item[1]==='Home'&&home)||(item[1]==='Profile'&&/login\.html$/i.test(location.pathname)))a.classList.add('active');
+      if((item[1]==='Home'&&home)||(item[1]==='Profile'&&/customer-account\.html$/i.test(location.pathname)))a.classList.add('active');
       if(item[1]==='Cart'&&home){a.href='#';a.addEventListener('click',function(e){e.preventDefault();var b=document.getElementById('cartOpen');if(b)b.click();});}
       bottom.appendChild(a);
     });
