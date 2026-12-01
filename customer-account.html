@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075bc5">
+<title>My Account | Babar Mobile Trader</title>
+<meta name="description" content="Manage your Babar Mobile Trader customer account.">
+<link rel="icon" href="/IMG_4176.jpg" type="image/jpeg">
+<link rel="stylesheet" href="site-navigation.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8fe;color:#17365f;font-family:Arial,sans-serif}
+.account-wrap{width:min(100% - 28px,520px);margin:34px auto 50px}
+.account-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:22px}
+.account-brand img{width:58px;height:58px;object-fit:contain}.account-brand strong{font-size:19px;color:#073b7b}
+.account-card{background:#fff;border:1px solid #e0eaf7;border-radius:16px;padding:24px;box-shadow:0 8px 28px #123a7010}
+h1{font-size:25px;margin:0 0 7px;color:#073b7b}.muted{color:#64748b;line-height:1.55;margin:0 0 20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.tabs button,.primary,.secondary,.signout{border:0;border-radius:9px;padding:12px;font-weight:700;cursor:pointer}
+.tabs button{background:#edf4fd;color:#24517f}.tabs button.active,.primary{background:#075bc5;color:#fff}
+.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input{width:100%;border:1px solid #cbd8e8;border-radius:9px;padding:13px;font-size:16px;background:#fff;color:#17365f}
+.field input:focus{outline:2px solid #9cc9ff;border-color:#075bc5}
+.primary{width:100%;font-size:15px;margin-top:8px}.secondary{background:#edf4fd;color:#075bc5;width:100%;margin-top:10px}
+.signout{background:#fff0f0;color:#b42318;width:100%;margin-top:18px}
+.note{font-size:13px;line-height:1.5;margin-top:14px;color:#52677f;overflow-wrap:anywhere}
+.error{color:#b42318}.success{color:#087443}
+.hidden{display:none!important}.account-summary{background:#f1f6fd;border-radius:10px;padding:14px;margin:16px 0;line-height:1.6;font-size:14px}
+@media(max-width:480px){.account-wrap{margin-top:20px}.account-card{padding:19px}.account-brand strong{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="account-wrap">
+  <div class="account-brand">
+    <img src="/IMG_4176.jpg" alt="Babar Mobile Trader logo">
+    <strong>BABAR MOBILE TRADER</strong>
+  </div>
+  <section class="account-card" id="authCard">
+    <h1>Welcome</h1>
+    <p class="muted">Sign in to your customer account or create one in a few simple steps.</p>
+    <div class="tabs">
+      <button type="button" id="showLogin" class="active">Sign In</button>
+      <button type="button" id="showSignup">Create Account</button>
+    </div>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">Email Address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+      <button class="primary" type="submit" id="loginSubmit">Sign In</button>
+      <button class="secondary" type="button" id="forgotPassword">Forgot Password?</button>
+    </form>
+    <form id="signupForm" class="hidden">
+      <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" autocomplete="name" placeholder="Your name" required maxlength="100"></div>
+      <div class="field"><label for="signupPhone">Mobile Number <span style="font-weight:400;color:#64748b">(Optional)</span></label><input id="signupPhone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="field"><label for="signupEmail">Email Address</label><input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="signupPassword">Create Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
+      <button class="primary" type="submit" id="signupSubmit">Create Account</button>
+    </form>
+    <div id="authMessage" class="note" role="status" aria-live="polite"></div>
+  </section>
+  <section class="account-card hidden" id="profileCard">
+    <h1>My Account</h1>
+    <p class="muted">Manage your customer details.</p>
+    <div class="account-summary" id="accountEmail"></div>
+    <form id="profileForm">
+      <div class="field"><label for="profileName">Full Name</label><input id="profileName" type="text" maxlength="100" required></div>
+      <div class="field"><label for="profilePhone">Mobile Number</label><input id="profilePhone" type="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="field"><label for="profileCity">City</label><input id="profileCity" type="text" placeholder="e.g. Karachi" maxlength="80"></div>
+      <button class="primary" type="submit" id="saveProfile">Save Changes</button>
+    </form>
+    <div id="profileMessage" class="note" role="status" aria-live="polite"></div>
+    <button class="signout" type="button" id="signOut">Sign Out</button>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+(function(){
+ const db=window.bmtSupabase;
+ const $=id=>document.getElementById(id);
+ const authCard=$('authCard'),profileCard=$('profileCard');
+ let currentUser=null;
+ function message(el,text,type){el.textContent=text;el.className='note '+(type||'');}
+ function showTab(tab){
+   const login=tab==='login';
+   $('loginForm').classList.toggle('hidden',!login);
+   $('signupForm').classList.toggle('hidden',login);
+   $('showLogin').classList.toggle('active',login);
+   $('showSignup').classList.toggle('active',!login);
+   message($('authMessage'),'');
+ }
+ $('showLogin').addEventListener('click',()=>showTab('login'));
+ $('showSignup').addEventListener('click',()=>showTab('signup'));
+ async function loadProfile(user){
+   const {data,error}=await db.from('profiles').select('user_id,full_name,role,is_active,phone,city').eq('user_id',user.id).maybeSingle();
+   if(error) throw error;
+   if(!data||data.role!=='customer'||data.is_active!==true){
+     await db.auth.signOut();
+     throw new Error('This is a customer-only area. Please use the correct customer account.');
+   }
+   currentUser=user;
+   authCard.classList.add('hidden');profileCard.classList.remove('hidden');
+   $('accountEmail').textContent='Signed in as '+(user.email||'Customer');
+   $('profileName').value=data.full_name||user.user_metadata?.full_name||'';
+   $('profilePhone').value=data.phone||user.user_metadata?.phone||'';
+   $('profileCity').value=data.city||'';
+ }
+ $('loginForm').addEventListener('submit',async e=>{
+   e.preventDefault();const btn=$('loginSubmit');btn.disabled=true;btn.textContent='Signing In...';
+   try{
+     const {data,error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+     if(error)throw error;
+     await loadProfile(data.user);
+   }catch(err){message($('authMessage'),err.message,'error');}
+   btn.disabled=false;btn.textContent='Sign In';
+ });
+ $('signupForm').addEventListener('submit',async e=>{
+   e.preventDefault();const btn=$('signupSubmit');btn.disabled=true;btn.textContent='Creating Account...';
+   try{
+     const fullName=$('fullName').value.trim(),phone=$('signupPhone').value.trim();
+     const {data,error}=await db.auth.signUp({
+       email:$('signupEmail').value.trim(),
+       password:$('signupPassword').value,
+       options:{emailRedirectTo:location.origin+'/customer-account.html',data:{full_name:fullName,phone:phone}}
+     });
+     if(error)throw error;
+     if(data.session&&data.user){await loadProfile(data.user);}
+     else message($('authMessage'),'Account created. Please check your email and confirm your address, then return here to sign in.','success');
+   }catch(err){message($('authMessage'),err.message,'error');}
+   btn.disabled=false;btn.textContent='Create Account';
+ });
+ $('forgotPassword').addEventListener('click',async()=>{
+   const email=$('loginEmail').value.trim();
+   if(!email){message($('authMessage'),'Enter your email address first.','error');return;}
+   try{
+     const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/reset-password.html'});
+     if(error)throw error;
+     message($('authMessage'),'Password recovery email sent. Please check your inbox and spam folder.','success');
+   }catch(err){message($('authMessage'),err.message,'error');}
+ });
+ $('profileForm').addEventListener('submit',async e=>{
+   e.preventDefault();if(!currentUser)return;
+   const btn=$('saveProfile');btn.disabled=true;btn.textContent='Saving...';
+   try{
+     const {error}=await db.from('profiles').update({full_name:$('profileName').value.trim(),phone:$('profilePhone').value.trim()||null,city:$('profileCity').value.trim()||null}).eq('user_id',currentUser.id);
+     if(error)throw error;
+     message($('profileMessage'),'Your profile has been updated.','success');
+   }catch(err){message($('profileMessage'),err.message,'error');}
+   btn.disabled=false;btn.textContent='Save Changes';
+ });
+ $('signOut').addEventListener('click',async()=>{
+   const {error}=await db.auth.signOut();
+   if(error){message($('profileMessage'),error.message,'error');return;}
+   currentUser=null;profileCard.classList.add('hidden');authCard.classList.remove('hidden');showTab('login');
+ });
+ db.auth.getSession().then(async({data,error})=>{
+   if(error){message($('authMessage'),error.message,'error');return;}
+   if(data.session?.user){try{await loadProfile(data.session.user);}catch(err){authCard.classList.remove('hidden');message($('authMessage'),err.message,'error');}}
+ });
+})();
+</script>
+</body>
+</html>
