@@ -75,9 +75,10 @@ fetch("products.json")
     if(!p){ app.textContent = "Phone not found."; return; }
 
     var pname = p.name.trim();
-    var productDescription = String(p.description || "").trim() || (pname + " available at Babar Mobile Trader in Karachi. Contact us to confirm current price, stock and PTA status.");
-    document.title = pname + " | Price & Availability in Karachi | Babar Mobile Trader";
-    var seoDescription = productDescription + " Check specifications, photos and availability. Contact Babar Mobile Trader, Karachi.";
+    var productDescription = String(p.description || "").trim() || (pname + " at Babar Mobile Trader, Karachi, Pakistan. Enquire for current price, stock, device condition and PTA status.");
+    var locationTitle = /charger|watch|accessor/i.test(pname) ? "Price & Availability" : "Price, Specifications & Availability";
+    document.title = pname + " | " + locationTitle + " | Babar Mobile Trader";
+    var seoDescription = productDescription + " View photos and technical details. Retail and international wholesale enquiries welcome. Contact Babar Mobile Trader, Pakistan.";
     var descriptionTag = document.querySelector('meta[name="description"]');
     if (!descriptionTag) { descriptionTag = document.createElement("meta"); descriptionTag.name = "description"; document.head.appendChild(descriptionTag); }
     descriptionTag.content = seoDescription.slice(0, 300);
@@ -153,12 +154,12 @@ fetch("products.json")
     productSchema.textContent = JSON.stringify(productData);
     document.head.appendChild(productSchema);
 
-    var main = el("img"); main.id = "main"; main.src = pics[0] || ""; main.alt = pname;
+    var main = el("img"); main.id = "main"; main.src = pics[0] || ""; main.alt = pname + " at Babar Mobile Trader"; main.loading = "eager"; main.decoding = "async"; main.fetchPriority = "high";
     app.appendChild(main);
 
     var thumbs = el("div"); thumbs.id = "thumbs";
     pics.forEach(function(u, i){
-      var t = el("img", i === 0 ? "active" : ""); t.src = u; t.alt = pname;
+      var t = el("img", i === 0 ? "active" : ""); t.src = u; t.alt = pname + " product photo " + (i+1); t.loading = "lazy"; t.decoding = "async";
       t.onclick = function(){
         main.src = u;
         thumbs.querySelectorAll("img").forEach(function(x){ x.classList.remove("active"); });
