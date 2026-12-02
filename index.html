@@ -13,7 +13,7 @@
 
 
 <title>Babar Mobile Trader | Used iPhones, Phones & International Wholesale Enquiries</title>
-<meta name="description" content="Explore used iPhones, Google Pixel, Samsung phones and mobile accessories at Babar Mobile Trader. Retail and international wholesale enquiries welcome. Contact our Karachi, Pakistan team.">
+<meta name="description" content="Browse used iPhones, Google Pixel, Samsung phones and accessories at Babar Mobile Trader, Karachi, Pakistan. Retail and worldwide wholesale enquiries welcome.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.babarmobiletrader.com/">
 <link rel="icon" href="https://www.babarmobiletrader.com/IMG_4176.jpg" type="image/jpeg">
@@ -162,7 +162,7 @@ h2.sectionTitle{text-align:center;margin:0 0 16px;color:#073577}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .product{background:white;border:1px solid #e0eafa;border-radius:12px;padding:14px;box-shadow:0 4px 15px #173f7210;display:flex;flex-direction:column;min-width:0}
 .product-image-link{display:block}
-.product img{width:100%;height:190px;object-fit:contain}
+.product img{display:block;width:100%;height:190px;object-fit:contain;content-visibility:auto} .product h3{line-height:1.35;min-height:43px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .stock{font-size:11px;color:#087d42;font-weight:bold}
 .product h3{font-size:16px;margin:12px 0 5px}
 .product h3 a{color:#163d70}
@@ -456,7 +456,7 @@ footer p{line-height:1.8}
   <div class="heroCopy">
    <div class="heroEyebrow"><span></span> PREMIUM SMARTPHONES • WHOLESALE DEALS</div>
    <h1>Find your next<br><span>perfect phone.</span></h1>
-   <p>Explore quality smartphones, PTA-approved iPhones and trusted wholesale deals — all in one place.</p>
+   <p>Explore quality iPhones, Google Pixel, Samsung and more. Retail customers, international dealers and bulk buyers are welcome to enquire with our Karachi team.</p>
    <div class="heroActions">
     <a class="btn" href="#mobiles">Explore Mobiles <span aria-hidden="true">→</span></a>
     <a class="btn btn-green" href="https://wa.me/923122741845" target="_blank" rel="noopener">Chat with Us</a>
@@ -993,7 +993,7 @@ function renderProducts(){
    <article class="product">
     <span class="stock">${escapeHTML(product.stock||"Check availability")}</span>
     <a class="product-image-link" href="phone.html?name=${encodeURIComponent(product.name)}">
-     <img loading="lazy" src="${escapeHTML(product.img||"")}"
+     <img loading="lazy" decoding="async" width="480" height="480" src="${escapeHTML(product.img||"")}">
       alt="${escapeHTML(product.name)}"
       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
      <div style="display:none;background:#f1f6fd;padding:35px 5px;text-align:center;color:#60748e">Product image unavailable</div>
