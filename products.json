@@ -22,7 +22,7 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "description": "Best deal in i phone",
+    "description": "Apple iPhone 17 Pro Max. Confirm exact storage, colour, condition and PTA status before ordering.",
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4907.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4908.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4909.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4910.jpeg"
   },
   {
@@ -35,11 +35,11 @@
     "stock": "Available",
     "condition": "Used",
     "pta": "Pta approved",
-    "description": "Like new",
+    "description": "Like new condition. PTA approved. 256GB storage. Confirm device condition and availability before ordering.",
     "gallery": ""
   },
   {
-    "name": "iPhone 15 Pro Max -used/pta approved",
+    "name": "iPhone 15 Pro Max",
     "spec": "256GB",
     "price": 280000,
     "oldPrice": 300000,
@@ -51,7 +51,7 @@
     "description": "Best deal"
   },
   {
-    "name": "iPhone 18 Pro Max -NEW BOX PACK",
+    "name": "iPhone 18 Pro Max – New Box Pack",
     "spec": "256/512GB",
     "price": 599000,
     "oldPrice": 605000,
@@ -60,7 +60,7 @@
     "stock": "Available"
   },
   {
-    "name": "iPhone 17 Pro Max-NEW BOX PACK",
+    "name": "iPhone 17 Pro Max – New Box Pack",
     "spec": "256GB",
     "price": 489000,
     "oldPrice": 499000,
@@ -69,7 +69,7 @@
     "stock": "Available"
   },
   {
-    "name": "iPhone 12 Pro Max-USED PTA/approved",
+    "name": "iPhone 12 Pro Max",
     "spec": "128/256GB",
     "price": 110000,
     "oldPrice": 120000,
@@ -81,7 +81,7 @@
     "description": "Best deal"
   },
   {
-    "name": "iPhone 13 -USED PTA /approved",
+    "name": "iPhone 13",
     "spec": "128/256GB",
     "price": 105000,
     "oldPrice": 110000,
@@ -123,7 +123,7 @@
     "brand": "Apple",
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg",
     "stock": "Available",
-    "condition": "Uesd",
+    "condition": "Used",
     "pta": "Pta approved"
   },
   {
@@ -176,29 +176,32 @@
     "stock": "Ask for price"
   },
   {
-    "name": "OPPO reno 16 pro",
+    "name": "OPPO Reno 16 Pro",
     "spec": "Multiple variants",
     "brand": "OPPO",
     "img": "https://fdn2.gsmarena.com/vv/bigpic/oppo-reno16-pro.jpg",
-    "stock": "Ask for price"
+    "stock": "Ask for price",
+    "description": "OPPO Reno 16 Pro smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
   },
   {
-    "name": "i phon 16",
+    "name": "iPhone 16",
     "spec": "Multiple variants",
     "price": 250000,
-    "brand": "iphone",
+    "brand": "Apple",
     "img": "https://Qmart.pk/wp-content/uploads/2024/11/Apple-iPhone-16-Qmart-3-removebg-preview-1.png",
-    "stock": "Ask for price"
+    "stock": "Ask for price",
+    "description": "Apple iPhone 16. Confirm exact storage, colour, condition and PTA status before ordering."
   },
   {
-    "name": "Xiaomi 17 ultra",
+    "name": "Xiaomi 17 Ultra",
     "spec": "Multiple variants",
     "brand": "Xiaomi",
     "img": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-17-ultra.jpg",
-    "stock": "Ask for price"
+    "stock": "Ask for price",
+    "description": "Xiaomi 17 Ultra smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
   },
   {
-    "name": "vivo y32",
+    "name": "vivo Y32",
     "spec": "6/128",
     "price": 73999,
     "oldPrice": 78000,
@@ -207,10 +210,11 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg",
+    "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
   },
   {
-    "name": "vivo y500",
+    "name": "vivo Y500",
     "spec": "6/128",
     "price": 78500,
     "oldPrice": 81000,
@@ -219,11 +223,11 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "description": "All variants available",
+    "description": "vivo Y500 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp"
   },
   {
-    "name": "vivo  y05",
+    "name": "vivo Y05",
     "spec": "4/64",
     "price": 41500,
     "oldPrice": 44000,
@@ -232,14 +236,16 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4846.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4848.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4849.jpeg"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4846.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4848.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4849.jpeg",
+    "description": "vivo Y05 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
   },
   {
     "name": "OnePlus 16",
     "spec": "Multiple variants",
     "brand": "OnePlus",
     "img": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-16.jpg",
-    "stock": "Ask for price"
+    "stock": "Ask for price",
+    "description": "OnePlus smartphone listing. Confirm exact model, official regional variant, storage and availability before ordering."
   },
   {
     "name": "Infinix Hot 50 Pro",
@@ -258,12 +264,13 @@
     "stock": "out of stock"
   },
   {
-    "name": "belkin 25W USB-C Charger",
+    "name": "Belkin 25W USB-C Charger",
     "spec": "25W Fast Charging",
     "price": 3499,
-    "brand": "Accessories",
+    "brand": "Belkin",
     "img": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4526.jpeg",
-    "stock": "In stock"
+    "stock": "In stock",
+    "description": "Belkin 25W USB-C charger. Confirm exact model and plug type before ordering."
   },
   {
     "name": "Samsung 25W USB-C Charger",
@@ -282,7 +289,7 @@
     "stock": "In stock"
   },
   {
-    "name": "Samsung 25W USB-C Charger",
+    "name": "Samsung 25W USB-C Charger (Variant 2)",
     "spec": "25W Fast Charging",
     "price": 2499,
     "brand": "Accessories",
@@ -310,13 +317,14 @@
     "stock": "In stock"
   },
   {
-    "name": "Samsung chager",
+    "name": "Samsung USB-C Charger",
     "spec": "40 wat",
     "price": 9999,
     "oldPrice": 10500,
-    "brand": "Belkin",
+    "brand": "Samsung",
     "img": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4526.jpeg",
-    "stock": "In stock"
+    "stock": "In stock",
+    "description": "Samsung USB-C fast charger. Confirm exact wattage and model number before ordering."
   },
   {
     "name": "Samsung A07",
