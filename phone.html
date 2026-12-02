@@ -75,9 +75,10 @@ fetch("products.json")
     if(!p){ app.textContent = "Phone not found."; return; }
 
     var pname = p.name.trim();
+    var displayName = pname.replace(/\bi phon\b/ig, "iPhone").replace(/\biphone\b/ig, "iPhone").replace(/\breno\b/ig, "Reno").replace(/\bpro max\b/ig, "Pro Max").replace(/\bpro\b/ig, "Pro").replace(/\bultra\b/ig, "Ultra").replace(/\bgalaxy\b/ig, "Galaxy").replace(/\s+/g, " ").trim();
     var productDescription = String(p.description || "").trim() || (pname + " at Babar Mobile Trader, Karachi, Pakistan. Enquire for current price, stock, device condition and PTA status.");
     var locationTitle = /charger|watch|accessor/i.test(pname) ? "Price & Availability" : "Price, Specifications & Availability";
-    document.title = pname + " | " + locationTitle + " | Babar Mobile Trader";
+    document.title = displayName + " | " + locationTitle + " | Babar Mobile Trader";
     var seoDescription = productDescription + " View photos and technical details. Retail and international wholesale enquiries welcome. Contact Babar Mobile Trader, Pakistan.";
     var descriptionTag = document.querySelector('meta[name="description"]');
     if (!descriptionTag) { descriptionTag = document.createElement("meta"); descriptionTag.name = "description"; document.head.appendChild(descriptionTag); }
@@ -154,7 +155,7 @@ fetch("products.json")
     productSchema.textContent = JSON.stringify(productData);
     document.head.appendChild(productSchema);
 
-    var main = el("img"); main.id = "main"; main.src = pics[0] || ""; main.alt = pname + " at Babar Mobile Trader"; main.loading = "eager"; main.decoding = "async"; main.fetchPriority = "high";
+    var main = el("img"); main.id = "main"; main.src = pics[0] || ""; main.alt = displayName + " at Babar Mobile Trader"; main.loading = "eager"; main.decoding = "async"; main.fetchPriority = "high";
     app.appendChild(main);
 
     var thumbs = el("div"); thumbs.id = "thumbs";
@@ -169,7 +170,7 @@ fetch("products.json")
     });
     if(pics.length > 1) app.appendChild(thumbs);
 
-    app.appendChild(el("h1", "", pname));
+    app.appendChild(el("h1", "", displayName));
 
     var priceText = p.price ? "Rs " + Number(p.price).toLocaleString() : "";
     var pr = el("div", "price");
