@@ -4,8 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mobile Phone Wholesale in Karachi | Babar Mobile Trader</title>
-<meta name="description" content="Register your interest in mobile phone wholesale with Babar Mobile Trader in Karachi. Contact our team about dealer inquiries, available models, quantities and current wholesale rates.">
+  <title>International Mobile Phone Wholesale & Export Enquiries | Babar Mobile Trader</title>
+<meta name="description" content="International and worldwide wholesale enquiries for iPhones, Google Pixel, Samsung phones and mobile accessories from Babar Mobile Trader, Pakistan. Ask about models, bulk quantities and destination-specific export and shipping options.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="International Mobile Wholesale Enquiries | Babar Mobile Trader">
+<meta property="og:description" content="Worldwide dealer and bulk-buying enquiries for mobile phones and accessories. Contact Babar Mobile Trader, Pakistan.">
+<meta property="og:url" content="https://www.babarmobiletrader.com/wholesale.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="International Mobile Wholesale | Babar Mobile Trader">
+<meta name="twitter:description" content="Worldwide wholesale enquiries for mobile phones and accessories from Pakistan.">
 
   <style>
     * {
@@ -149,11 +156,10 @@
        style="width:150px; height:auto; max-width:100%;">
 </div>
 
-    <h1>Wholesale Registration</h1>
+    <h1>Worldwide Wholesale Enquiries</h1>
 
     <p class="intro">
-      Register with Babar Mobile Trader for wholesale
-      mobile phone deals and business updates.
+      Are you a mobile phone dealer, retailer or bulk buyer? Contact Babar Mobile Trader, Pakistan for iPhone, Google Pixel, Samsung and mobile accessory enquiries. Tell us your country, required models and quantity. Our team will review destination-specific export, shipping and payment options and confirm what is available before any order is accepted.
     </p>
 
     <form id="wholesaleForm">
@@ -172,6 +178,20 @@
 
       <label for="city">City</label>
       <input type="text" id="city" required>
+
+      <label for="country">Country</label>
+      <input type="text" id="country" placeholder="e.g. United Arab Emirates, United Kingdom, USA" required>
+
+      <label for="models">Models / Products Required</label>
+      <input type="text" id="models" placeholder="e.g. iPhone 15 Pro, Google Pixel, Samsung">
+
+      <label for="quantity">Estimated Quantity</label>
+      <input type="number" id="quantity" min="1" step="1" placeholder="e.g. 10">
+
+      <label for="destination">Delivery Destination (City / Country)</label>
+      <input type="text" id="destination" placeholder="Where would you need the goods delivered?">
+
+      <p class="intro" style="font-size:13px;margin:18px 0 0;">Submitting an enquiry does not confirm international shipping. Export eligibility, courier availability, customs requirements, payment terms and final costs must be checked for your destination.</p>
 
       <button type="submit" id="submitBtn">
         Submit Registration
@@ -199,6 +219,10 @@
     const email = document.getElementById("email").value.trim();
     const whatsapp = document.getElementById("whatsapp").value.trim();
     const city = document.getElementById("city").value.trim();
+    const country = document.getElementById("country").value.trim();
+    const models = document.getElementById("models").value.trim();
+    const quantity = document.getElementById("quantity").value.trim();
+    const destination = document.getElementById("destination").value.trim();
 
     const data = {
       _subject: "New Wholesale Registration - Babar Mobile Trader",
@@ -207,7 +231,11 @@
       "Business / Shop Name & Market": business,
       "Email Address": email,
       "WhatsApp Number": whatsapp,
-      "City": city
+      "City": city,
+      "Country": country,
+      "Models / Products Required": models || "Not specified",
+      "Estimated Quantity": quantity || "Not specified",
+      "Delivery Destination": destination || "Not specified"
     };
 
     button.disabled = true;
@@ -249,7 +277,11 @@
         "Business / Shop Name & Market: " + business + "\n" +
         "Email: " + email + "\n" +
         "WhatsApp: " + whatsapp + "\n" +
-        "City: " + city;
+        "City: " + city + "\n" +
+        "Country: " + country + "\n" +
+        "Models / Products Required: " + (models || "Not specified") + "\n" +
+        "Estimated Quantity: " + (quantity || "Not specified") + "\n" +
+        "Delivery Destination: " + (destination || "Not specified");
 
       button.textContent = "Submitted Successfully";
 
