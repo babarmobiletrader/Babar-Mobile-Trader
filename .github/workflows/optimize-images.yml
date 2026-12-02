@@ -3,7 +3,6 @@ name: Optimize website images
 on:
   push:
     paths:
-      - ".github/workflows/optimize-images.yml"
       - "products.json"
       - "*.jpeg"
       - "*.jpg"
