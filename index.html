@@ -993,9 +993,7 @@ function renderProducts(){
    <article class="product">
     <span class="stock">${escapeHTML(product.stock||"Check availability")}</span>
     <a class="product-image-link" href="phone.html?name=${encodeURIComponent(product.name)}">
-     <img loading="lazy" decoding="async" width="480" height="480" src="${escapeHTML(product.img||"")}">
-      alt="${escapeHTML(product.name)}"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+     <img loading="lazy" decoding="async" width="480" height="480" src="${escapeHTML(product.img||"")}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
      <div style="display:none;background:#f1f6fd;padding:35px 5px;text-align:center;color:#60748e">Product image unavailable</div>
     </a>
     <h3><a href="phone.html?name=${encodeURIComponent(product.name)}">${escapeHTML(product.name)}</a></h3>
