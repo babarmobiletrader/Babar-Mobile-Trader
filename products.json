@@ -39,7 +39,7 @@
     "gallery": ""
   },
   {
-    "name": "iPhone 15 Pro Max",
+    "name": "iPhone 15 Pro Max -used/pta approved",
     "spec": "256GB",
     "price": 280000,
     "oldPrice": 300000,
@@ -51,7 +51,7 @@
     "description": "Best deal"
   },
   {
-    "name": "iPhone 18 Pro Max – New Box Pack",
+    "name": "iPhone 18 Pro Max -NEW BOX PACK",
     "spec": "256/512GB",
     "price": 599000,
     "oldPrice": 605000,
@@ -60,7 +60,7 @@
     "stock": "Available"
   },
   {
-    "name": "iPhone 17 Pro Max – New Box Pack",
+    "name": "iPhone 17 Pro Max-NEW BOX PACK",
     "spec": "256GB",
     "price": 489000,
     "oldPrice": 499000,
@@ -69,7 +69,7 @@
     "stock": "Available"
   },
   {
-    "name": "iPhone 12 Pro Max",
+    "name": "iPhone 12 Pro Max-USED PTA/approved",
     "spec": "128/256GB",
     "price": 110000,
     "oldPrice": 120000,
@@ -81,7 +81,7 @@
     "description": "Best deal"
   },
   {
-    "name": "iPhone 13",
+    "name": "iPhone 13 -USED PTA /approved",
     "spec": "128/256GB",
     "price": 105000,
     "oldPrice": 110000,
@@ -176,7 +176,7 @@
     "stock": "Ask for price"
   },
   {
-    "name": "OPPO Reno 16 Pro",
+    "name": "OPPO reno 16 pro",
     "spec": "Multiple variants",
     "brand": "OPPO",
     "img": "https://fdn2.gsmarena.com/vv/bigpic/oppo-reno16-pro.jpg",
@@ -184,7 +184,7 @@
     "description": "OPPO Reno 16 Pro smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
   },
   {
-    "name": "iPhone 16",
+    "name": "i phon 16",
     "spec": "Multiple variants",
     "price": 250000,
     "brand": "Apple",
@@ -193,7 +193,7 @@
     "description": "Apple iPhone 16. Confirm exact storage, colour, condition and PTA status before ordering."
   },
   {
-    "name": "Xiaomi 17 Ultra",
+    "name": "Xiaomi 17 ultra",
     "spec": "Multiple variants",
     "brand": "Xiaomi",
     "img": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-17-ultra.jpg",
@@ -201,7 +201,7 @@
     "description": "Xiaomi 17 Ultra smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
   },
   {
-    "name": "vivo Y32",
+    "name": "vivo y32",
     "spec": "6/128",
     "price": 73999,
     "oldPrice": 78000,
@@ -214,7 +214,7 @@
     "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
   },
   {
-    "name": "vivo Y500",
+    "name": "vivo y500",
     "spec": "6/128",
     "price": 78500,
     "oldPrice": 81000,
@@ -227,7 +227,7 @@
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp"
   },
   {
-    "name": "vivo Y05",
+    "name": "vivo  y05",
     "spec": "4/64",
     "price": 41500,
     "oldPrice": 44000,
@@ -264,7 +264,7 @@
     "stock": "out of stock"
   },
   {
-    "name": "Belkin 25W USB-C Charger",
+    "name": "belkin 25W USB-C Charger",
     "spec": "25W Fast Charging",
     "price": 3499,
     "brand": "Belkin",
@@ -317,7 +317,7 @@
     "stock": "In stock"
   },
   {
-    "name": "Samsung USB-C Charger",
+    "name": "Samsung chager",
     "spec": "40 wat",
     "price": 9999,
     "oldPrice": 10500,
