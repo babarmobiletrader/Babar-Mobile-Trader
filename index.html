@@ -162,6 +162,9 @@ h2.sectionTitle{text-align:center;margin:0 0 16px;color:#073577}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .product{background:white;border:1px solid #e0eafa;border-radius:12px;padding:14px;box-shadow:0 4px 15px #173f7210;display:flex;flex-direction:column;min-width:0}
 .product-image-link{display:block}
+.product-image-placeholder{width:100%;height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(145deg,#f4f8ff,#e8f1fc);border:1px solid #e0eafa;border-radius:8px;color:#59718e;font-size:13px;font-weight:700;letter-spacing:.2px}
+.product-image-placeholder[hidden]{display:none}
+.product img[hidden]{display:none}
 .product img{display:block;width:100%;height:190px;object-fit:contain;content-visibility:auto} .product h3{line-height:1.35;min-height:43px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .stock{font-size:11px;color:#087d42;font-weight:bold}
 .product h3{font-size:16px;margin:12px 0 5px}
@@ -992,9 +995,10 @@ function renderProducts(){
   return `
    <article class="product">
     <span class="stock">${escapeHTML(product.stock||"Check availability")}</span>
-    <a class="product-image-link" href="phone.html?name=${encodeURIComponent(product.name)}">
-     <img loading="lazy" decoding="async" width="480" height="480" src="${escapeHTML(product.img||"")}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-     <div style="display:none;background:#f1f6fd;padding:35px 5px;text-align:center;color:#60748e">Product image unavailable</div>
+    <a class="product-image-link" href="phone.html?name=${encodeURIComponent(product.name)}" aria-label="View ${escapeHTML(product.name)} details">
+     ${product.img
+      ? '<img loading="lazy" decoding="async" width="480" height="480" src="'+escapeHTML(product.img)+'" alt="'+escapeHTML(product.name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="product-image-placeholder" hidden>Photo temporarily unavailable</div>'
+      : '<div class="product-image-placeholder">Product photo coming soon</div>'}
     </a>
     <h3><a href="phone.html?name=${encodeURIComponent(product.name)}">${escapeHTML(product.name)}</a></h3>
     <div class="spec">${escapeHTML(product.spec||"")}</div>
