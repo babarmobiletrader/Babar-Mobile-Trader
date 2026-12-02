@@ -465,13 +465,13 @@ footer p{line-height:1.8}
   </div>
   <div class="heroShowcase" aria-label="Featured Apple devices">
    <div class="showcase-product showcase-airpods">
-    <img src="https://www.apple.com.cn/v/airpods-pro/o/images/overview/welcome/hero__b0eal3mn03ua_large.jpg" alt="AirPods Pro with charging case">
+    <img src="https://www.apple.com.cn/v/airpods-pro/o/images/overview/welcome/hero__b0eal3mn03ua_large.jpg" alt="AirPods Pro with charging case" loading="lazy" decoding="async" fetchpriority="low">
    </div>
    <div class="showcase-product showcase-watch">
-    <img src="https://www.switch.sg/cdn/shop/files/IMG-18079955_m_jpeg_1_2c5492f3-d18f-4be6-bc56-e3e936776eff.jpg?v=1757490035" alt="Apple Watch">
+    <img src="https://www.switch.sg/cdn/shop/files/IMG-18079955_m_jpeg_1_2c5492f3-d18f-4be6-bc56-e3e936776eff.jpg?v=1757490035" alt="Apple Watch" loading="lazy" decoding="async" fetchpriority="low">
    </div>
    <div class="showcase-product showcase-iphone">
-    <img src="https://www.onlineshop.docomobusiness.ntt.com/sites/default/files/media/service/mobile/product/iphone18promax/image/18ProMax_256GB_Burgundy_XL.webp" alt="iPhone 18 Pro Max in burgundy">
+    <img src="https://www.onlineshop.docomobusiness.ntt.com/sites/default/files/media/service/mobile/product/iphone18promax/image/18ProMax_256GB_Burgundy_XL.webp" alt="iPhone 18 Pro Max in burgundy" loading="lazy" decoding="async" fetchpriority="low">
    </div>
   </div>
  </div>
@@ -1090,7 +1090,11 @@ document.getElementById("search").addEventListener("input",function(){
  const prev=document.getElementById("bmt-prev"),next=document.getElementById("bmt-next");
  if(prev)prev.addEventListener("click",()=>showSlide(current-1));
  if(next)next.addEventListener("click",()=>showSlide(current+1));
- setInterval(()=>showSlide(current+1),5000);
+ if(slidesCount()>1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const timer=setInterval(()=>{if(!document.hidden)showSlide(current+1);},7000);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearInterval(timer);},{once:true});
+ }
+ function slidesCount(){return gallery.querySelectorAll(".bmt-stock-slide").length;}
 })();
 
 /* Load live catalogue and website content from the separate Business Manager project */
@@ -1173,7 +1177,7 @@ async function loadPublicCms(){
     const controls=gallery.querySelector(".bmt-gallery-controls");
     galleryResult.data.forEach((photo,i)=>{
      const img=document.createElement("img");img.className="bmt-stock-slide"+(i===0?" active":"");
-     img.src=photo.image_url;img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";
+     img.src=photo.image_url;img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";img.decoding="async";img.fetchPriority="low";
      if(controls)gallery.insertBefore(img,controls);else gallery.appendChild(img);
     });
    }
