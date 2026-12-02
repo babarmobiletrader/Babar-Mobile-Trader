@@ -1079,29 +1079,30 @@ document.getElementById("search").addEventListener("input",function(){
  renderProducts();
 });
 
-/* Wholesale gallery: query the current slides so CMS photos work too */
-(function(){
+/* Initialize the gallery after static or CMS images are available */
+window.initBmtGallery=function(){
  const gallery=document.querySelector(".bmt-wholesale-gallery");
- if(!gallery) return;
- let current=0;
+ if(!gallery||gallery.dataset.initialized==="true")return;
+ const slides=gallery.querySelectorAll(".bmt-stock-slide");
+ if(!slides.length)return;
+ gallery.dataset.initialized="true";
+ let current=Math.max(0,Array.from(slides).findIndex(slide=>slide.classList.contains("active")));
  function showSlide(index){
-  const slides=gallery.querySelectorAll(".bmt-stock-slide");
-  if(!slides.length)return;
   slides.forEach(slide=>slide.classList.remove("active"));
   current=(index+slides.length)%slides.length;
   slides[current].classList.add("active");
  }
- const prev=document.getElementById("bmt-prev"),next=document.getElementById("bmt-next");
+ const prev=gallery.querySelector("#bmt-prev"),next=gallery.querySelector("#bmt-next");
  if(prev)prev.addEventListener("click",()=>showSlide(current-1));
  if(next)next.addEventListener("click",()=>showSlide(current+1));
- if(slidesCount()>1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  const timer=setInterval(()=>{if(!document.hidden)showSlide(current+1);},7000);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearInterval(timer);},{once:true});
+ if(slides.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  window.setInterval(()=>{if(!document.hidden)showSlide(current+1);},7000);
  }
- function slidesCount(){return gallery.querySelectorAll(".bmt-stock-slide").length;}
-})();
+};
+window.initBmtGallery();
 
 /* Load live catalogue and website content from the separate Business Manager project */
+
 const BMT_MANAGER_URL="https://ytzlkrbuppdagpvzsbdj.supabase.co";
 const BMT_MANAGER_KEY="sb_publishable_MnHwQCaHoLsnic4v-EN8xA_AFqFLDA5";
 const bmtPublicDb=window.supabase.createClient(BMT_MANAGER_URL,BMT_MANAGER_KEY);
@@ -1173,18 +1174,24 @@ async function loadPublicCms(){
    if(settings.tagline){const p=document.querySelector(".hero p");if(p&&!banner)p.textContent=settings.tagline;}
   }
   if(galleryResult.data&&galleryResult.data.length){
-   const gallery=document.querySelector(".bmt-wholesale-gallery");
-   if(gallery){
-    gallery.querySelectorAll(".bmt-stock-slide").forEach(n=>n.remove());
-    const heading=gallery.querySelector("h2");if(heading)heading.textContent="Babar Mobile Trader Gallery";
-    const intro=gallery.querySelector("p");if(intro)intro.textContent="Latest mobile stock and business photos";
-    const controls=gallery.querySelector(".bmt-gallery-controls");
-    galleryResult.data.forEach((photo,i)=>{
-     const img=document.createElement("img");img.className="bmt-stock-slide"+(i===0?" active":"");
-     img.src=photo.image_url;img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";img.decoding="async";img.fetchPriority="low";
-     if(controls)gallery.insertBefore(img,controls);else gallery.appendChild(img);
-    });
+   let gallery=document.querySelector(".bmt-wholesale-gallery");
+   if(!gallery){
+    gallery=document.createElement("section");
+    gallery.className="bmt-wholesale-gallery";
+    gallery.innerHTML='<div class="wrap"><h2>Babar Mobile Trader Gallery</h2><p>Latest mobile stock and business photos</p><div class="bmt-gallery-slides"></div><div class="bmt-gallery-controls"><button type="button" id="bmt-prev" aria-label="Previous photo">Previous</button><button type="button" id="bmt-next" aria-label="Next photo">Next</button></div></div>';
+    const footer=document.querySelector("footer#contact");
+    if(footer)footer.parentNode.insertBefore(gallery,footer);else document.body.appendChild(gallery);
    }
+   const slidesBox=gallery.querySelector(".bmt-gallery-slides")||gallery;
+   slidesBox.querySelectorAll(".bmt-stock-slide").forEach(n=>n.remove());
+   gallery.dataset.initialized="false";
+   galleryResult.data.filter(photo=>photo.image_url).forEach((photo,i)=>{
+    const img=document.createElement("img");img.className="bmt-stock-slide"+(i===0?" active":"");
+    img.src=photo.image_url;img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";img.decoding="async";img.fetchPriority="low";
+    img.width=1200;img.height=800;
+    slidesBox.insertBefore(img,slidesBox.firstChild);
+   });
+   window.initBmtGallery();
   }
   const insertSection=(id,title,items,renderItem)=>{
    if(!items||!items.length)return;
