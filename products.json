@@ -176,7 +176,7 @@
     "stock": "Ask for price"
   },
   {
-    "name": "OPPO reno 16 pro",
+    "name": "OPPO Reno 16 Pro",
     "spec": "Multiple variants",
     "brand": "OPPO",
     "img": "",
@@ -184,7 +184,7 @@
     "description": "OPPO Reno 16 Pro smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
   },
   {
-    "name": "i phon 16",
+    "name": "iPhone 16",
     "spec": "Multiple variants",
     "price": 250000,
     "brand": "Apple",
@@ -193,7 +193,7 @@
     "description": "Apple iPhone 16. Confirm exact storage, colour, condition and PTA status before ordering."
   },
   {
-    "name": "Xiaomi 17 ultra",
+    "name": "Xiaomi 17 Ultra",
     "spec": "Multiple variants",
     "brand": "Xiaomi",
     "img": "",
@@ -201,7 +201,7 @@
     "description": "Xiaomi 17 Ultra smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
   },
   {
-    "name": "vivo y32",
+    "name": "vivo Y32",
     "spec": "6/128",
     "price": 73999,
     "oldPrice": 78000,
@@ -214,7 +214,7 @@
     "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
   },
   {
-    "name": "vivo y500",
+    "name": "vivo Y500",
     "spec": "6/128",
     "price": 78500,
     "oldPrice": 81000,
@@ -227,7 +227,7 @@
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp"
   },
   {
-    "name": "vivo  y05",
+    "name": "vivo Y05",
     "spec": "4/64",
     "price": 41500,
     "oldPrice": 44000,
@@ -317,7 +317,7 @@
     "stock": "In stock"
   },
   {
-    "name": "Samsung chager",
+    "name": "Samsung Charger",
     "spec": "40 wat",
     "price": 9999,
     "oldPrice": 10500,
@@ -327,7 +327,7 @@
     "description": "Samsung USB-C fast charger. Confirm exact wattage and model number before ordering."
   },
   {
-    "name": "Samsung A07",
+    "name": "Samsung Galaxy A07",
     "spec": "4/128",
     "price": 36999,
     "oldPrice": 40000,
@@ -340,7 +340,7 @@
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4826.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4828.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4827.webp"
   },
   {
-    "name": "Samsung A57",
+    "name": "Samsung Galaxy A57",
     "spec": "12/256  12/512",
     "price": 110000,
     "oldPrice": 120000,
@@ -352,7 +352,7 @@
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4829.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4830.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4833.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4834.jpeg"
   },
   {
-    "name": "Samsung A17",
+    "name": "Samsung Galaxy A17",
     "spec": "6/128",
     "price": 65999,
     "oldPrice": 70000,
