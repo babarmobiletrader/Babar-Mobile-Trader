@@ -210,7 +210,7 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg",
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg",
     "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
   },
   {
@@ -224,7 +224,7 @@
     "condition": "New",
     "pta": "Pta approved",
     "description": "vivo Y500 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.png,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp"
   },
   {
     "name": "vivo Y05",
@@ -268,7 +268,7 @@
     "spec": "25W Fast Charging",
     "price": 3499,
     "brand": "Belkin",
-    "img": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4526.jpeg",
+    "img": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4526.webp",
     "stock": "In stock",
     "description": "Belkin 25W USB-C charger. Confirm exact model and plug type before ordering."
   },
@@ -322,7 +322,7 @@
     "price": 9999,
     "oldPrice": 10500,
     "brand": "Samsung",
-    "img": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4526.jpeg",
+    "img": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/IMG_4526.webp",
     "stock": "In stock",
     "description": "Samsung USB-C fast charger. Confirm exact wattage and model number before ordering."
   },
