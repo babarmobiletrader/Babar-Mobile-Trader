@@ -64,3 +64,16 @@
 .auth-wrap .passkey-button:hover{background:#f7faff;border-color:#a9c5df}
 .passkey-icon{font-size:17px;line-height:1;color:#1769aa}
 .auth-wrap .primary:disabled,.auth-wrap .passkey-button:disabled{opacity:.65;cursor:wait}
+
+
+/* Final professional sign-in hierarchy and familiar eye control. */
+.auth-wrap .password-wrap{position:relative}
+.auth-wrap .password-wrap .control{padding-right:48px;margin-bottom:17px}
+.auth-wrap .password-toggle{position:absolute;right:10px;top:5px;width:34px;height:34px;min-width:34px;padding:7px;display:grid;place-items:center;border:0;background:transparent;color:#718096;border-radius:6px}
+.auth-wrap .password-toggle:hover{background:#f1f6fb;color:#1769aa}
+.auth-wrap .eye-icon{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.auth-wrap .auth-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:2px 0 0;font-size:15px;font-weight:750;letter-spacing:.01em}
+.auth-wrap .auth-options{justify-content:flex-end;margin:12px 0 18px}
+.auth-wrap .auth-options .link{font-size:12px;font-weight:500;text-decoration:none}
+.auth-wrap .auth-options .link:hover{text-decoration:underline}
+.auth-wrap .passkey-button{min-height:46px;font-size:13px;font-weight:650}
