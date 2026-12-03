@@ -10,7 +10,16 @@
     "condition": "New",
     "pta": "Pta approved",
     "description": "One year accidental warranty",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4915.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4914.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4913.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4912.jpeg"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4915.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4914.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4913.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4912.jpeg",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2026\nBuild: Aluminum unibody\nFront protection: Ceramic Shield 2\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A20 Pro\nCPU: 6-core\nGPU: 7-core\nNeural Engine: Dual 16-core",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB, 2TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear camera: Pro camera system\nMain camera: 48MP Fusion\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical telephoto\nFront camera: TrueDepth with Face ID",
+      "Battery & Charging": "Video playback: Up to 45 hours\nCharging: Fast-charge support; adapter sold separately",
+      "Connectivity": "5G: Supported (model/region dependent)\nSIM/eSIM: Varies by regional model"
+    }
   },
   {
     "name": "iPhone 17 Pro Max",
@@ -23,7 +32,15 @@
     "condition": "New",
     "pta": "Pta approved",
     "description": "Apple iPhone 17 Pro Max. Confirm exact storage, colour, condition and PTA status before ordering.",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4907.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4908.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4909.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4910.jpeg"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4907.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4908.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4909.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/18%20pro%20max/IMG_4910.jpeg",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2025\nBuild: Aluminum unibody\nFront protection: Ceramic Shield 2\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A19 Pro",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB, 2TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear camera: Pro camera system\nMain camera: 48MP Fusion\nUltra Wide: 48MP\nTelephoto: 48MP 4× optical telephoto\nFront camera: 18MP Center Stage",
+      "Connectivity": "5G: Supported\nUSB: USB-C"
+    }
   },
   {
     "name": "iPhone 16 Pro Max",
@@ -36,7 +53,15 @@
     "condition": "Used",
     "pta": "Pta approved",
     "description": "Like new condition. PTA approved. 256GB storage. Confirm device condition and availability before ordering.",
-    "gallery": ""
+    "gallery": "",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2024\nBuild: Titanium design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A18 Pro\nCPU: 6-core\nGPU: 6-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Main: 48MP Fusion with sensor-shift OIS\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical zoom\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nUSB: USB-C"
+    }
   },
   {
     "name": "iPhone 15 Pro Max -used/pta approved",
@@ -48,7 +73,15 @@
     "stock": "Available",
     "condition": "Used",
     "pta": "Pta approved",
-    "description": "Best deal"
+    "description": "Best deal",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2023\nBuild: Titanium design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nResolution: 2796 × 1290 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A17 Pro\nCPU: 6-core\nGPU: 6-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Main: 48MP\nUltra Wide: 12MP\nTelephoto: 12MP 5× optical zoom\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nUSB: USB-C"
+    }
   },
   {
     "name": "iPhone 18 Pro Max -NEW BOX PACK",
@@ -57,7 +90,16 @@
     "oldPrice": 605000,
     "brand": "Apple",
     "img": "",
-    "stock": "Available"
+    "stock": "Available",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2026\nBuild: Aluminum unibody\nFront protection: Ceramic Shield 2\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A20 Pro\nCPU: 6-core\nGPU: 7-core\nNeural Engine: Dual 16-core",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB, 2TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear camera: Pro camera system\nMain camera: 48MP Fusion\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical telephoto\nFront camera: TrueDepth with Face ID",
+      "Battery & Charging": "Video playback: Up to 45 hours\nCharging: Fast-charge support; adapter sold separately",
+      "Connectivity": "5G: Supported (model/region dependent)\nSIM/eSIM: Varies by regional model"
+    }
   },
   {
     "name": "iPhone 17 Pro Max-NEW BOX PACK",
@@ -66,7 +108,15 @@
     "oldPrice": 499000,
     "brand": "Apple",
     "img": "",
-    "stock": "Available"
+    "stock": "Available",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2025\nBuild: Aluminum unibody\nFront protection: Ceramic Shield 2\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A19 Pro",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB, 2TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear camera: Pro camera system\nMain camera: 48MP Fusion\nUltra Wide: 48MP\nTelephoto: 48MP 4× optical telephoto\nFront camera: 18MP Center Stage",
+      "Connectivity": "5G: Supported\nUSB: USB-C"
+    }
   },
   {
     "name": "iPhone 12 Pro Max-USED PTA/approved",
@@ -78,7 +128,15 @@
     "stock": "Available",
     "condition": "Used",
     "pta": "Pta approved",
-    "description": "Best deal"
+    "description": "Best deal",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2020\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nResolution: 2778 × 1284 pixels\nPixel density: 458 ppi\nFeatures: HDR, True Tone",
+      "Performance": "Chipset: Apple A14 Bionic\nCPU: 6-core\nGPU: 4-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear: 12MP triple-camera system (Wide, Ultra Wide, Telephoto)\nFeatures: Sensor-shift OIS, LiDAR Scanner\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nConnector: Lightning"
+    }
   },
   {
     "name": "iPhone 13 -USED PTA /approved",
@@ -90,7 +148,15 @@
     "stock": "Available",
     "condition": "Used",
     "pta": "Pta approved",
-    "description": "Best deal"
+    "description": "Best deal",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2021\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nRefresh rate: ProMotion up to 120Hz\nFeatures: HDR, True Tone",
+      "Performance": "Chipset: Apple A15 Bionic\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear: 12MP triple-camera system (Wide, Ultra Wide, Telephoto)\nFeatures: Sensor-shift OIS, 3× optical zoom in\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nConnector: Lightning"
+    }
   },
   {
     "name": "iPhone 13 Pro",
@@ -102,7 +168,15 @@
     "stock": "Available",
     "condition": "Used",
     "pta": "Pta approved",
-    "description": "Best deal"
+    "description": "Best deal",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2021\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nRefresh rate: ProMotion up to 120Hz\nFeatures: HDR, True Tone",
+      "Performance": "Chipset: Apple A15 Bionic\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear: 12MP triple-camera system (Wide, Ultra Wide, Telephoto)\nFeatures: Sensor-shift OIS, 3× optical zoom in\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nConnector: Lightning"
+    }
   },
   {
     "name": "iPhone 13 Pro Max",
@@ -113,7 +187,15 @@
     "img": "",
     "stock": "Available",
     "condition": "Used",
-    "pta": "Pta approved"
+    "pta": "Pta approved",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2021\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nRefresh rate: ProMotion up to 120Hz\nFeatures: HDR, True Tone",
+      "Performance": "Chipset: Apple A15 Bionic\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Rear: 12MP triple-camera system (Wide, Ultra Wide, Telephoto)\nFeatures: Sensor-shift OIS, 3× optical zoom in\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nConnector: Lightning"
+    }
   },
   {
     "name": "iPhone 14 Pro",
@@ -124,7 +206,15 @@
     "img": "",
     "stock": "Available",
     "condition": "Used",
-    "pta": "Pta approved"
+    "pta": "Pta approved",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2022\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nResolution: 2796 × 1290 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A16 Bionic\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Main: 48MP\nUltra Wide: 12MP\nTelephoto: 12MP 3× optical zoom\nFront: 12MP TrueDepth with autofocus",
+      "Connectivity": "5G: Supported\nConnector: Lightning"
+    }
   },
   {
     "name": "iPhone 14 Pro Max",
@@ -132,7 +222,15 @@
     "price": 205000,
     "brand": "Apple",
     "img": "https://www.apple.com/newsroom/images/product/iphone/geo/Apple-iPhone-14-Pro-iPhone-14-Pro-Max-deep-purple-220907-geo_inline.jpg.large.jpg",
-    "stock": "Available"
+    "stock": "Available",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2022\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nResolution: 2796 × 1290 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A16 Bionic\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Main: 48MP\nUltra Wide: 12MP\nTelephoto: 12MP 3× optical zoom\nFront: 12MP TrueDepth with autofocus",
+      "Connectivity": "5G: Supported\nConnector: Lightning"
+    }
   },
   {
     "name": "Google Pixel 8 Pro",
@@ -141,7 +239,16 @@
     "oldPrice": 108000,
     "brand": "Google Pixel",
     "img": "",
-    "stock": "Confirm availability"
+    "stock": "Confirm availability",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2023\nWater and dust resistance: IP68\nBuild: Glass front and back with aluminum frame",
+      "Display": "Type: LTPO OLED (Super Actua)\nSize: 6.7 inches\nResolution: 1344 × 2992 pixels\nPixel density: 489 ppi\nRefresh rate: 1–120Hz\nPeak brightness: Up to 2400 nits",
+      "Performance": "Chipset: Google Tensor G3\nSecurity: Titan M2 security coprocessor",
+      "Memory & Storage": "RAM: 12GB\nStorage options: 128GB, 256GB, 512GB, 1TB (region dependent)",
+      "Camera": "Main: 50MP\nUltra Wide: 48MP\nTelephoto: 48MP with 5× optical zoom\nFront: 10.5MP",
+      "Battery & Charging": "Typical battery: 5050mAh\nFast wired charging: Supported\nWireless charging: Qi-certified",
+      "Connectivity": "5G: Supported (model/region dependent)\nWi-Fi 7\nBluetooth 5.3"
+    }
   },
   {
     "name": "Google Pixel 7 Pro",
@@ -173,7 +280,15 @@
     "spec": "Ask for storage",
     "brand": "Samsung",
     "img": "",
-    "stock": "Ask for price"
+    "stock": "Ask for price",
+    "specifications": {
+      "Launch & Design": "Thickness: 7.9mm\nWeight: 214g\nS Pen: Supported",
+      "Display": "Type: Dynamic AMOLED 2X\nSize: 6.9 inches\nResolution: 3120 × 1440 pixels\nRefresh rate: Up to 120Hz\nPrivacy Display: Built in",
+      "Performance": "Processor: Snapdragon 8 Elite Gen 5 for Galaxy\nCPU: Octa-core",
+      "Memory & Storage": "Pakistan variants: 12GB+256GB, 12GB+512GB, 16GB+1TB",
+      "Camera": "Rear: 200MP wide + 50MP ultra-wide + 50MP telephoto + 10MP telephoto\nFront: 12MP\nVideo: Up to 8K at 30fps",
+      "Battery & Charging": "Typical capacity: 5000mAh\nVideo playback: Up to 31 hours"
+    }
   },
   {
     "name": "OPPO Reno 16 Pro",
@@ -181,7 +296,15 @@
     "brand": "OPPO",
     "img": "",
     "stock": "Ask for price",
-    "description": "OPPO Reno 16 Pro smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
+    "description": "OPPO Reno 16 Pro smartphone. Confirm exact storage, RAM, colour and regional variant before ordering.",
+    "specifications": {
+      "Launch & Design": "Model code: CPH2863\nWeight: Approx. 188–191g (colour dependent)\nThickness: Approx. 8.20–8.36mm",
+      "Display": "Type: Crystal Guard AMOLED\nSize: 6.32 inches\nResolution: 2640 × 1216 pixels\nRefresh rate: Up to 144Hz\nColour depth: 10-bit",
+      "Performance": "Chipset: MediaTek Dimensity 8550 SUPER\nCPU: Octa-core",
+      "Memory & Storage": "Official variants: 12GB+256GB, 12GB+512GB\nRAM type: LPDDR5X\nStorage type: UFS 3.1\nMemory card: Not supported",
+      "Camera": "Rear: 200MP main + 50MP telephoto + 50MP ultra-wide\nFront: 50MP\nRear video: Up to 4K at 60fps",
+      "Battery & Charging": "Typical capacity: 6700mAh\nWired charging: Up to 80W SUPERVOOC"
+    }
   },
   {
     "name": "iPhone 16",
@@ -190,7 +313,15 @@
     "brand": "Apple",
     "img": "",
     "stock": "Ask for price",
-    "description": "Apple iPhone 16. Confirm exact storage, colour, condition and PTA status before ordering."
+    "description": "Apple iPhone 16. Confirm exact storage, colour, condition and PTA status before ordering.",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2024\nBuild: Titanium design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Performance": "Chipset: Apple A18 Pro\nCPU: 6-core\nGPU: 6-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Main: 48MP Fusion with sensor-shift OIS\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical zoom\nFront: 12MP TrueDepth",
+      "Connectivity": "5G: Supported\nUSB: USB-C"
+    }
   },
   {
     "name": "Xiaomi 17 Ultra",
@@ -211,7 +342,16 @@
     "condition": "New",
     "pta": "Pta approved",
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg",
-    "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
+    "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
+    "specifications": {
+      "Launch & Design": "Operating system: OriginOS 6 (Android 16)\nIngress protection: IP68/IP69",
+      "Display": "Type: AMOLED\nSize: 6.83 inches\nResolution: 2800 × 1260 pixels\nRefresh rate: 120Hz",
+      "Performance": "Processor: Unisoc T7300\nCPU: Octa-core\nProcess: 6nm",
+      "Memory & Storage": "Official variants: 6GB+128GB, 6GB+256GB\nRAM type: LPDDR4X\nStorage type: UFS 2.2 / eMMC 5.1 (variant dependent)",
+      "Camera": "Rear: 50MP + 2MP\nFront: 32MP",
+      "Battery & Charging": "Typical capacity: 8000mAh\nWired charging: 44W",
+      "Connectivity": "5G: Confirm regional variant\nDual Nano-SIM"
+    }
   },
   {
     "name": "vivo Y500",
@@ -224,7 +364,16 @@
     "condition": "New",
     "pta": "Pta approved",
     "description": "vivo Y500 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4844.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4843.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4842.webp",
+    "specifications": {
+      "Launch & Design": "Operating system: OriginOS 6 (Android 16)\nIngress protection: IP68/IP69\nWeight: 210g",
+      "Display": "Type: AMOLED\nSize: 6.83 inches\nResolution: 2800 × 1260 pixels\nRefresh rate: 120Hz\nPeak local brightness: 5000 nits",
+      "Performance": "Processor: Unisoc T7300\nCPU: Octa-core\nProcess: 6nm",
+      "Memory & Storage": "Official variants: 6GB+128GB, 8GB+128GB, 8GB+256GB\nRAM type: LPDDR4X\nStorage type: UFS 2.2",
+      "Camera": "Rear: 50MP + 2MP\nFront: 32MP",
+      "Battery & Charging": "Typical capacity: 8100mAh\nWired charging: 44W",
+      "Connectivity": "5G: Not supported on listed Pakistan model\nDual Nano-SIM"
+    }
   },
   {
     "name": "vivo Y05",
