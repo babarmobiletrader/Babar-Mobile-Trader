@@ -140,6 +140,8 @@ h2 { font-size: 19px; }
     <h2>Admin Dashboard</h2>
     <p id="welcomeText">Checking account...</p>
     <p id="status">Please wait...</p>
+    <button id="faceIdSetupButton" type="button" hidden>Set Up Face ID</button>
+    <p id="faceIdSetupStatus" role="status" aria-live="polite"></p>
   </section>
 
   <section class="panel">
@@ -294,6 +296,7 @@ async function loadDashboard() {
       "Welcome, " + (profile.full_name || user.email);
 
     statusText.textContent = "Admin account verified.";
+    document.getElementById("faceIdSetupButton").hidden = false;
 
     const { data, error } = await window.bmtSupabase
       .from("dashboard_summary")
@@ -356,6 +359,35 @@ document.querySelectorAll(".module").forEach(button => {
 document.getElementById("backButton").addEventListener("click", () => {
   document.getElementById("modulePanel").hidden = true;
   document.getElementById("modules").parentElement.hidden = false;
+});
+
+document.getElementById("faceIdSetupButton").addEventListener("click", async () => {
+  const button = document.getElementById("faceIdSetupButton");
+  const setupStatus = document.getElementById("faceIdSetupStatus");
+  button.disabled = true;
+  setupStatus.textContent = "Checking Face ID...";
+  try {
+    const { data, error } = await window.bmtSupabase.auth.passkey.list();
+    if (error) throw error;
+    if (data && data.length > 0) {
+      setupStatus.textContent = "A passkey is already registered for this account.";
+      button.textContent = "Face ID Already Set Up";
+      return;
+    }
+    setupStatus.textContent = "Follow the Face ID prompt on your device...";
+    const { error: registerError } = await window.bmtSupabase.auth.registerPasskey();
+    if (registerError) throw registerError;
+    setupStatus.textContent = "Face ID has been set up successfully on this device.";
+    button.textContent = "Face ID Set Up";
+  } catch (error) {
+    if (error.code === "passkey_disabled") {
+      setupStatus.textContent = "Face ID is not enabled in the Accounting Supabase project yet.";
+    } else {
+      setupStatus.textContent = error.message || "Face ID setup could not be completed.";
+    }
+  } finally {
+    button.disabled = false;
+  }
 });
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
