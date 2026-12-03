@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,15 +22,26 @@ input{
   width:100%;padding:13px;border:1px solid #cbd5e1;
   border-radius:9px;font-size:16px
 }
-button{
-  width:100%;margin-top:15px;padding:14px;
-  border:0;border-radius:9px;background:#123b70;
-  color:white;font-size:16px;font-weight:bold
+#loginActions{display:flex;align-items:stretch;gap:9px;margin-top:15px}
+#loginButton,#faceIdButton{
+  width:auto;margin:0;min-height:44px;padding:11px 14px;
+  border:0;border-radius:9px;font-size:15px;font-weight:bold;
+  cursor:pointer
 }
-.secondary{background:#e7eef8;color:#123b70}
-#message{margin-top:16px;font-size:14px;overflow-wrap:anywhere}
+#loginButton{flex:1;background:#123b70;color:white}
+#faceIdButton{
+  flex:0 0 112px;background:#e7eef8;color:#123b70;
+  display:flex;align-items:center;justify-content:center;gap:7px
+}
+#loginButton:disabled,#faceIdButton:disabled{opacity:.65;cursor:wait}
+.face-icon{width:18px;height:18px;flex:0 0 18px}
+.secondary{
+  width:100%;margin-top:15px;padding:14px;border:0;
+  border-radius:9px;background:#e7eef8;color:#123b70;
+  font-size:15px;font-weight:bold;cursor:pointer
+}
+#message{margin-top:16px;font-size:14px;overflow-wrap:anywhere;line-height:1.5}
 </style>
-<link rel="stylesheet" href="site-navigation.css">
 </head>
 <body>
 <main class="login-card">
@@ -39,50 +49,106 @@ button{
 <p>Admin Login</p>
 
 <form id="loginForm">
-<label>Email Address</label>
-<input id="email" type="email"
-value="info@babarmobiletrader.com" required>
+<label for="email">Email Address</label>
+<input id="email" type="email" value="info@babarmobiletrader.com" required>
 
-<label>Password</label>
-<input id="password" type="password"
-placeholder="Enter your password" required>
+<label for="password">Password</label>
+<input id="password" type="password" placeholder="Enter your password" required>
 
-<button id="loginButton" type="submit">Login</button>
+<div id="loginActions">
+  <button id="loginButton" type="submit">Login</button>
+  <button id="faceIdButton" type="button" aria-label="Sign in with Face ID">
+    <svg class="face-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M3 17v2a2 2 0 0 0 2 2h2M21 17v2a2 2 0 0 1-2 2h-2"/>
+      <path d="M8 10v1M16 10v1M9 16c1.8 1.4 4.2 1.4 6 0"/>
+    </svg>
+    <span>Face ID</span>
+  </button>
+</div>
 </form>
 
 <button class="secondary" id="recoveryButton" type="button">
 Forgot Password? Send Recovery Email
 </button>
 
-<div id="message"></div>
+<div id="message" role="status" aria-live="polite"></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
-
 <script>
 const db=window.bmtSupabase;
 const message=document.getElementById("message");
+const loginButton=document.getElementById("loginButton");
+const faceIdButton=document.getElementById("faceIdButton");
+
+function showMessage(text,color){
+  message.style.color=color||"#475569";
+  message.textContent=text;
+}
+
+async function offerFaceIdSetup(){
+  try{
+    const {data,error}=await db.auth.passkey.list();
+    if(error) return;
+    if(data && data.length===0){
+      const enable=window.confirm("Would you like to enable Face ID on this device for quicker Admin Login?");
+      if(enable){
+        const {error:registerError}=await db.auth.registerPasskey();
+        if(registerError){
+          showMessage("You are signed in, but Face ID setup could not be completed: "+registerError.message,"#b45309");
+        }else{
+          showMessage("Face ID has been enabled on this device.","#15803d");
+        }
+      }
+    }
+  }catch(error){
+    // Passkey setup must never prevent the normal password login.
+  }
+}
 
 document.getElementById("loginForm").addEventListener("submit",async function(e){
   e.preventDefault();
-  const button=document.getElementById("loginButton");
-  button.disabled=true;
-  button.textContent="Please wait...";
-
+  loginButton.disabled=true;
+  faceIdButton.disabled=true;
+  loginButton.textContent="Please wait...";
   try{
     const {error}=await db.auth.signInWithPassword({
       email:document.getElementById("email").value.trim(),
       password:document.getElementById("password").value
     });
     if(error) throw error;
+    await offerFaceIdSetup();
     window.location.href="admin.html";
   }catch(error){
-    message.style.color="red";
-    message.textContent=error.message;
+    showMessage(error.message,"red");
+    loginButton.disabled=false;
+    faceIdButton.disabled=false;
+    loginButton.textContent="Login";
   }
-  button.disabled=false;
-  button.textContent="Login";
+});
+
+faceIdButton.addEventListener("click",async function(){
+  faceIdButton.disabled=true;
+  loginButton.disabled=true;
+  showMessage("Waiting for Face ID / passkey verification...");
+  try{
+    if(!db.auth.signInWithPasskey) throw new Error("Face ID sign-in is not available in this browser version.");
+    const {error}=await db.auth.signInWithPasskey();
+    if(error) throw error;
+    window.location.href="admin.html";
+  }catch(error){
+    const code=error.code||"";
+    if(code==="passkey_disabled"){
+      showMessage("Face ID is not enabled in the Accounting Supabase project yet. Password login is still available.","red");
+    }else if(code==="webauthn_credential_not_found"){
+      showMessage("No Face ID passkey is registered yet. Sign in with your password first to enable it.","#b45309");
+    }else{
+      showMessage(error.message||"Face ID sign-in could not be completed.","red");
+    }
+    faceIdButton.disabled=false;
+    loginButton.disabled=false;
+  }
 });
 
 document.getElementById("recoveryButton").addEventListener("click",async function(){
@@ -90,8 +156,7 @@ document.getElementById("recoveryButton").addEventListener("click",async functio
   const email=document.getElementById("email").value.trim();
 
   if(!email){
-    message.style.color="red";
-    message.textContent="Please enter your email address first.";
+    showMessage("Please enter your email address first.","red");
     return;
   }
 
@@ -102,20 +167,15 @@ document.getElementById("recoveryButton").addEventListener("click",async functio
     const {error}=await db.auth.resetPasswordForEmail(email,{
       redirectTo:"https://www.babarmobiletrader.com/reset-password.html"
     });
-
     if(error) throw error;
-
-    message.style.color="green";
-    message.textContent="Recovery email sent. Please check your Inbox and Spam folder.";
+    showMessage("Recovery email sent. Please check your Inbox and Spam folder.","#15803d");
   }catch(error){
-    message.style.color="red";
-    message.textContent=error.message;
+    showMessage(error.message,"red");
   }
 
   button.disabled=false;
   button.textContent="Forgot Password? Send Recovery Email";
 });
 </script>
-<script src="site-navigation.js"></script>
 </body>
 </html>
