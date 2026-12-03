@@ -26,6 +26,18 @@
   .box{background:#fff;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.7}
   .wa{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:bold;padding:14px;border-radius:12px;font-size:18px;cursor:pointer}
   .spec-section{background:#fff;border:1px solid #e4ebf4;border-radius:18px;padding:clamp(16px,2.4vw,26px);margin:22px 0;box-shadow:0 8px 28px rgba(18,43,70,.07)}
+  .spec-kicker{display:inline-flex;align-items:center;gap:6px;color:#075bc5;background:#edf5ff;border:1px solid #d9e9ff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;margin-bottom:10px}
+  .spec-nav{position:sticky;top:8px;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:8px;margin:0 0 16px;background:rgba(255,255,255,.96);border:1px solid #e1eaf5;border-radius:12px;box-shadow:0 5px 18px rgba(18,43,70,.08);scrollbar-width:thin}
+  .spec-nav a{flex:0 0 auto;text-decoration:none;color:#285078;background:#f2f6fb;border:1px solid #e4edf7;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:750;white-space:nowrap}
+  .spec-nav a:focus,.spec-nav a:hover{background:#075bc5;color:#fff;border-color:#075bc5}
+  .spec-group{scroll-margin-top:86px}
+  .spec-group h3{display:flex;align-items:center;gap:9px}
+  .spec-group h3:before{content:"";width:5px;height:17px;border-radius:5px;background:#075bc5;display:inline-block}
+  .spec-row:nth-child(even){background:#f7faff}
+  .spec-row:hover{background:#edf5ff}
+  .spec-value{font-weight:700}
+  .spec-note strong{color:#244b76}
+
   .spec-section h2{font-size:clamp(21px,2.5vw,26px);letter-spacing:-.45px;margin:0 0 5px;color:#102d50}
   .spec-intro{margin:0 0 18px;color:#718096;font-size:13px;line-height:1.55}
   .spec-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
@@ -330,10 +342,14 @@ fetch("products.json")
       if (specData && typeof specData === "object" && !Array.isArray(specData)) {
         var specSection = el("section", "spec-section");
         specSection.setAttribute("aria-label", "Technical specifications");
+        specSection.appendChild(el("div", "spec-kicker", "Device information"));
         specSection.appendChild(el("h2", "", "Technical Specifications"));
-        specSection.appendChild(el("p", "spec-intro", "Detailed device information. Specifications can vary by region and exact model variant."));
+        specSection.appendChild(el("p", "spec-intro", "Explore the main hardware details by category. Exact features can vary by regional model and configuration."));
         var groupsGrid = el("div", "spec-groups");
+        var specNav = el("nav", "spec-nav");
+        specNav.setAttribute("aria-label", "Jump to specification category");
         var specCount = 0;
+        var groupIndex = 0;
         Object.keys(specData).forEach(function(group) {
           var raw = specData[group];
           if (Array.isArray(raw)) raw = raw.map(function(item){ return typeof item === "string" ? item : (item.label || "") + ": " + (item.value || ""); }).join("\n");
@@ -348,7 +364,10 @@ fetch("products.json")
               : ["Details", line];
           }).filter(function(pair){ return pair && pair[0] && pair[1]; });
           if (!entries.length) return;
-          var groupEl = el("div", "spec-group");
+          groupIndex++;
+          var groupId = "bmt-spec-" + groupIndex;
+          var groupEl = el("section", "spec-group");
+          groupEl.id = groupId;
           groupEl.appendChild(el("h3", "", group));
           entries.forEach(function(pair) {
             var row = el("div", "spec-row");
@@ -357,11 +376,23 @@ fetch("products.json")
             groupEl.appendChild(row);
             specCount++;
           });
+          var jump = el("a", "", group);
+          jump.href = "#" + groupId;
+          jump.addEventListener("click", function(event) {
+            event.preventDefault();
+            groupEl.scrollIntoView({behavior:"smooth",block:"start"});
+          });
+          specNav.appendChild(jump);
           groupsGrid.appendChild(groupEl);
         });
         if (specCount) {
+          specSection.appendChild(specNav);
           specSection.appendChild(groupsGrid);
-          specSection.appendChild(el("p", "spec-note", "Please confirm the exact storage, SIM configuration, PTA status and regional variant with our team before ordering."));
+          var note = el("p", "spec-note", "");
+          var noteStrong = el("strong", "", "Variant note: ");
+          note.appendChild(noteStrong);
+          note.appendChild(document.createTextNode("Please confirm exact regional model, storage, SIM configuration and PTA status with our team. Manufacturer specifications may differ by market."));
+          specSection.appendChild(note);
           app.appendChild(specSection);
         }
       }
