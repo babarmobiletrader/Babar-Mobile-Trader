@@ -172,5 +172,24 @@ document.getElementById("send").onclick = function(){
 };
 </script>
 <script src="site-navigation.js"></script>
+
+<script>
+(function(){
+  if (window.__bmtAnalyticsEventsReady) return;
+  window.__bmtAnalyticsEventsReady = true;
+  document.addEventListener("click", function(event) {
+    var link = event.target && event.target.closest ? event.target.closest("a") : null;
+    if (!link || typeof window.gtag !== "function") return;
+    var href = link.getAttribute("href") || "";
+    if (/wa\.me\//i.test(href)) {
+      window.gtag("event", "whatsapp_click", {event_category:"engagement", event_label:location.pathname});
+    } else if (/phone\.html\?name=/i.test(href)) {
+      window.gtag("event", "view_product_click", {event_category:"product", event_label:href});
+    } else if (/^tel:/i.test(href)) {
+      window.gtag("event", "phone_click", {event_category:"engagement", event_label:href});
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
