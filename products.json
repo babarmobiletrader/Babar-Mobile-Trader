@@ -208,12 +208,13 @@
     "condition": "Used",
     "pta": "Pta approved",
     "specifications": {
-      "Launch & Design": "Year introduced: 2022\nBuild: Stainless steel design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
-      "Display": "Type: Super Retina XDR OLED\nSize: 6.7 inches\nResolution: 2796 × 1290 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
+      "Launch & Design": "Year introduced: 2022\nBuild: Stainless steel frame, textured matte glass back and Ceramic Shield front\nDimensions: 147.5 × 71.5 × 7.85mm\nWeight: 206g\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.1 inches\nResolution: 2556 × 1179 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Dynamic Island, Always-On, HDR, True Tone",
       "Performance": "Chipset: Apple A16 Bionic\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
       "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
-      "Camera": "Main: 48MP\nUltra Wide: 12MP\nTelephoto: 12MP 3× optical zoom\nFront: 12MP TrueDepth with autofocus",
-      "Connectivity": "5G: Supported\nConnector: Lightning"
+      "Camera": "Main: 48MP with sensor-shift OIS\nUltra Wide: 12MP\nTelephoto: 12MP 2× and 3× optical options\nFront: 12MP TrueDepth with autofocus\nFeatures: LiDAR Scanner, Night mode, ProRAW, macro photography",
+      "Battery & Charging": "Video playback: Up to 23 hours\nMagSafe wireless charging supported\nFast wired charging\nConnector: Lightning",
+      "Connectivity": "5G: Supported (model/region dependent)\nWi-Fi 6\nBluetooth 5.3\nNFC\nDual SIM (regional configuration dependent)"
     }
   },
   {
@@ -342,12 +343,13 @@
     "stock": "Ask for price",
     "description": "Apple iPhone 16. Confirm exact storage, colour, condition and PTA status before ordering.",
     "specifications": {
-      "Launch & Design": "Year introduced: 2024\nBuild: Titanium design with Ceramic Shield front\nWater resistance: IP68 (up to 6m for 30 minutes)",
-      "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
-      "Performance": "Chipset: Apple A18 Pro\nCPU: 6-core\nGPU: 6-core\nNeural Engine: 16-core",
-      "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
-      "Camera": "Main: 48MP Fusion with sensor-shift OIS\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical zoom\nFront: 12MP TrueDepth",
-      "Connectivity": "5G: Supported\nUSB: USB-C"
+      "Launch & Design": "Year introduced: 2024\nBuild: Aluminum frame, Ceramic Shield front and colour-infused glass back\nDimensions: 147.6 × 71.6 × 7.8mm\nWeight: 170g\nWater resistance: IP68 (up to 6m for 30 minutes)",
+      "Display": "Type: Super Retina XDR OLED\nSize: 6.1 inches\nResolution: 2556 × 1179 pixels\nPixel density: 460 ppi\nFeatures: Dynamic Island, HDR, True Tone\nRefresh rate: 60Hz",
+      "Performance": "Chipset: Apple A18\nCPU: 6-core\nGPU: 5-core\nNeural Engine: 16-core",
+      "Memory & Storage": "Official storage options: 128GB, 256GB, 512GB\nRAM: Apple does not publish RAM capacity in official tech specifications",
+      "Camera": "Main: 48MP Fusion with sensor-shift OIS\nUltra Wide: 12MP\n2× optical-quality telephoto enabled by main sensor\nFront: 12MP TrueDepth autofocus\nFeatures: Camera Control, macro photography, Spatial photos",
+      "Battery & Charging": "Video playback: Up to 22 hours\nUSB-C charging\nMagSafe wireless charging supported",
+      "Connectivity": "5G: Supported (model/region dependent)\nWi-Fi 7\nBluetooth 5.3\nNFC\nUSB-C"
     }
   },
   {
@@ -527,7 +529,16 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4838.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4836.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4835.webp"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4838.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4836.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4835.webp",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2026\nDimensions: 161.6 × 76.9 × 7.4mm\nWeight: 193g\nOperating system: Android with One UI\nFingerprint: Optical under-display",
+      "Display": "Type: Dynamic AMOLED 2X\nSize: 6.7 inches\nResolution: 1080 × 2340 pixels (FHD+)\nRefresh rate: 60Hz / 120Hz\nPeak brightness: Up to 1900 nits",
+      "Performance": "Chipset: Samsung Exynos 2500 (3nm)\nCPU: Deca-core",
+      "Memory & Storage": "RAM: 8GB\nStorage: 128GB / 256GB / 512GB (market dependent)\nMemory card: Not supported",
+      "Camera": "Main: 50MP wide with OIS\nUltra Wide: 12MP\nTelephoto: 8MP with 3× optical zoom and OIS\nFront: 12MP\nVideo: Up to 8K at 30fps",
+      "Battery & Charging": "Typical capacity: 4900mAh\nWired charging: Fast charging supported\nWireless charging: Supported",
+      "Connectivity": "5G: Supported\nNFC\nUSB Type-C\nWi-Fi and Bluetooth: Regional specification dependent"
+    }
   },
   {
     "name": "Samsung Galaxy Fit 3",
@@ -558,7 +569,16 @@
     "condition": "New",
     "pta": "Pta approved",
     "description": "4/128",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4826.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4828.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4827.webp"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4826.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4828.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4827.webp",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2025\nPakistan model code: SM-A075F\nDimensions: 167.4 × 77.4 × 7.6mm\nWeight: 184g\nOperating system: Android 15 with One UI 7\nWater and dust resistance: IP54",
+      "Display": "Type: PLS LCD\nSize: 6.7 inches\nResolution: 720 × 1600 pixels (HD+)\nRefresh rate: 90Hz",
+      "Performance": "Chipset: MediaTek Helio G99 (MT6789)\nCPU: Octa-core (up to 2.2GHz)",
+      "Memory & Storage": "Pakistan variants: 4GB+64GB / 4GB+128GB / 6GB+128GB\nExpandable storage: microSD up to 2TB\nSIM tray: Dual SIM + microSD",
+      "Camera": "Rear: 50MP main (f/1.8) + 2MP depth (f/2.4)\nFront: 8MP (f/2.0)\nVideo: FHD 1080p at 30fps",
+      "Battery & Charging": "Typical capacity: 5000mAh\nWired charging: Up to 25W (variant dependent)",
+      "Connectivity": "Network: 2G / 3G / 4G LTE (No 5G)\nWi-Fi: Dual-band 802.11ac\nBluetooth 5.3\nUSB Type-C 2.0\n3.5mm headphone jack\nGPS, GLONASS, BeiDou, Galileo, QZSS"
+    }
   },
   {
     "name": "Samsung Galaxy A57",
