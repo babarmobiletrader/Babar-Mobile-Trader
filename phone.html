@@ -153,10 +153,21 @@ fetch("products.json")
     var imageRecord = null;
     try {
       var imageResult = await customerOrderDb.from("products")
-        .select("image_url,gallery_urls")
+        .select("image_url,gallery_urls,stock_status,stock_quantity,specifications,price,old_price,condition,pta_status,warranty_text,description,storage,color,brand,fast_delivery")
         .eq("title", pname)
         .maybeSingle();
-      if (imageResult && !imageResult.error && imageResult.data) imageRecord = imageResult.data;
+      if (imageResult && !imageResult.error && imageResult.data) {
+        imageRecord = imageResult.data;
+        p.stock = imageRecord.stock_status || p.stock;
+        p.price = imageRecord.price == null ? p.price : imageRecord.price;
+        p.oldPrice = imageRecord.old_price == null ? p.oldPrice : imageRecord.old_price;
+        p.condition = imageRecord.condition || p.condition;
+        p.pta = imageRecord.pta_status || p.pta;
+        p.description = imageRecord.description || p.description;
+        p.spec = imageRecord.storage || p.spec;
+        p.brand = imageRecord.brand || p.brand;
+        p.specifications = imageRecord.specifications || p.specifications || {};
+      }
     } catch (imageError) {
       console.warn("Managed product images could not be loaded.", imageError);
     }
@@ -305,9 +316,12 @@ fetch("products.json")
           raw = String(raw || "").trim();
           if (!raw) return;
           var entries = raw.split(/\r?\n/).map(function(line) {
+            line = line.trim();
+            if (!line) return null;
             var pos = line.indexOf(":");
-            if (pos < 1) return null;
-            return [line.slice(0,pos).trim(), line.slice(pos+1).trim()];
+            return pos > 0
+              ? [line.slice(0,pos).trim(), line.slice(pos+1).trim()]
+              : ["Details", line];
           }).filter(function(pair){ return pair && pair[0] && pair[1]; });
           if (!entries.length) return;
           var groupEl = el("div", "spec-group");
