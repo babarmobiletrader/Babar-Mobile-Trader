@@ -326,7 +326,7 @@ fetch("products.json")
     // Load the technical specifications saved in Product Manager.
     try {
       var specResult = await customerOrderDb.from("products").select("specifications").eq("title", pname).maybeSingle();
-      var specData = specResult && specResult.data && specResult.data.specifications;
+      var specData = (specResult && specResult.data && specResult.data.specifications) || p.specifications;
       if (specData && typeof specData === "object" && !Array.isArray(specData)) {
         var specSection = el("section", "spec-section");
         specSection.setAttribute("aria-label", "Technical specifications");
