@@ -16,7 +16,7 @@
       "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
       "Performance": "Chipset: Apple A20 Pro\nCPU: 6-core\nGPU: 7-core\nNeural Engine: Dual 16-core",
       "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB, 2TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
-      "Camera": "Rear camera: Pro camera system\nMain camera: 48MP Fusion\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical telephoto\nFront camera: TrueDepth with Face ID",
+      "Camera": "Rear: 48MP Fusion main camera with dynamic aperture + 48MP Ultra Wide + 48MP Telephoto\nFeatures: LiDAR Scanner\nFront: TrueDepth camera with Face ID",
       "Battery & Charging": "Video playback: Up to 45 hours\nCharging: Fast-charge support; adapter sold separately",
       "Connectivity": "5G: Supported (model/region dependent)\nSIM/eSIM: Varies by regional model"
     }
@@ -96,7 +96,7 @@
       "Display": "Type: Super Retina XDR OLED\nSize: 6.9 inches\nResolution: 2868 × 1320 pixels\nPixel density: 460 ppi\nRefresh rate: ProMotion up to 120Hz\nFeatures: Always-On, Dynamic Island, HDR",
       "Performance": "Chipset: Apple A20 Pro\nCPU: 6-core\nGPU: 7-core\nNeural Engine: Dual 16-core",
       "Memory & Storage": "Official storage options: 256GB, 512GB, 1TB, 2TB\nRAM: Apple does not publish RAM capacity in official tech specifications",
-      "Camera": "Rear camera: Pro camera system\nMain camera: 48MP Fusion\nUltra Wide: 48MP\nTelephoto: 12MP 5× optical telephoto\nFront camera: TrueDepth with Face ID",
+      "Camera": "Rear: 48MP Fusion main camera with dynamic aperture + 48MP Ultra Wide + 48MP Telephoto\nFeatures: LiDAR Scanner\nFront: TrueDepth camera with Face ID",
       "Battery & Charging": "Video playback: Up to 45 hours\nCharging: Fast-charge support; adapter sold separately",
       "Connectivity": "5G: Supported (model/region dependent)\nSIM/eSIM: Varies by regional model"
     }
@@ -344,13 +344,13 @@
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg",
     "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
     "specifications": {
-      "Launch & Design": "Operating system: OriginOS 6 (Android 16)\nIngress protection: IP68/IP69",
-      "Display": "Type: AMOLED\nSize: 6.83 inches\nResolution: 2800 × 1260 pixels\nRefresh rate: 120Hz",
-      "Performance": "Processor: Unisoc T7300\nCPU: Octa-core\nProcess: 6nm",
-      "Memory & Storage": "Official variants: 6GB+128GB, 6GB+256GB\nRAM type: LPDDR4X\nStorage type: UFS 2.2 / eMMC 5.1 (variant dependent)",
-      "Camera": "Rear: 50MP + 2MP\nFront: 32MP",
-      "Battery & Charging": "Typical capacity: 8000mAh\nWired charging: 44W",
-      "Connectivity": "5G: Confirm regional variant\nDual Nano-SIM"
+      "Launch & Design": "Pakistan model: vivo Y32 (2026)\nIngress protection: IP68 & IP69\nWeight: 229–230g (colour dependent)\nOperating system: Android 16 with OriginOS 6",
+      "Display": "Type: LCD\nSize: 6.87 inches\nResolution: 1592 × 720 pixels (HD+)\nRefresh rate: Up to 120Hz\nSunlight brightness: Up to 1300 nits",
+      "Performance": "Processor: Unisoc T7300\nCPU: Octa-core (2 × 2.2GHz + 6 × 2.0GHz)\nProcess: 6nm",
+      "Memory & Storage": "Official Pakistan variants: 6GB+128GB, 6GB+256GB\nRAM type: LPDDR4X\nStorage: UFS 2.2 / eMMC 5.1 (variant dependent)\nExpandable storage: microSD supported",
+      "Camera": "Rear: 50MP main + 2MP depth\nFront: 8MP\nVideo recording: MP4",
+      "Battery & Charging": "Typical capacity: 8000mAh\nWired charging: 44W FlashCharge\nUSB: Type-C",
+      "Connectivity": "Network: 2G / 3G / 4G LTE (No 5G)\nSIM: Dual Nano-SIM or Nano-SIM + microSD\nWi-Fi: 2.4GHz / 5GHz\nBluetooth: 5.4\nNFC: Not supported"
     }
   },
   {
