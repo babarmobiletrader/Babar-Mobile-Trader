@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="site-navigation.css">
 </head>
 <body>
-<header><a href="index.html">← BMT</a></header>
+<header><a href="index.html" id="bmtBackLink">← BMT</a></header>
 <div class="wrap" id="app">Loading...</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -57,6 +57,16 @@ var WA = "923122741845";
 var LOGO = "IMG_4176.jpg";
 var ORDER_EMAIL = "info@babarmobiletrader.com";
 var app = document.getElementById("app");
+
+var backLink = document.getElementById("bmtBackLink");
+if (backLink) {
+  backLink.addEventListener("click", function(event) {
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+      event.preventDefault();
+      history.back();
+    }
+  });
+}
 
 function el(tag, cls, text){
   var e = document.createElement(tag);
@@ -71,9 +81,41 @@ fetch("products.json")
   .then(function(r){ return r.json(); })
   .then(async function(data){
     var list = Array.isArray(data) ? data : (data.products || []);
-    var p = list.find(function(x){ return String(x.name).trim() === name; });
+    var p = list.find(function(x){ return String(x.name || "").trim().toLowerCase() === name.toLowerCase(); });
+
+    // Products created in Website Manager (including chargers, watches and accessories)
+    // may not exist in the legacy products.json file. Load them directly from Supabase.
+    if (!p && name) {
+      try {
+        var managedResult = await customerOrderDb.from("products")
+          .select("title,model,brand,storage,color,price,old_price,stock_status,stock_quantity,description,pta_status,condition,warranty_text,fast_delivery,image_url,gallery_urls,specifications")
+          .eq("title", name)
+          .eq("is_visible", true)
+          .maybeSingle();
+        if (managedResult && !managedResult.error && managedResult.data) {
+          var m = managedResult.data;
+          p = {
+            name: m.title || m.model || name,
+            brand: m.brand || "",
+            spec: m.storage || "",
+            price: m.price || 0,
+            oldPrice: m.old_price || 0,
+            img: m.image_url || "",
+            gallery: m.gallery_urls || "",
+            stock: m.stock_status || "Check availability",
+            condition: m.condition || "",
+            pta: m.pta_status || "",
+            description: m.description || "",
+            specifications: m.specifications || {}
+          };
+        }
+      } catch (managedError) {
+        console.warn("Managed product could not be loaded.", managedError);
+      }
+    }
+
     app.textContent = "";
-    if(!p){ app.textContent = "Phone not found."; return; }
+    if(!p){ app.textContent = "Product not found."; return; }
 
     var pname = p.name.trim();
     var displayName = pname.replace(/\bi phon\b/ig, "iPhone").replace(/\biphone\b/ig, "iPhone").replace(/\breno\b/ig, "Reno").replace(/\bpro max\b/ig, "Pro Max").replace(/\bpro\b/ig, "Pro").replace(/\bultra\b/ig, "Ultra").replace(/\bgalaxy\b/ig, "Galaxy").replace(/\s+/g, " ").trim();
