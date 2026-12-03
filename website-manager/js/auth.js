@@ -9,12 +9,22 @@ async function managerSendReset(email) {
   return client.auth.resetPasswordForEmail(email, { redirectTo: new URL("reset-password.html", window.location.href).href });
 }
 async function managerRequireSession() {
-  const { data, error } = await client.auth.getSession();
-  if (error || !data.session) {
+  let { data, error } = await client.auth.getSession();
+  if (!error && data.session) {
+    const verified = await client.auth.getUser();
+    if (!verified.error && verified.data?.user) return data.session;
+  }
+  const renewed = await client.auth.refreshSession();
+  if (renewed.error || !renewed.data?.session) {
     window.location.replace("login.html");
     return null;
   }
-  return data.session;
+  const verified = await client.auth.getUser();
+  if (verified.error || !verified.data?.user) {
+    window.location.replace("login.html");
+    return null;
+  }
+  return renewed.data.session;
 }
 async function managerSignOut() {
   await client.auth.signOut();
