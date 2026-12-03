@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Babar Mobile Trader</title>
+<meta name="theme-color" content="#075bc5">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Mobile Phones & Accessories | Babar Mobile Trader</title>
+<meta name="description" content="View mobile phone and accessory details, photos, prices and availability at Babar Mobile Trader, Karachi, Pakistan. Contact us for retail and wholesale enquiries.">
+<link rel="preconnect" href="https://ytzlkrbuppdagpvzsbdj.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
   header{background:#111;padding:12px 16px}
@@ -42,6 +47,13 @@
   @media(min-width:600px){.related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.related-card img{height:150px}}
 </style>
 <link rel="stylesheet" href="site-navigation.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQZW5H0MXL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-SQZW5H0MXL");
+</script>
 </head>
 <body>
 <header><a href="index.html" id="bmtBackLink">← BMT</a></header>
@@ -192,17 +204,29 @@ fetch("products.json")
       "name": pname,
       "description": seoDescription,
       "brand": {"@type": "Brand", "name": String(p.brand || "Mobile Phone").trim()},
-      "image": pics,
       "url": canonicalUrl
     };
+    if (pics.length) productData.image = pics;
+    if (String(p.condition || "").trim().toLowerCase() === "new") {
+      productData.itemCondition = "https://schema.org/NewCondition";
+    } else if (String(p.condition || "").trim().toLowerCase() === "used") {
+      productData.itemCondition = "https://schema.org/UsedCondition";
+    }
     if (Number(p.price) > 0) {
-      productData.offers = {
+      var offerData = {
         "@type": "Offer",
         "url": canonicalUrl,
         "priceCurrency": "PKR",
         "price": String(Number(p.price)),
         "seller": {"@type": "Organization", "name": "Babar Mobile Trader"}
       };
+      var stockText = String(p.stock || "").trim().toLowerCase();
+      if (stockText === "available" || stockText === "in stock") {
+        offerData.availability = "https://schema.org/InStock";
+      } else if (stockText === "out of stock") {
+        offerData.availability = "https://schema.org/OutOfStock";
+      }
+      productData.offers = offerData;
     }
     var productSchema = document.createElement("script");
     productSchema.type = "application/ld+json";
