@@ -257,7 +257,16 @@
     "oldPrice": 85000,
     "brand": "Google Pixel",
     "img": "",
-    "stock": "Confirm availability"
+    "stock": "Confirm availability",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2022\nBuild: Glass front and back with aluminum frame\nWater resistance: IP68\nFingerprint: Under-display",
+      "Display": "Type: LTPO AMOLED\nSize: 6.7 inches\nResolution: 1440 × 3120 pixels (QHD+)\nPixel density: 512 ppi\nRefresh rate: 10–120Hz\nProtection: Gorilla Glass Victus",
+      "Performance": "Chipset: Google Tensor G2\nSecurity: Titan M2 security coprocessor",
+      "Memory & Storage": "RAM: 12GB\nStorage options: 128GB, 256GB, 512GB (market dependent)\nMemory card: Not supported",
+      "Camera": "Main: 50MP wide with OIS\nUltra Wide: 12MP with autofocus\nTelephoto: 48MP, 5× optical zoom, OIS\nFront: 10.8MP",
+      "Battery & Charging": "Typical capacity: 5000mAh\nWired charging: Up to 23W (Google 30W charger)\nWireless charging: Qi and Pixel Stand support",
+      "Connectivity": "5G: Supported (regional model dependent)\nWi-Fi 6E\nBluetooth 5.2\nUSB-C 3.2"
+    }
   },
   {
     "name": "Google Pixel 6",
@@ -265,7 +274,16 @@
     "price": 52000,
     "brand": "Google Pixel",
     "img": "",
-    "stock": "Confirm availability"
+    "stock": "Confirm availability",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2021\nBuild: Gorilla Glass Victus front and back, aluminum frame\nWater resistance: IP68\nFingerprint: Under-display",
+      "Display": "Type: AMOLED\nSize: 6.4 inches\nResolution: 1080 × 2400 pixels (FHD+)\nPixel density: 411 ppi\nRefresh rate: Up to 90Hz\nProtection: Gorilla Glass Victus",
+      "Performance": "Chipset: Google Tensor (1st generation)\nSecurity: Titan M2 security coprocessor",
+      "Memory & Storage": "RAM: 8GB\nStorage options: 128GB, 256GB (market dependent)\nMemory card: Not supported",
+      "Camera": "Main: 50MP wide with OIS\nUltra Wide: 12MP\nFront: 8MP\nRear video: Up to 4K at 60fps",
+      "Battery & Charging": "Typical capacity: 4614mAh\nFast wired charging: Up to 30W (charger sold separately)\nWireless charging: Qi supported",
+      "Connectivity": "5G: Supported (regional model dependent)\nWi-Fi 6E\nBluetooth 5.2\nUSB-C"
+    }
   },
   {
     "name": "Google Pixel 6a",
@@ -273,7 +291,16 @@
     "price": 42000,
     "brand": "Google Pixel",
     "img": "",
-    "stock": "Confirm availability"
+    "stock": "Confirm availability",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2021\nBuild: Gorilla Glass Victus front and back, aluminum frame\nWater resistance: IP68\nFingerprint: Under-display",
+      "Display": "Type: AMOLED\nSize: 6.4 inches\nResolution: 1080 × 2400 pixels (FHD+)\nPixel density: 411 ppi\nRefresh rate: Up to 90Hz\nProtection: Gorilla Glass Victus",
+      "Performance": "Chipset: Google Tensor (1st generation)\nSecurity: Titan M2 security coprocessor",
+      "Memory & Storage": "RAM: 8GB\nStorage options: 128GB, 256GB (market dependent)\nMemory card: Not supported",
+      "Camera": "Main: 50MP wide with OIS\nUltra Wide: 12MP\nFront: 8MP\nRear video: Up to 4K at 60fps",
+      "Battery & Charging": "Typical capacity: 4614mAh\nFast wired charging: Up to 30W (charger sold separately)\nWireless charging: Qi supported",
+      "Connectivity": "5G: Supported (regional model dependent)\nWi-Fi 6E\nBluetooth 5.2\nUSB-C"
+    }
   },
   {
     "name": "Samsung Galaxy S26 Ultra",
@@ -329,7 +356,16 @@
     "brand": "Xiaomi",
     "img": "",
     "stock": "Ask for price",
-    "description": "Xiaomi 17 Ultra smartphone. Confirm exact storage, RAM, colour and regional variant before ordering."
+    "description": "Xiaomi 17 Ultra smartphone. Confirm exact storage, RAM, colour and regional variant before ordering.",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2026\nDimensions: 162.9 × 77.6 × 8.29mm\nWeight: Approx. 218.4–219g\nWater and dust resistance: IP68\nOperating system: Xiaomi HyperOS 3",
+      "Display": "Type: Xiaomi HyperRGB OLED\nSize: 6.9 inches\nResolution: 2608 × 1200 pixels\nRefresh rate: 1–120Hz LTPO\nPeak brightness: Up to 3500 nits\nHDR: Dolby Vision, HDR10+",
+      "Performance": "Chipset: Qualcomm Snapdragon 8 Elite Gen 5\nProcess: 3nm\nGPU: Adreno\nCooling: 3D Dual-Channel IceLoop",
+      "Memory & Storage": "RAM: 16GB LPDDR5X\nStorage: 512GB / 1TB UFS 4.1\nMemory card: Not supported",
+      "Camera": "Leica rear camera system\nMain: 50MP 1-inch sensor with OIS\nTelephoto: 200MP periscope, 75–100mm optical range, OIS\nUltra Wide: 50MP\nFront: 50MP autofocus\nRear video: Up to 8K at 30fps",
+      "Battery & Charging": "Typical capacity: 6000mAh\nWired charging: 90W HyperCharge\nWireless charging: 50W",
+      "Connectivity": "5G: Supported (regional bands vary)\nWi-Fi 7\nBluetooth 6.0\nNFC\nUSB-C"
+    }
   },
   {
     "name": "vivo Y32",
@@ -344,13 +380,13 @@
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4841.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4840.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4839.jpeg",
     "description": "vivo Y32 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
     "specifications": {
-      "Launch & Design": "Pakistan model: vivo Y32 (2026)\nIngress protection: IP68 & IP69\nWeight: 229–230g (colour dependent)\nOperating system: Android 16 with OriginOS 6",
-      "Display": "Type: LCD\nSize: 6.87 inches\nResolution: 1592 × 720 pixels (HD+)\nRefresh rate: Up to 120Hz\nSunlight brightness: Up to 1300 nits",
-      "Performance": "Processor: Unisoc T7300\nCPU: Octa-core (2 × 2.2GHz + 6 × 2.0GHz)\nProcess: 6nm",
-      "Memory & Storage": "Official Pakistan variants: 6GB+128GB, 6GB+256GB\nRAM type: LPDDR4X\nStorage: UFS 2.2 / eMMC 5.1 (variant dependent)\nExpandable storage: microSD supported",
-      "Camera": "Rear: 50MP main + 2MP depth\nFront: 8MP\nVideo recording: MP4",
-      "Battery & Charging": "Typical capacity: 8000mAh\nWired charging: 44W FlashCharge\nUSB: Type-C",
-      "Connectivity": "Network: 2G / 3G / 4G LTE (No 5G)\nSIM: Dual Nano-SIM or Nano-SIM + microSD\nWi-Fi: 2.4GHz / 5GHz\nBluetooth: 5.4\nNFC: Not supported"
+      "Launch & Design": "Model identification: Exact vivo Y32 generation and regional model code not confirmed\nPlease confirm the handset model code before publishing detailed hardware values",
+      "Display": "Exact display size, panel type and resolution: Awaiting confirmation of model code",
+      "Performance": "Processor and GPU: Awaiting confirmation of model code",
+      "Memory & Storage": "RAM and storage variants: Awaiting confirmation of model code",
+      "Camera": "Rear and front camera configuration: Awaiting confirmation of model code",
+      "Battery & Charging": "Battery capacity and charging speed: Awaiting confirmation of model code",
+      "Connectivity": "4G/5G bands, SIM, Wi-Fi and Bluetooth: Awaiting confirmation of model code"
     }
   },
   {
@@ -386,7 +422,16 @@
     "condition": "New",
     "pta": "Pta approved",
     "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4845.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4846.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4848.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Vivo/IMG_4849.jpeg",
-    "description": "vivo Y05 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering."
+    "description": "vivo Y05 smartphone. Confirm exact storage, RAM, colour and PTA status before ordering.",
+    "specifications": {
+      "Launch & Design": "Pakistan model\nDimensions: 167.40 × 77.10 × 8.39mm\nWeight: 209g\nWater and dust resistance: IP65\nOperating system: Android 16 with OriginOS 6",
+      "Display": "Type: LCD\nSize: 6.74 inches\nResolution: 1600 × 720 pixels (HD+)\nRefresh rate: Up to 120Hz\nBrightness: Up to 1200 nits HBM",
+      "Performance": "Processor: Unisoc T7225\nCPU: Octa-core\nProcess: 12nm",
+      "Memory & Storage": "Pakistan variants: 4GB+64GB / 4GB+128GB\nRAM type: LPDDR4X\nStorage type: eMMC 5.1\nExtended RAM: Up to 4GB software-based",
+      "Camera": "Rear: 8MP\nFront: 5MP\nRear video recording: MP4",
+      "Battery & Charging": "Typical capacity: 6500mAh\nRated capacity: 6355mAh\nWired charging: 15W",
+      "Connectivity": "Network: 2G / 3G / 4G LTE (No 5G)\nSIM: Dual Nano-SIM + microSD\nWi-Fi: 2.4GHz / 5GHz\nBluetooth 5.2\nUSB Type-C\nNFC: Not supported"
+    }
   },
   {
     "name": "OnePlus 16",
@@ -394,7 +439,16 @@
     "brand": "OnePlus",
     "img": "",
     "stock": "Ask for price",
-    "description": "OnePlus smartphone listing. Confirm exact model, official regional variant, storage and availability before ordering."
+    "description": "OnePlus smartphone listing. Confirm exact model, official regional variant, storage and availability before ordering.",
+    "specifications": {
+      "Launch & Design": "Model status: Product listing supplied by seller; regional/global model details require confirmation\nChina launch coverage exists, but no verified Pakistan SKU is confirmed here",
+      "Display": "Reported China model: 185Hz OLED panel; confirm final regional hardware before publishing as a Pakistan specification",
+      "Performance": "Reported platform: Snapdragon 8 Elite Extreme Gen 6; regional SKU confirmation required",
+      "Memory & Storage": "Reported configurations vary by launch-market coverage; confirm exact handset variant",
+      "Camera": "Reported camera hardware varies by launch-market coverage; verify the physical handset/model code before relying on these figures",
+      "Battery & Charging": "Reported China-market battery and charging specifications require regional confirmation",
+      "Connectivity": "5G bands, SIM/eSIM, NFC and network compatibility must be checked against the exact model code"
+    }
   },
   {
     "name": "Infinix Hot 50 Pro",
@@ -402,7 +456,16 @@
     "price": 41999,
     "brand": "Infinix",
     "img": "",
-    "stock": "In stock"
+    "stock": "In stock",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2024\nOperating system: Android 14 with XOS 14.5\nWater resistance: IP54",
+      "Display": "Type: AMOLED\nSize: 6.78 inches\nResolution: 1080 × 2436 pixels (FHD+)\nRefresh rate: 120Hz\nFingerprint: In-display",
+      "Performance": "Chipset: MediaTek Helio G100\nCPU: Octa-core\nGPU: Mali-G57 MC2",
+      "Memory & Storage": "RAM: 8GB physical (extended RAM feature may be advertised)\nStorage: 128GB / 256GB (market dependent)\nMemory card: microSD support (variant dependent)",
+      "Camera": "Main: 50MP\nAuxiliary: 2MP depth / AI sensor (market configuration)\nFront: 8MP\nVideo: Up to 2K/1440p depending on software mode",
+      "Battery & Charging": "Typical capacity: 5000mAh\nWired charging: 33W\nUSB: Type-C",
+      "Connectivity": "Network: 4G LTE\nWi-Fi: Dual-band\nBluetooth\nNFC: Market dependent"
+    }
   },
   {
     "name": "Tecno Spark 30 Pro",
@@ -410,7 +473,16 @@
     "price": 39999,
     "brand": "Tecno",
     "img": "",
-    "stock": "out of stock"
+    "stock": "out of stock",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2024\nOperating system: Android 14\nWater and dust resistance: IP54\nFingerprint: Under-display",
+      "Display": "Type: AMOLED\nSize: 6.78 inches\nResolution: 1080 × 2436 pixels\nRefresh rate: 120Hz",
+      "Performance": "Chipset: MediaTek Helio G100\nCPU: Octa-core",
+      "Memory & Storage": "Official configurations: 8GB+128GB / 8GB+256GB\nExtended RAM: Up to 8GB (software-based; marketed as up to 16GB total)\nMemory card: microSD support (region dependent)",
+      "Camera": "Rear: 108MP main camera\nFront: 13MP\nRear flash: Quad flash\nFront flash: Dual colour-temperature flash",
+      "Battery & Charging": "Typical capacity: 5000mAh\nWired charging: 33W\nUSB: Type-C",
+      "Connectivity": "Network: 4G LTE\nWi-Fi: Dual-band\nBluetooth\nNFC: Supported in listed official spec"
+    }
   },
   {
     "name": "belkin 25W USB-C Charger",
@@ -498,7 +570,16 @@
     "stock": "Available",
     "condition": "New",
     "pta": "Pta approved",
-    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4829.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4830.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4833.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4834.jpeg"
+    "gallery": "https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4829.jpeg,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4830.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4833.webp,https://raw.githubusercontent.com/babarmobiletrader/Babar-Mobile-Trader/main/media/Samsung/IMG_4834.jpeg",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2026\nWeight: 179g\nWater and dust resistance: IP67 (verify exact regional SKU)\nOperating system: Android with One UI",
+      "Display": "Type: Super AMOLED Plus\nSize: 6.7 inches\nResolution: 1080 × 2340 pixels (FHD+)\nRefresh rate: Up to 120Hz",
+      "Performance": "Processor: Samsung Exynos octa-core (2.9GHz / 2.6GHz / 1.9GHz)\nGPU: Integrated Xclipse series (variant dependent)",
+      "Memory & Storage": "RAM: Check exact regional variant\nStorage: 128GB / 256GB (market dependent)\nMemory card: Confirm regional variant",
+      "Camera": "Main: 50MP with OIS\nUltra Wide: 12MP\nMacro: 5MP\nFront: 12MP\nVideo: Up to 4K at 30fps",
+      "Battery & Charging": "Typical capacity: Confirm regional specification\nWired charging: Fast charging supported",
+      "Connectivity": "5G: Supported\nDual SIM: Market dependent\nUSB-C\nWi-Fi and Bluetooth: Regional configuration dependent"
+    }
   },
   {
     "name": "Samsung Galaxy A17",
@@ -508,7 +589,16 @@
     "brand": "Samsung",
     "stock": "Available",
     "condition": "New",
-    "pta": "Pta approved"
+    "pta": "Pta approved",
+    "specifications": {
+      "Launch & Design": "Year introduced: 2025\nOperating system: Android with One UI\nWater resistance: IP54 (model/market dependent)",
+      "Display": "Type: Super AMOLED\nSize: 6.7 inches\nResolution: 1080 × 2340 pixels (FHD+)\nRefresh rate: Up to 90Hz\nProtection: Corning Gorilla Glass Victus (model dependent)",
+      "Performance": "Processor: Exynos 1330 (5G variant) / MediaTek Helio G99 (4G variant)\nCPU: Octa-core",
+      "Memory & Storage": "RAM: 4GB / 6GB / 8GB (market dependent)\nStorage: 128GB / 256GB\nMemory card: microSD support (variant dependent)",
+      "Camera": "Main: 50MP with OIS\nUltra Wide: 5MP (5G variant dependent)\nMacro: 2MP\nFront: 13MP",
+      "Battery & Charging": "Typical capacity: 5000mAh\nWired charging: 25W",
+      "Connectivity": "Network: 4G or 5G depending on exact model\nUSB-C\n3.5mm audio jack: market dependent"
+    }
   },
   {
     "name": "Belkin charger 45w",
