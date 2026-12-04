@@ -1043,7 +1043,7 @@ function renderProducts(){
   return;
  }
 
- list.innerHTML=pageProducts.map(product=>{
+ list.innerHTML=pageProducts.map((product,cardIndex)=>{
   const originalIndex=products.indexOf(product);
   const price=Number(product.price)||0;
   const oldPrice=Number(product.oldPrice)||0;
@@ -1062,7 +1062,7 @@ function renderProducts(){
     <span class="stock">${escapeHTML(product.stock||"Check availability")}</span>
     <a class="product-image-link" href="phone.html?name=${encodeURIComponent(product.name)}" aria-label="View ${escapeHTML(product.name)} details">
      ${product.img
-      ? '<img loading="lazy" decoding="async" width="480" height="480" src="'+escapeHTML(product.img)+'" alt="'+escapeHTML(product.name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="product-image-placeholder" hidden>Photo temporarily unavailable</div>'
+      ? '<img loading="'+(cardIndex<4?"eager":"lazy")+'" fetchpriority="'+(cardIndex<4?"high":"auto")+'" decoding="async" width="480" height="480" src="'+escapeHTML(product.img)+'" alt="'+escapeHTML(product.name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="product-image-placeholder" hidden>Photo temporarily unavailable</div>'
       : '<div class="product-image-placeholder">Product photo coming soon</div>'}
     </a>
     <h3><a href="phone.html?name=${encodeURIComponent(product.name)}">${escapeHTML(product.name)}</a></h3>
