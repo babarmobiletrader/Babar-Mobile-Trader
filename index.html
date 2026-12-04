@@ -9,6 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Babar Mobile">
 <link rel="manifest" href="/bmt-app-manifest.json">
+<link rel="preconnect" href="https://ytzlkrbuppdagpvzsbdj.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://www.apple.com.cn" crossorigin>
+<link rel="preconnect" href="https://www.switch.sg" crossorigin>
+<link rel="preconnect" href="https://www.onlineshop.docomobusiness.ntt.com" crossorigin>
+<link rel="dns-prefetch" href="//ytzlkrbuppdagpvzsbdj.supabase.co">
 <link rel="apple-touch-icon" href="/app-icons/icon-192.png">
 
 
@@ -151,6 +158,9 @@ nav{background:#075bc5;color:white}
 .showcase-watch{grid-column:1;grid-row:2}
 .showcase-iphone{grid-column:2;grid-row:1 / span 2}
 .showcase-iphone img{padding:8px}
+
+/* Keep below-the-fold sections from competing with the first screen during initial rendering */
+@media (min-width: 1px){#mobiles,.page-directory,.features{content-visibility:auto;contain-intrinsic-size:auto 600px}}
 
 /* Sections */
 section{padding:24px 0}
@@ -528,7 +538,7 @@ footer p{line-height:1.8}
     <img src="https://www.switch.sg/cdn/shop/files/IMG-18079955_m_jpeg_1_2c5492f3-d18f-4be6-bc56-e3e936776eff.jpg?v=1757490035" alt="Apple Watch" loading="lazy" decoding="async" fetchpriority="low">
    </div>
    <div class="showcase-product showcase-iphone">
-    <img src="https://www.onlineshop.docomobusiness.ntt.com/sites/default/files/media/service/mobile/product/iphone18promax/image/18ProMax_256GB_Burgundy_XL.webp" alt="iPhone 18 Pro Max in burgundy" loading="lazy" decoding="async" fetchpriority="low">
+    <img src="https://www.onlineshop.docomobusiness.ntt.com/sites/default/files/media/service/mobile/product/iphone18promax/image/18ProMax_256GB_Burgundy_XL.webp" alt="iPhone 18 Pro Max in burgundy" loading="eager" decoding="async" fetchpriority="high">
    </div>
   </div>
  </div>
@@ -1169,7 +1179,7 @@ async function loadPublicCms(){
  let loadedProducts=false;
  try{
   const {data,error}=await bmtPublicDb.from("products")
-   .select("id,title,model,brand,storage,color,price,old_price,stock_status,stock_quantity,description,pta_status,condition,warranty_text,fast_delivery,image_url,gallery_urls,is_featured,is_visible,sort_order")
+   .select("id,title,model,brand,storage,price,old_price,stock_status,description,pta_status,condition,image_url,sort_order")
    .eq("is_visible",true).order("sort_order",{ascending:true}).order("created_at",{ascending:true});
   if(error) throw error;
   if(Array.isArray(data)){
