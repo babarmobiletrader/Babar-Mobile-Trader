@@ -150,6 +150,13 @@ nav{background:#075bc5;color:white}
 .heroTrust{display:flex;flex-wrap:wrap;gap:17px;margin-top:27px;color:#59718e;font-size:11px;font-weight:700}
 .heroTrust span{white-space:nowrap}
 .heroShowcase{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:13px;align-items:stretch;min-height:340px;padding:5px}
+.heroShowcase{visibility:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px}
+.bmt-banner-slide{display:none;width:100%;height:100%;min-height:320px;align-items:center;justify-content:center;overflow:hidden;background:#fff;border:1px solid #e4edf8;border-radius:18px;box-shadow:0 12px 28px #173f7210}
+.bmt-banner-slide.active{display:flex}
+.bmt-banner-slide img{display:block;width:100%;height:100%;max-height:380px;object-fit:contain;object-position:center}
+.bmt-banner-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding:4px}
+.bmt-banner-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#a9bfdc;cursor:pointer}
+.bmt-banner-dots button.active{width:22px;border-radius:8px;background:#075bc5}
 .showcase-product{display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;border:1px solid #e4edf8;border-radius:18px;box-shadow:0 12px 28px #173f7210;min-width:0;min-height:0}
 .showcase-product img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;filter:none}
 .showcase-airpods{grid-column:1;grid-row:1}
@@ -280,7 +287,7 @@ footer p{line-height:1.8}
  .hero p{font-size:14px;margin:12px 0}
  .hero .btn{padding:11px 14px;font-size:12px}
  .heroTrust{gap:9px 13px;margin-top:19px;font-size:10px}
- .heroShowcase{min-height:260px;gap:8px;padding:0}
+ .heroShowcase{min-height:260px;gap:8px;padding:0}.bmt-banner-slide{min-height:250px;border-radius:13px}.bmt-banner-slide img{max-height:300px}
  .showcase-product{border-radius:13px}
  .showcase-product img{width:100%;height:100%;object-fit:contain}
 }
@@ -1205,27 +1212,45 @@ async function loadPublicCms(){
  }
  try{
   const [bannerResult,galleryResult,settingsResult,faqResult,reviewResult]=await Promise.all([
-   bmtPublicDb.from("homepage_banners").select("title,subtitle,image_url,button_text,button_url").eq("is_active",true).order("sort_order").limit(1),
+   bmtPublicDb.from("homepage_banners").select("title,subtitle,image_url,button_text,button_url").eq("is_active",true).order("sort_order"),
    bmtPublicDb.from("website_gallery").select("title,description,image_url,sort_order").eq("is_active",true).order("sort_order"),
    bmtPublicDb.from("site_settings").select("site_name,tagline,contact_phone,contact_email,whatsapp_number,address,seo_title,seo_description").limit(1),
    bmtPublicDb.from("website_faqs").select("question,answer,sort_order").eq("is_active",true).order("sort_order"),
    bmtPublicDb.from("website_reviews").select("customer_name,review_text,rating,sort_order").eq("is_approved",true).order("sort_order")
   ]);
-  const banner=bannerResult.data&&bannerResult.data[0];
-  if(banner){
-   const hero=document.querySelector(".hero");
-   if(hero){
-    const heading=hero.querySelector("h1"),paragraph=hero.querySelector("p"),button=hero.querySelector(".hero .btn");
-    if(heading&&banner.title) heading.textContent=banner.title;
-    if(paragraph&&banner.subtitle) paragraph.textContent=banner.subtitle;
-    if(button&&banner.button_text){button.textContent=banner.button_text;button.href=banner.button_url||"#mobiles";}
-    const showcase=hero.querySelector(".heroShowcase");
-    if(showcase&&banner.image_url){
-     const frame=document.createElement("div");frame.className="showcase-product";frame.style.gridColumn="1 / -1";frame.style.gridRow="1 / -1";
-     const image=document.createElement("img");image.src=banner.image_url;image.alt=banner.title||"Babar Mobile Trader homepage banner";image.loading="eager";image.decoding="async";image.style.objectFit="contain";
-     frame.appendChild(image);showcase.replaceChildren(frame);showcase.style.gridTemplateColumns="1fr";showcase.style.gridTemplateRows="1fr";
-    }
-   }
+  const banners=(bannerResult.data||[]).filter(item=>item.image_url);
+  const hero=document.querySelector(".hero");
+  if(hero){
+   const heading=hero.querySelector("h1"),paragraph=hero.querySelector("p"),button=hero.querySelector(".hero .btn");
+   const showcase=hero.querySelector(".heroShowcase");
+   if(showcase&&banners.length){
+    const slides=banners.map((banner,index)=>{
+     const frame=document.createElement("div");frame.className="bmt-banner-slide"+(index===0?" active":"");
+     const image=document.createElement("img");image.src=banner.image_url;image.alt=banner.title||"Babar Mobile Trader promotion";image.loading=index===0?"eager":"lazy";image.decoding="async";
+     frame.appendChild(image);return frame;
+    });
+    const dots=document.createElement("div");dots.className="bmt-banner-dots";dots.setAttribute("aria-label","Homepage banners");
+    let current=0;
+    const showBanner=index=>{
+     current=(index+banners.length)%banners.length;
+     slides.forEach((slide,i)=>slide.classList.toggle("active",i===current));
+     Array.from(dots.children).forEach((dot,i)=>{dot.classList.toggle("active",i===current);dot.setAttribute("aria-current",i===current?"true":"false");});
+     const banner=banners[current];
+     if(heading&&banner.title)heading.textContent=banner.title;
+     if(paragraph&&banner.subtitle)paragraph.textContent=banner.subtitle;
+     if(button&&banner.button_text){button.textContent=banner.button_text;button.href=banner.button_url||"#mobiles";}
+    };
+    banners.forEach((banner,index)=>{
+     const dot=document.createElement("button");dot.type="button";dot.className=index===0?"active":"";
+     dot.setAttribute("aria-label","Show banner "+(index+1));dot.setAttribute("aria-current",index===0?"true":"false");
+     dot.addEventListener("click",()=>{showBanner(index);if(window.__bmtBannerTimer)clearInterval(window.__bmtBannerTimer);if(banners.length>1)window.__bmtBannerTimer=setInterval(()=>{if(!document.hidden)showBanner(current+1);},5000);});
+     dots.appendChild(dot);
+    });
+    showcase.replaceChildren(...slides,dots);showcase.style.visibility="visible";
+    showBanner(0);
+    if(window.__bmtBannerTimer)clearInterval(window.__bmtBannerTimer);
+    if(banners.length>1)window.__bmtBannerTimer=setInterval(()=>{if(!document.hidden)showBanner(current+1);},5000);
+   }else if(showcase){showcase.style.visibility="visible";}
   }
   const settings=settingsResult.data&&settingsResult.data[0];
   if(settings){
