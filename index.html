@@ -1268,7 +1268,11 @@ async function loadPublicCms(){
    gallery.dataset.initialized="false";
    galleryResult.data.filter(photo=>photo.image_url).forEach((photo,i)=>{
     const img=document.createElement("img");img.className="bmt-stock-slide"+(i===0?" active":"");
-    img.src=photo.image_url;img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";img.decoding="async";img.fetchPriority="low";
+    const originalImageUrl=photo.image_url;
+    const optimizedImageUrl="https://wsrv.nl/?url="+encodeURIComponent(originalImageUrl)+"&output=webp&q=80&w=1200&maxage=1y";
+    img.src=optimizedImageUrl;
+    img.onerror=function(){if(this.dataset.originalFallback!=="true"){this.dataset.originalFallback="true";this.src=originalImageUrl;}};
+    img.alt=photo.title||"Babar Mobile Trader gallery photo";img.loading="lazy";img.decoding="async";img.fetchPriority="low";
     img.width=1200;img.height=800;
     slidesBox.insertBefore(img,slidesBox.firstChild);
    });
