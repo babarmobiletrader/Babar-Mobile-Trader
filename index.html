@@ -1219,7 +1219,12 @@ async function loadPublicCms(){
     if(heading&&banner.title) heading.textContent=banner.title;
     if(paragraph&&banner.subtitle) paragraph.textContent=banner.subtitle;
     if(button&&banner.button_text){button.textContent=banner.button_text;button.href=banner.button_url||"#mobiles";}
-    const image=hero.querySelector(".heroPhones img");if(image&&banner.image_url)image.src=banner.image_url;
+    const showcase=hero.querySelector(".heroShowcase");
+    if(showcase&&banner.image_url){
+     const frame=document.createElement("div");frame.className="showcase-product";frame.style.gridColumn="1 / -1";frame.style.gridRow="1 / -1";
+     const image=document.createElement("img");image.src=banner.image_url;image.alt=banner.title||"Babar Mobile Trader homepage banner";image.loading="eager";image.decoding="async";image.style.objectFit="contain";
+     frame.appendChild(image);showcase.replaceChildren(frame);showcase.style.gridTemplateColumns="1fr";showcase.style.gridTemplateRows="1fr";
+    }
    }
   }
   const settings=settingsResult.data&&settingsResult.data[0];
