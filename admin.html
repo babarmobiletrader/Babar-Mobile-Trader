@@ -233,6 +233,11 @@ h2 { font-size: 19px; }
         <small>Search mobile by IMEI</small>
       </button>
 
+      <button class="module" data-name="Website Visitors" data-url="https://analytics.google.com/analytics/web/#/p563537200/reports/intelligenthome">
+        <strong>Website Visitors</strong>
+        <small>Visitors, sessions, page views and live activity</small>
+      </button>
+
       <button class="module" data-name="Reports" data-page="accounting/reports.html">
         <strong>Reports</strong>
         <small>Business reports and totals</small>
@@ -338,6 +343,12 @@ async function loadDashboard() {
 
 document.querySelectorAll(".module").forEach(button => {
   button.addEventListener("click", () => {
+    const analyticsUrl = button.dataset.url;
+    if (analyticsUrl) {
+      window.open(analyticsUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+
     const page = button.dataset.page;
 
     if (page) {
