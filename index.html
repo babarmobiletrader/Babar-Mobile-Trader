@@ -1232,13 +1232,13 @@ async function loadPublicCms(){
     banners.forEach((banner,index)=>{
      const dot=document.createElement("button");dot.type="button";dot.className=index===0?"active":"";
      dot.setAttribute("aria-label","Show banner "+(index+1));dot.setAttribute("aria-current",index===0?"true":"false");
-     dot.addEventListener("click",()=>{showBanner(index);if(window.__bmtBannerTimer)clearInterval(window.__bmtBannerTimer);if(banners.length>1)window.__bmtBannerTimer=setInterval(()=>{if(!document.hidden)showBanner(current+1);},5000);});
+     dot.addEventListener("click",()=>{showBanner(index);if(window.__bmtBannerTimer)clearInterval(window.__bmtBannerTimer);if(banners.length>1)window.__bmtBannerTimer=setInterval(()=>{if(!document.hidden)showBanner(current+1);},2000);});
      dots.appendChild(dot);
     });
     showcase.replaceChildren(...slides,dots);showcase.style.display="flex";showcase.style.visibility="visible";
     showBanner(0);
     if(window.__bmtBannerTimer)clearInterval(window.__bmtBannerTimer);
-    if(banners.length>1)window.__bmtBannerTimer=setInterval(()=>{if(!document.hidden)showBanner(current+1);},5000);
+    if(banners.length>1)window.__bmtBannerTimer=setInterval(()=>{if(!document.hidden)showBanner(current+1);},2000);
    }
   }
   const settings=settingsResult.data&&settingsResult.data[0];
