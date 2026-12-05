@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubai Purchasing</title>
+<style>
+:root{--navy:#102b50;--blue:#1769aa;--bg:#f3f6fa;--line:#e1e8f0;--muted:#64748b;--green:#13845b;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182638;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(115deg,#102b50,#1769aa);color:white;padding:20px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:#d7e8f8}.wrap{max-width:1180px;margin:20px auto;padding:0 16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,button{border:0;border-radius:9px;padding:10px 14px;background:#e5edf6;color:#17324f;font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--blue);color:white}.tab.active{box-shadow:0 3px 10px #1769aa30}button.danger{background:#fff0f0;color:var(--red)}button.small{padding:6px 9px;font-size:12px}
+.panel,.kpi{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 12px #18395b08}.panel h2{font-size:17px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:22px;margin-top:4px}.kpi em{font-size:11px;color:var(--muted);font-style:normal}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#4b5c70;font-weight:650}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cfd9e5;border-radius:8px;font:inherit;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.span2{grid-column:span 2}.span3{grid-column:span 3}.hint{color:var(--muted);font-size:12px;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#617187;background:#f8fafc}td.num{text-align:right;font-variant-numeric:tabular-nums}.right{text-align:right}.muted{color:var(--muted)}.green{color:var(--green);font-weight:700}.red{color:var(--red);font-weight:700}.hidden{display:none!important}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.pill{border-radius:20px;padding:3px 8px;background:#eaf2fb;color:#245780;font-size:11px;font-weight:700}.notice{background:#fff8e8;border:1px solid #f0dba9;color:#70551b;padding:10px 12px;border-radius:9px;font-size:12px;margin-bottom:14px}.totals{display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;padding-top:12px;font-weight:700}.empty{padding:22px;text-align:center;color:var(--muted)}.monthrow{display:flex;gap:8px;align-items:center;margin-bottom:12px}.monthrow input{padding:8px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.span3{grid-column:span 2}}
+@media(max-width:480px){.grid{gap:8px}.kpi{padding:12px}.kpi strong{font-size:19px}.formgrid{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.wrap{margin:12px auto;padding:0 10px}header{padding:16px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header><div><h1>Dubai Purchasing</h1><p>Import · Purchase · Sales · Warehouse</p></div><div><span class="pill">TRIAL VERSION</span></div></header>
+<div class="wrap">
+<div class="notice"><b>Trial data storage:</b> This is a setup preview. Cloud database connection and secure sign-in are being configured; do not enter live business records yet.</div>
+<nav>
+<button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="purchase">Purchase Invoice</button><button class="tab" data-tab="sales">Sales Invoice</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
+</nav>
+<section id="dashboard">
+<div class="grid">
+<div class="kpi"><span>Total Purchased Quantity</span><strong id="kPurchased">0</strong><em>Mobile units</em></div>
+<div class="kpi"><span>Total Sold Quantity</span><strong id="kSold">0</strong><em>Mobile units</em></div>
+<div class="kpi"><span>Warehouse Quantity</span><strong id="kStock">0</strong><em>Available mobile units</em></div>
+<div class="kpi"><span>Warehouse Stock Cost</span><strong id="kStockCost">Rs. 0</strong><em>Cost of unsold units</em></div>
+<div class="kpi"><span>Total Purchase Cost</span><strong id="kPurchase">Rs. 0</strong><em>All purchase entries</em></div>
+<div class="kpi"><span>Total Sales</span><strong id="kSales">Rs. 0</strong><em>Sales invoice value</em></div>
+<div class="kpi"><span>Payment Received</span><strong id="kReceived">Rs. 0</strong><em>Customer collections</em></div>
+<div class="kpi"><span>Customer Receivable</span><strong id="kReceivable">Rs. 0</strong><em>Sales less received</em></div>
+</div>
+<div class="cols">
+<div class="panel"><h2>Bill-wise Summary</h2><div class="tablewrap"><table><thead><tr><th>Bill No.</th><th>Purchased</th><th>Sold</th><th>In Stock</th><th>Purchase Cost</th></tr></thead><tbody id="dashBills"></tbody></table></div></div>
+<div class="panel"><h2>Monthly Summary</h2><div class="monthrow"><label for="monthFilter">Month</label><input type="month" id="monthFilter"></div><div class="tablewrap"><table><tbody id="monthSummary"></tbody></table></div></div>
+</div>
+</section>
+<section id="purchase" class="hidden">
+<div class="panel"><h2>Add Purchase Shipment / Lot</h2>
+<div class="formgrid">
+<div class="field"><label>Bill Number</label><input id="pBill" placeholder="e.g. BMT-001"></div>
+<div class="field"><label>Shipment Number</label><input id="pShipment" placeholder="e.g. SH-001"></div>
+<div class="field"><label>Purchase Date</label><input id="pDate" type="date"></div>
+<div class="field"><label>Model</label><input id="pModel" placeholder="iPhone 12"></div>
+<div class="field"><label>Seller / Supplier Name</label><input id="pSeller" placeholder="Seller name"></div>
+<div class="field"><label>Currency</label><select id="pCurrency"><option>AED</option><option>USD</option><option>SAR</option><option>EUR</option><option>Other</option></select></div>
+<div class="field"><label>Foreign Purchase Price (per mobile)</label><input id="pPrice" type="number" step="any" min="0" placeholder="0"></div>
+<div class="field"><label>Conversion Rate (PKR)</label><input id="pRate" type="number" step="any" min="0" placeholder="0"></div>
+<div class="field"><label>Duty / Other Cost per Mobile (PKR)</label><input id="pDuty" type="number" step="any" min="0" placeholder="0"></div>
+<div class="field"><label>Quantity</label><input id="pQty" type="number" min="1" step="1" placeholder="20"></div>
+<div class="field span2"><label>IMEI Numbers (one per line or comma-separated; optional)</label><textarea id="pImeis" placeholder="Enter IMEI numbers"></textarea></div>
+</div>
+<div class="totals"><span>PKR before duty: <b id="pBase">Rs. 0</b></span><span>Cost per mobile: <b id="pUnit">Rs. 0</b></span><span>Shipment total: <b class="green" id="pTotal">Rs. 0</b></span></div>
+<div class="actions"><button class="primary" id="savePurchase">Save Purchase Shipment</button><button id="clearPurchase">Clear</button></div>
+<p class="hint">Calculation: Foreign price × conversion rate = PKR before duty. Add duty per mobile = final unit cost. Final unit cost × quantity = shipment total.</p>
+</div>
+<div class="panel" style="margin-top:14px"><div class="sectionhead"><h2>Recent Purchase Shipments</h2><span class="pill" id="purchaseCount">0 entries</span></div><div class="tablewrap"><table><thead><tr><th>Bill</th><th>Shipment</th><th>Model</th><th>Qty</th><th>Cost / Mobile</th><th>Total Cost</th><th></th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
+</section>
+<section id="sales" class="hidden">
+<div class="panel"><h2>Add Sales Invoice</h2>
+<div class="formgrid">
+<div class="field"><label>Bill Number</label><select id="sBill"></select></div>
+<div class="field"><label>Shipment Number</label><select id="sShipment"></select></div>
+<div class="field"><label>Sale Date</label><input id="sDate" type="date"></div>
+<div class="field"><label>Model</label><select id="sModel"></select></div>
+<div class="field"><label>IMEI (available stock)</label><select id="sImei"></select></div>
+<div class="field"><label>Customer Name</label><input id="sCustomer" placeholder="Customer name"></div>
+<div class="field"><label>Quantity</label><input id="sQty" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label>Sale Price per Mobile (PKR)</label><input id="sPrice" type="number" min="0" step="any" placeholder="0"></div>
+<div class="field"><label>Initial Payment Received (PKR)</label><input id="sPaid" type="number" min="0" step="any" placeholder="0"></div>
+</div>
+<div class="totals"><span>Sales Invoice Total: <b id="sTotal">Rs. 0</b></span><span>Remaining: <b id="sRemaining">Rs. 0</b></span></div>
+<div class="actions"><button class="primary" id="saveSale">Save Sales Invoice</button><button id="clearSale">Clear</button></div>
+<p class="hint">Select an available IMEI for one device. If IMEI was not entered at purchase, choose a model and enter quantity. Quantity cannot exceed available stock.</p>
+</div>
+<div class="panel" style="margin-top:14px"><div class="sectionhead"><h2>Sales Records</h2><span class="pill" id="salesCount">0 invoices</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Bill</th><th>Shipment</th><th>Model</th><th>Customer</th><th>Qty</th><th>Total</th><th>Received</th><th>Due</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+<div class="panel" style="margin-top:14px"><h2>Receive Customer Payment</h2><div class="formgrid"><div class="field"><label>Sales Invoice</label><select id="paySale"></select></div><div class="field"><label>Payment Date</label><input id="payDate" type="date"></div><div class="field"><label>Amount Received (PKR)</label><input id="payAmount" type="number" min="0" step="any"></div></div><div class="actions"><button class="primary" id="savePayment">Save Payment</button></div></div>
+</section>
+<section id="bills" class="hidden"><div class="panel"><div class="sectionhead"><h2>Bills & Shipments</h2><span class="pill">Bill-wise inventory</span></div><div id="billDetails"></div></div></section>
+<section id="backup" class="hidden"><div class="panel"><h2>Backup & Restore</h2><p class="muted">Download a JSON backup of all bills, shipments, IMEIs, sales and receipts. Restore it in this browser when needed.</p><div class="actions"><button class="primary" id="exportData">Download Backup</button><label class="tab" for="importFile">Restore Backup</label><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="hint">This trial version stores data in this browser only. Moving to another phone or computer requires a backup/restore until secure cloud sync is added.</p></div></section>
+</div>
+<script>
+const KEY='dubaiPurchasingTrialV1';let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{purchases:[],sales:[],payments:[]}}catch(e){return{purchases:[],sales:[],payments:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const $=id=>document.getElementById(id),num=v=>Number(v)||0,fmt=v=>'Rs. '+num(v).toLocaleString('en-PK',{maximumFractionDigits:2}),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),today=()=>new Date().toISOString().slice(0,10);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pCalc(){let base=num($('pPrice').value)*num($('pRate').value),unit=base+num($('pDuty').value),total=unit*num($('pQty').value);$('pBase').textContent=fmt(base);$('pUnit').textContent=fmt(unit);$('pTotal').textContent=fmt(total)}
+['pPrice','pRate','pDuty','pQty'].forEach(x=>$(x).addEventListener('input',pCalc));
+function stockFor(p){return Math.max(0,p.qty-db.sales.filter(s=>s.purchaseId===p.id).reduce((a,s)=>a+s.qty,0))}
+function availableImeis(p){let sold=db.sales.filter(s=>s.purchaseId===p.id&&s.imei).map(s=>s.imei);return p.imeis.filter(x=>!sold.includes(x))}
+function totals(){let purchased=db.purchases.reduce((a,p)=>a+p.qty,0),sold=db.sales.reduce((a,s)=>a+s.qty,0),purchase=db.purchases.reduce((a,p)=>a+p.total,0),sales=db.sales.reduce((a,s)=>a+s.total,0),received=db.sales.reduce((a,s)=>a+s.paid,0)+db.payments.reduce((a,p)=>a+p.amount,0),stockCost=db.purchases.reduce((a,p)=>a+stockFor(p)*p.unit,0);return{purchased,sold,stock:purchased-sold,purchase,sales,received,receivable:Math.max(0,sales-received),stockCost}}
+function render(){
+ let t=totals();$('kPurchased').textContent=t.purchased;$('kSold').textContent=t.sold;$('kStock').textContent=t.stock;$('kStockCost').textContent=fmt(t.stockCost);$('kPurchase').textContent=fmt(t.purchase);$('kSales').textContent=fmt(t.sales);$('kReceived').textContent=fmt(t.received);$('kReceivable').textContent=fmt(t.receivable);
+ let bills=[...new Set(db.purchases.map(p=>p.bill))];$('dashBills').innerHTML=bills.length?bills.map(b=>{let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),q=ps.reduce((a,p)=>a+p.qty,0),sq=db.sales.filter(s=>ids.includes(s.purchaseId)).reduce((a,s)=>a+s.qty,0),cost=ps.reduce((a,p)=>a+p.total,0);return '<tr><td><b>'+esc(b)+'</b></td><td>'+q+'</td><td>'+sq+'</td><td>'+(q-sq)+'</td><td>'+fmt(cost)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">No purchase bills yet</td></tr>';
+ renderMonth();renderPurchases();renderSales();renderSalesSelectors();renderBillDetails();refreshSaleOptions();
+}
+function renderMonth(){let m=$('monthFilter').value||today().slice(0,7),ps=db.purchases.filter(p=>(p.date||'').startsWith(m)),ss=db.sales.filter(s=>(s.date||'').startsWith(m)),pp=db.payments.filter(p=>(p.date||'').startsWith(m));let q=ps.reduce((a,p)=>a+p.qty,0),sq=ss.reduce((a,s)=>a+s.qty,0);$('monthSummary').innerHTML='<tr><th>Monthly purchases</th><td class="right">'+fmt(ps.reduce((a,p)=>a+p.total,0))+'</td></tr><tr><th>Monthly sales</th><td class="right">'+fmt(ss.reduce((a,s)=>a+s.total,0))+'</td></tr><tr><th>Purchased quantity</th><td class="right">'+q+'</td></tr><tr><th>Sold quantity</th><td class="right">'+sq+'</td></tr><tr><th>Payments received</th><td class="right">'+fmt(ss.reduce((a,s)=>a+s.paid,0)+pp.reduce((a,p)=>a+p.amount,0))+'</td></tr>'}
+function renderPurchases(){$('purchaseCount').textContent=db.purchases.length+' entries';$('purchaseRows').innerHTML=db.purchases.length?db.purchases.slice().reverse().map(p=>'<tr><td>'+esc(p.bill)+'</td><td>'+esc(p.shipment)+'</td><td>'+esc(p.model)+'</td><td>'+p.qty+'</td><td>'+fmt(p.unit)+'</td><td>'+fmt(p.total)+'</td><td><button class="small danger" onclick="deletePurchase(\''+p.id+'\')">Delete</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">No purchase shipments yet</td></tr>'}
+window.deletePurchase=x=>{if(db.sales.some(s=>s.purchaseId===x)){alert('This purchase has sales linked to it. Delete linked sales first.');return}if(confirm('Delete this purchase shipment?')){db.purchases=db.purchases.filter(p=>p.id!==x);save()}};
+function renderSales(){$('salesCount').textContent=db.sales.length+' invoices';$('salesRows').innerHTML=db.sales.length?db.sales.slice().reverse().map(s=>'<tr><td>'+esc(s.date)+'</td><td>'+esc(s.bill)+'</td><td>'+esc(s.shipment)+'</td><td>'+esc(s.model)+'</td><td>'+esc(s.customer)+'</td><td>'+s.qty+'</td><td>'+fmt(s.total)+'</td><td>'+fmt(s.paid+db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0))+'</td><td>'+fmt(Math.max(0,s.total-s.paid-db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0)))+'</td></tr>').join(''):'<tr><td colspan="9" class="empty">No sales yet</td></tr>'}
+function renderSalesSelectors(){let open=db.sales.filter(s=>s.total>s.paid+db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0));$('paySale').innerHTML='<option value="">Select sales invoice</option>'+open.map(s=>'<option value="'+s.id+'">'+esc(s.bill)+' / '+esc(s.customer)+' / Due '+fmt(s.total-s.paid-db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0))+'</option>').join('')}
+function refreshSaleOptions(){let bills=[...new Set(db.purchases.map(p=>p.bill))];$('sBill').innerHTML='<option value="">Select bill</option>'+bills.map(b=>'<option>'+esc(b)+'</option>').join('');refreshShipments()}
+function refreshShipments(){let bill=$('sBill').value,ships=[...new Set(db.purchases.filter(p=>p.bill===bill).map(p=>p.shipment))];$('sShipment').innerHTML='<option value="">Select shipment</option>'+ships.map(x=>'<option>'+esc(x)+'</option>').join('');refreshModels()}
+function refreshModels(){let bill=$('sBill').value,ship=$('sShipment').value,ps=db.purchases.filter(p=>p.bill===bill&&p.shipment===ship&&stockFor(p)>0),models=[...new Set(ps.map(p=>p.model))];$('sModel').innerHTML='<option value="">Select model</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('');refreshImeis()}
+function refreshImeis(){let ps=db.purchases.filter(p=>p.bill===$('sBill').value&&p.shipment===$('sShipment').value&&p.model===$('sModel').value&&stockFor(p)>0);let arr=ps.flatMap(p=>availableImeis(p).map(im=>({im,p})));$('sImei').innerHTML='<option value="">Select IMEI (optional)</option>'+arr.map(x=>'<option value="'+x.p.id+'|'+esc(x.im)+'">'+esc(x.im)+'</option>').join('')}
+['sBill','sShipment','sModel'].forEach((x,i)=>$(x).addEventListener('change',()=>{if(i===0)refreshShipments();else if(i===1)refreshModels();else refreshImeis()}));
+$('savePurchase').onclick=()=>{let bill=$('pBill').value.trim(),shipment=$('pShipment').value.trim(),model=$('pModel').value.trim(),qty=num($('pQty').value);if(!bill||!shipment||!model||qty<1){alert('Enter Bill Number, Shipment Number, Model and Quantity.');return}let imeis=$('pImeis').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);if(imeis.length&&imeis.length!==qty){if(!confirm('IMEI count ('+imeis.length+') does not match quantity ('+qty+'). Save anyway?'))return}let price=num($('pPrice').value),rate=num($('pRate').value),duty=num($('pDuty').value),unit=price*rate+duty;db.purchases.push({id:id(),bill,shipment,date:$('pDate').value||today(),model,seller:$('pSeller').value,currency:$('pCurrency').value,price,rate,duty,qty,imeis,base:price*rate,unit,total:unit*qty});save();['pBill','pShipment','pModel','pSeller','pPrice','pRate','pDuty','pQty','pImeis'].forEach(x=>$(x).value='');$('pDate').value=today();pCalc();alert('Purchase shipment saved.')};
+$('clearPurchase').onclick=()=>{document.querySelectorAll('#purchase input,#purchase textarea').forEach(x=>x.value='');$('pDate').value=today();pCalc()};
+function salePreview(){let total=num($('sPrice').value)*num($('sQty').value),paid=num($('sPaid').value);$('sTotal').textContent=fmt(total);$('sRemaining').textContent=fmt(Math.max(0,total-paid))}
+['sPrice','sQty','sPaid'].forEach(x=>$(x).addEventListener('input',salePreview));
+$('saveSale').onclick=()=>{let bill=$('sBill').value,shipment=$('sShipment').value,model=$('sModel').value,qty=num($('sQty').value),price=num($('sPrice').value),customer=$('sCustomer').value.trim();if(!bill||!shipment||!model||qty<1||price<=0||!customer){alert('Select bill, shipment and model; enter customer, quantity and sale price.');return}let chosen=$('sImei').value,ps=db.purchases.filter(p=>p.bill===bill&&p.shipment===shipment&&p.model===model&&stockFor(p)>0);let p=chosen?db.purchases.find(x=>x.id===chosen.split('|')[0]):ps[0];if(!p){alert('No available stock for this selection.');return}if(chosen&&qty!==1){alert('When selecting a single IMEI, quantity must be 1.');return}if(qty>stockFor(p)&&!chosen){alert('Quantity exceeds available stock in this purchase lot. Select a different lot or split the sale.');return}let paid=Math.min(num($('sPaid').value),price*qty);db.sales.push({id:id(),purchaseId:p.id,bill,shipment,model,imei:chosen?chosen.split('|').slice(1).join('|'):'',customer,date:$('sDate').value||today(),qty,price,total:price*qty,paid});save();$('sCustomer').value='';$('sPrice').value='';$('sPaid').value='';$('sQty').value='1';salePreview();alert('Sales invoice saved. Warehouse quantity updated.')};
+$('clearSale').onclick=()=>{['sCustomer','sPrice','sPaid'].forEach(x=>$(x).value='');$('sQty').value=1;salePreview()};
+$('savePayment').onclick=()=>{let saleId=$('paySale').value,amount=num($('payAmount').value);if(!saleId||amount<=0){alert('Select invoice and enter received amount.');return}let s=db.sales.find(x=>x.id===saleId),got=s.paid+db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0);if(amount>s.total-got){alert('Amount is greater than remaining balance.');return}db.payments.push({id:id(),saleId,amount,date:$('payDate').value||today()});save();$('payAmount').value='';alert('Payment received saved.')};
+function renderBillDetails(){let bills=[...new Set(db.purchases.map(p=>p.bill))];$('billDetails').innerHTML=bills.length?bills.map(b=>{let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));return '<div style="padding:13px 0;border-bottom:1px solid var(--line)"><div class="sectionhead"><b>'+esc(b)+'</b><span class="pill">'+ps.length+' shipments</span></div><div class="tablewrap"><table><thead><tr><th>Shipment</th><th>Model</th><th>Purchased</th><th>Sold</th><th>In Warehouse</th><th>Unit Cost</th><th>Shipment Cost</th></tr></thead><tbody>'+ps.map(p=>{let sold=ss.filter(s=>s.purchaseId===p.id).reduce((a,s)=>a+s.qty,0);return '<tr><td>'+esc(p.shipment)+'</td><td>'+esc(p.model)+'</td><td>'+p.qty+'</td><td>'+sold+'</td><td class="green">'+stockFor(p)+'</td><td>'+fmt(p.unit)+'</td><td>'+fmt(p.total)+'</td></tr>'}).join('')+'</tbody></table></div><div class="totals"><span>Purchase: '+fmt(ps.reduce((a,p)=>a+p.total,0))+'</span><span>Sales: '+fmt(ss.reduce((a,s)=>a+s.total,0))+'</span><span>Stock Qty: '+ps.reduce((a,p)=>a+stockFor(p),0)+'</span></div></div>'}).join(''):'<div class="empty">No bills yet. Add your first purchase shipment.</div>'}
+$('monthFilter').value=today().slice(0,7);$('monthFilter').addEventListener('change',renderMonth);
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dubai-purchasing-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.purchases)||!Array.isArray(x.sales)||!Array.isArray(x.payments))throw Error();if(confirm('Replace current trial records with this backup?')){db=x;save();alert('Backup restored.')}}catch(err){alert('Invalid backup file.')}e.target.value=''};r.readAsText(f)};
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(!b.dataset.tab)return;document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchase','sales','bills','backup'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab));render()}));
+$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();pCalc();salePreview();render();
+</script></body></html>
