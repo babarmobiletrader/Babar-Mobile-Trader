@@ -51,9 +51,9 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="field"><label>Quantity *</label><input id="pQty" type="number" min="1" step="1" placeholder="10"></div>
 <div class="field span2"><label>IMEI Numbers (one per line or comma; optional, one IMEI per phone)</label><textarea id="pImeis" placeholder="Enter one IMEI per device"></textarea></div>
 </div>
-<div class="totals"><span>PKR before duty: <b id="pBase">Rs. 0</b></span><span>Final cost / mobile: <b id="pUnit">Rs. 0</b></span><span>Shipment total: <b class="green" id="pTotal">Rs. 0</b></span></div>
+<div class="totals"><span>Supplier Amount (PKR): <b id="pBase">Rs. 0</b></span><span>Final cost / mobile: <b id="pUnit">Rs. 0</b></span><span>Shipment total: <b class="green" id="pTotal">Rs. 0</b></span></div>
 <div class="actions"><button class="primary" id="savePurchase">Save Purchase Shipment</button><button id="clearPurchase">Clear</button></div><div id="pStatus" class="status" role="status"></div>
-<p class="hint">Foreign price × conversion rate = PKR before duty. Add duty / other cost per mobile. Final unit cost × quantity = total shipment cost.</p>
+<p class="hint">Foreign price × conversion rate = supplier amount in PKR. Duty / customs is a separate expense and is never added to the Dubai supplier's payable balance.</p>
 </div>
 <div class="panel subpanel"><div class="sectionhead"><h2>Purchase Shipments</h2><span class="pill" id="purchaseCount">0 entries</span></div><div class="tablewrap"><table><thead><tr><th>Bill</th><th>Shipment</th><th>Date</th><th>Model</th><th>Qty</th><th>Cost / Unit</th><th>Total Cost</th><th></th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
 </section>
@@ -121,7 +121,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="totals"><span>Net bill amount: <b id="spNet">Rs. 0</b></span><span>Already paid: <b id="spPaid">Rs. 0</b></span><span>Remaining payable: <b id="spDue">Rs. 0</b></span></div>
 <div class="actions"><button class="primary" id="saveSupplierPayment">Save Supplier Payment</button></div><div id="spStatus" class="status" role="status"></div>
 </div>
-<div class="panel subpanel"><h2>Supplier Bill Summary (Duty Excluded)</h2><div class="tablewrap"><table><thead><tr><th>Purchase Bill</th><th>Supplier</th><th>Original Purchase</th><th>Returns (-)</th><th>Net Bill</th><th>Paid</th><th>Payable</th></tr></thead><tbody id="supplierBills"></tbody></table></div></div>
+<div class="panel subpanel"><h2>Supplier Bill Summary (Duty Excluded)</h2><div class="tablewrap"><table><thead><tr><th>Purchase Bill</th><th>Supplier</th><th>Purchase (Duty Excluded)</th><th>Returns (-)</th><th>Net Supplier Bill</th><th>Paid</th><th>Payable</th></tr></thead><tbody id="supplierBills"></tbody></table></div></div>
 <div class="cols subpanel">
 <div class="panel"><h2>Purchase Return Invoices</h2><div class="tablewrap"><table><thead><tr><th>Return No.</th><th>Date</th><th>Bill</th><th>Model</th><th>Qty</th><th>Amount (-)</th></tr></thead><tbody id="returnRows"></tbody></table></div></div>
 <div class="panel"><h2>Supplier Payment Receipts</h2><div class="tablewrap"><table><thead><tr><th>Receipt</th><th>Date</th><th>Bill</th><th>Supplier</th><th>Amount</th></tr></thead><tbody id="supplierPaymentRows"></tbody></table></div></div>
@@ -193,10 +193,10 @@ function refreshReturnLotOptions(){
 }
 function selectedReturnLots(){return db.purchases.filter(p=>p.bill===$('rBill').value&&p.shipment===$('rShipment').value&&p.model===$('rModel').value&&stockFor(p)>0)}
 function updateReturnPreview(){
- let p=selectedReturnLots()[0],q=num($('rQty').value);
+ let p=selectedReturnLots()[0],q=num($('rQty').value),supplierUnit=p?num(p.base??(num(p.unit)-num(p.duty))):0,returnValue=supplierUnit*q;
  $('rSupplier').value=p?p.seller||'':'';
- $('rUnit').textContent=fmt(p?p.unit:0);$('rTotal').textContent=fmt(p?p.unit*q:0);
- $('rBalance').textContent=fmt(p?Math.max(0,billDue(p.bill)-p.unit*q):0);
+ $('rUnit').textContent=fmt(supplierUnit);$('rTotal').textContent=fmt(returnValue);
+ $('rBalance').textContent=fmt(p?Math.max(0,billDue(p.bill)-returnValue):0);
 }
 function refreshSupplierPaymentSelector(){
  let old=$('spBill').value,bills=[...new Set(db.purchases.map(p=>p.bill))];
