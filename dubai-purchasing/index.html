@@ -16,7 +16,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="wrap">
 <div class="notice"><b>Important:</b> This free version saves data in this browser on this device only. Use Backup regularly. For another phone or computer, download the backup and restore it there. No paid database or cloud sync is connected.</div>
 <nav>
-<button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="purchase">Purchase Invoice</button><button class="tab" data-tab="sales">Sales Invoice</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
+<button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="purchase">Purchase Invoice</button><button class="tab" data-tab="sales">Sales Invoice</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier Account</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
 </nav>
 <section id="dashboard">
 <div class="grid">
@@ -27,7 +27,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="kpi"><span>Total Purchase Cost</span><strong id="kPurchase">Rs. 0</strong><em>All shipments</em></div>
 <div class="kpi"><span>Total Sales</span><strong id="kSales">Rs. 0</strong><em>Sales revenue</em></div>
 <div class="kpi"><span>Payment Received</span><strong id="kReceived">Rs. 0</strong><em>Customer collections</em></div>
-<div class="kpi"><span>Customer Receivable</span><strong id="kReceivable">Rs. 0</strong><em>Unpaid sales balance</em></div>
+<div class="kpi"><span>Customer Receivable</span><strong id="kReceivable">Rs. 0</strong><em>Unpaid sales balance</em></div><div class="kpi"><span>Purchase Returns</span><strong id="kReturns">Rs. 0</strong><em>Returned to suppliers</em></div><div class="kpi"><span>Supplier Payments</span><strong id="kSupplierPaid">Rs. 0</strong><em>Paid against purchase bills</em></div><div class="kpi"><span>Supplier Payable</span><strong id="kSupplierDue">Rs. 0</strong><em>Net outstanding after returns</em></div>
 <div class="kpi"><span>Cost of Goods Sold</span><strong id="kCogs">Rs. 0</strong><em>Cost of units sold</em></div>
 <div class="kpi"><span>Gross Profit</span><strong id="kProfit">Rs. 0</strong><em>Sales less sold-unit cost</em></div>
 </div>
@@ -94,15 +94,48 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="panel subpanel"><div class="sectionhead"><h2>Payment Received Invoices</h2><span class="pill" id="paymentCount">0 receipts</span></div>
 <div class="tablewrap"><table><thead><tr><th>Receipt No.</th><th>Date</th><th>Customer</th><th>Sales Invoice</th><th>Method</th><th>Amount Received</th><th></th></tr></thead><tbody id="paymentRows"></tbody></table></div>
 </div></section>
+<section id="supplier" class="hidden">
+<div class="panel"><h2>Return Goods to Supplier</h2>
+<div class="formgrid">
+<div class="field"><label>Purchase Bill *</label><select id="rBill"></select></div>
+<div class="field"><label>Shipment *</label><select id="rShipment"></select></div>
+<div class="field"><label>Model *</label><select id="rModel"></select></div>
+<div class="field"><label>Return Date</label><input id="rDate" type="date"></div>
+<div class="field"><label>Return Quantity *</label><input id="rQty" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label>Supplier</label><input id="rSupplier" readonly></div>
+<div class="field span3"><label>Returned IMEI(s) (required if IMEIs were recorded on purchase)</label><textarea id="rImeis" placeholder="Enter returned IMEI(s), one per line"></textarea></div>
+</div>
+<div class="totals"><span>Return value: <b id="rTotal" class="red">Rs. 0</b></span><span>Unit purchase cost: <b id="rUnit">Rs. 0</b></span><span>Bill balance after return: <b id="rBalance">Rs. 0</b></span></div>
+<div class="actions"><button class="primary" id="saveReturn">Save Purchase Return</button></div><div id="rStatus" class="status" role="status"></div>
+<p class="hint">A saved return reduces warehouse stock and the selected supplier bill's payable balance at the original purchase cost. Goods already sold cannot be returned from warehouse stock.</p>
+</div>
+<div class="panel subpanel"><h2>Pay Supplier Bill</h2>
+<div class="formgrid">
+<div class="field"><label>Purchase Bill *</label><select id="spBill"></select></div>
+<div class="field"><label>Supplier</label><input id="spSupplier" readonly></div>
+<div class="field"><label>Payment Date</label><input id="spDate" type="date"></div>
+<div class="field"><label>Amount Paid (PKR) *</label><input id="spAmount" type="number" min="0" step="any" placeholder="0"></div>
+<div class="field"><label>Payment Method</label><select id="spMethod"><option>Cash</option><option>Bank Transfer</option><option>JazzCash</option><option>EasyPaisa</option><option>Other</option></select></div>
+<div class="field"><label>Reference No.</label><input id="spReference" placeholder="Optional"></div>
+</div>
+<div class="totals"><span>Net bill amount: <b id="spNet">Rs. 0</b></span><span>Already paid: <b id="spPaid">Rs. 0</b></span><span>Remaining payable: <b id="spDue">Rs. 0</b></span></div>
+<div class="actions"><button class="primary" id="saveSupplierPayment">Save Supplier Payment</button></div><div id="spStatus" class="status" role="status"></div>
+</div>
+<div class="panel subpanel"><h2>Supplier Bill Summary</h2><div class="tablewrap"><table><thead><tr><th>Purchase Bill</th><th>Supplier</th><th>Original Purchase</th><th>Returns (-)</th><th>Net Bill</th><th>Paid</th><th>Payable</th></tr></thead><tbody id="supplierBills"></tbody></table></div></div>
+<div class="cols subpanel">
+<div class="panel"><h2>Purchase Return Invoices</h2><div class="tablewrap"><table><thead><tr><th>Return No.</th><th>Date</th><th>Bill</th><th>Model</th><th>Qty</th><th>Amount (-)</th></tr></thead><tbody id="returnRows"></tbody></table></div></div>
+<div class="panel"><h2>Supplier Payment Receipts</h2><div class="tablewrap"><table><thead><tr><th>Receipt</th><th>Date</th><th>Bill</th><th>Supplier</th><th>Amount</th></tr></thead><tbody id="supplierPaymentRows"></tbody></table></div></div>
+</div>
+</section>
 <section id="bills" class="hidden"><div class="panel"><div class="sectionhead"><h2>Bills & Shipments</h2><span class="pill">Bill-wise / shipment-wise stock</span></div><div id="billDetails"></div></div></section>
-<section id="backup" class="hidden"><div class="panel"><h2>Backup & Restore</h2><p class="muted">Download all purchase bills, shipments, IMEIs, sales invoices and customer receipts as a JSON backup. Restore a backup to move your data to another browser or device.</p><div class="actions"><button class="primary" id="exportData">Download Backup</button><label class="tab" for="importFile">Restore Backup</label><input id="importFile" type="file" accept="application/json" class="hidden"><button class="danger" id="clearAll">Delete All Records</button></div><div id="backupStatus" class="status" role="status"></div><p class="hint">Keep backup files safely. Clearing browser data or changing devices can remove local records. There is no automatic cloud backup in this free edition.</p></div></section>
+<section id="backup" class="hidden"><div class="panel"><h2>Backup & Restore</h2><p class="muted">Download all purchase bills, shipments, IMEIs, sales invoices, customer receipts, supplier returns and supplier payments as a JSON backup. Restore a backup to move your data to another browser or device.</p><div class="actions"><button class="primary" id="exportData">Download Backup</button><label class="tab" for="importFile">Restore Backup</label><input id="importFile" type="file" accept="application/json" class="hidden"><button class="danger" id="clearAll">Delete All Records</button></div><div id="backupStatus" class="status" role="status"></div><p class="hint">Keep backup files safely. Clearing browser data or changing devices can remove local records. There is no automatic cloud backup in this free edition.</p></div></section>
 </div>
 <script>
 'use strict';
 const KEY='dubaiPurchasingTrialV2';
-const emptyDB=()=>({version:2,purchases:[],sales:[],payments:[]});
+const emptyDB=()=>({version:3,purchases:[],sales:[],payments:[],returns:[],supplierPayments:[]});
 const $=id=>document.getElementById(id),num=v=>Number(v)||0,fmt=v=>'Rs. '+num(v).toLocaleString('en-PK',{maximumFractionDigits:2}),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9),today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-function normalize(x){if(!x||!Array.isArray(x.purchases)||!Array.isArray(x.sales)||!Array.isArray(x.payments))throw Error('Invalid backup');return{version:2,purchases:x.purchases.map(p=>({...p,qty:num(p.qty),unit:num(p.unit),total:num(p.total),imeis:Array.isArray(p.imeis)?p.imeis:[]})),sales:x.sales.map(s=>({...s,qty:num(s.qty),price:num(s.price),total:num(s.total),paid:num(s.paid),imeis:Array.isArray(s.imeis)?s.imeis:(s.imei?[s.imei]:[])})),payments:x.payments.map(p=>({...p,amount:num(p.amount)}))}}
+function normalize(x){if(!x||!Array.isArray(x.purchases)||!Array.isArray(x.sales)||!Array.isArray(x.payments))throw Error('Invalid backup');return{version:3,returns:Array.isArray(x.returns)?x.returns.map(r=>({...r,qty:num(r.qty),amount:num(r.amount),imeis:Array.isArray(r.imeis)?r.imeis:[]})):[],supplierPayments:Array.isArray(x.supplierPayments)?x.supplierPayments.map(p=>({...p,amount:num(p.amount)})):[],purchases:x.purchases.map(p=>({...p,qty:num(p.qty),unit:num(p.unit),total:num(p.total),imeis:Array.isArray(p.imeis)?p.imeis:[]})),sales:x.sales.map(s=>({...s,qty:num(s.qty),price:num(s.price),total:num(s.total),paid:num(s.paid),imeis:Array.isArray(s.imeis)?s.imeis:(s.imei?[s.imei]:[])})),payments:x.payments.map(p=>({...p,amount:num(p.amount)}))}}
 function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return normalize(x);let legacy=JSON.parse(localStorage.getItem('dubaiPurchasingTrialV1'));if(legacy){let migrated=normalize(legacy);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){console.warn('Local data could not be loaded',e)}return emptyDB()}
 let db=load();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();return true}catch(e){alert('Could not save. Browser storage may be full. Download a backup and free some space.');return false}}
@@ -114,20 +147,67 @@ function purchaseUnit(){return purchaseBase()+num($('pDuty').value)}
 function pCalc(){let b=purchaseBase(),u=purchaseUnit(),q=num($('pQty').value);$('pBase').textContent=fmt(b);$('pUnit').textContent=fmt(u);$('pTotal').textContent=fmt(u*q)}
 ['pPrice','pRate','pDuty','pQty'].forEach(k=>$(k).addEventListener('input',pCalc));
 function soldQty(p){return db.sales.filter(s=>s.purchaseId===p.id).reduce((a,s)=>a+s.qty,0)}
-function stockFor(p){return Math.max(0,p.qty-soldQty(p))}
+function returnedQty(p){return db.returns.filter(r=>r.purchaseId===p.id).reduce((a,r)=>a+num(r.qty),0)}
+function stockFor(p){return Math.max(0,p.qty-soldQty(p)-returnedQty(p))}
 function receivedFor(s){return s.paid+db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0)}
 function saleCost(s){let p=db.purchases.find(p=>p.id===s.purchaseId);return p?num(p.unit)*s.qty:0}
-function totals(){let purchased=db.purchases.reduce((a,p)=>a+p.qty,0),sold=db.sales.reduce((a,s)=>a+s.qty,0),purchase=db.purchases.reduce((a,p)=>a+p.total,0),sales=db.sales.reduce((a,s)=>a+s.total,0),received=db.sales.reduce((a,s)=>a+receivedFor(s),0),stockCost=db.purchases.reduce((a,p)=>a+stockFor(p)*p.unit,0),cogs=db.sales.reduce((a,s)=>a+saleCost(s),0);return{purchased,sold,stock:purchased-sold,purchase,sales,received,receivable:Math.max(0,sales-received),stockCost,cogs,profit:sales-cogs}}
+function billPurchase(b){return db.purchases.filter(p=>p.bill===b).reduce((a,p)=>a+num(p.total),0)}
+function billReturns(b){return db.returns.filter(r=>r.bill===b).reduce((a,r)=>a+num(r.amount),0)}
+function billSupplierPaid(b){return db.supplierPayments.filter(p=>p.bill===b).reduce((a,p)=>a+num(p.amount),0)}
+function billNet(b){return Math.max(0,billPurchase(b)-billReturns(b))}
+function billDue(b){return Math.max(0,billNet(b)-billSupplierPaid(b))}
+function supplierNames(b){return [...new Set(db.purchases.filter(p=>p.bill===b).map(p=>p.seller).filter(Boolean))].join(', ')||'—'}
+function totals(){let purchased=db.purchases.reduce((a,p)=>a+p.qty,0)-db.returns.reduce((a,r)=>a+r.qty,0),sold=db.sales.reduce((a,s)=>a+s.qty,0),purchase=db.purchases.reduce((a,p)=>a+p.total,0)-db.returns.reduce((a,r)=>a+r.amount,0),returns=db.returns.reduce((a,r)=>a+r.amount,0),supplierPaid=db.supplierPayments.reduce((a,p)=>a+p.amount,0),supplierDue=billNames().reduce((a,b)=>a+billDue(b),0),sales=db.sales.reduce((a,s)=>a+s.total,0),received=db.sales.reduce((a,s)=>a+receivedFor(s),0),stockCost=db.purchases.reduce((a,p)=>a+stockFor(p)*p.unit,0),cogs=db.sales.reduce((a,s)=>a+saleCost(s),0);return{purchased,sold,stock:purchased-sold,purchase,returns,supplierPaid,supplierDue,sales,received,receivable:Math.max(0,sales-received),stockCost,cogs,profit:sales-cogs}}
 function billNames(){return [...new Set(db.purchases.map(p=>p.bill))]}
 function render(){
- const t=totals();[['kPurchased',t.purchased],['kSold',t.sold],['kStock',t.stock],['kStockCost',fmt(t.stockCost)],['kPurchase',fmt(t.purchase)],['kSales',fmt(t.sales)],['kReceived',fmt(t.received)],['kReceivable',fmt(t.receivable)],['kCogs',fmt(t.cogs)],['kProfit',fmt(t.profit)]].forEach(([k,v])=>$(k).textContent=v);
+ const t=totals();[['kPurchased',t.purchased],['kSold',t.sold],['kStock',t.stock],['kStockCost',fmt(t.stockCost)],['kPurchase',fmt(t.purchase)],['kSales',fmt(t.sales)],['kReceived',fmt(t.received)],['kReceivable',fmt(t.receivable)],['kReturns',fmt(t.returns)],['kSupplierPaid',fmt(t.supplierPaid)],['kSupplierDue',fmt(t.supplierDue)],['kCogs',fmt(t.cogs)],['kProfit',fmt(t.profit)]].forEach(([k,v])=>$(k).textContent=v);
  $('kProfit').className=t.profit>=0?'green':'red';
- renderDashBills();renderMonth();renderPurchases();renderSales();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();
+ renderDashBills();renderMonth();renderPurchases();renderSales();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();renderSupplierAccounts();refreshReturnSelectors();refreshSupplierPaymentSelector();
 }
 function renderDashBills(){let bs=billNames();$('dashBills').innerHTML=bs.length?bs.map(b=>{let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));return '<tr><td><b>'+esc(b)+'</b></td><td>'+ps.reduce((a,p)=>a+p.qty,0)+'</td><td>'+ss.reduce((a,s)=>a+s.qty,0)+'</td><td>'+ps.reduce((a,p)=>a+stockFor(p),0)+'</td><td>'+fmt(ps.reduce((a,p)=>a+p.total,0))+'</td><td>'+fmt(ss.reduce((a,s)=>a+s.total,0))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No purchase bills yet</td></tr>'}
 function renderMonth(){let m=$('monthFilter').value||today().slice(0,7),ps=db.purchases.filter(p=>(p.date||'').startsWith(m)),ss=db.sales.filter(s=>(s.date||'').startsWith(m)),pp=db.payments.filter(p=>(p.date||'').startsWith(m));let rows=[['Purchases',fmt(ps.reduce((a,p)=>a+p.total,0))],['Sales',fmt(ss.reduce((a,s)=>a+s.total,0))],['Purchased Qty',ps.reduce((a,p)=>a+p.qty,0)],['Sold Qty',ss.reduce((a,s)=>a+s.qty,0)],['Payments Received',fmt(ss.reduce((a,s)=>a+s.paid,0)+pp.reduce((a,p)=>a+p.amount,0))]];$('monthSummary').innerHTML=rows.map(r=>'<tr><th>'+r[0]+'</th><td class="right">'+r[1]+'</td></tr>').join('')}
 function renderPurchases(){$('purchaseCount').textContent=db.purchases.length+' entries';$('purchaseRows').innerHTML=db.purchases.length?db.purchases.slice().reverse().map(p=>'<tr><td>'+esc(p.bill)+'</td><td>'+esc(p.shipment)+'</td><td>'+esc(p.date)+'</td><td>'+esc(p.model)+'</td><td>'+p.qty+'</td><td>'+fmt(p.unit)+'</td><td>'+fmt(p.total)+'</td><td><button class="small danger" data-del-purchase="'+p.id+'">Delete</button></td></tr>').join(''):'<tr><td colspan="8" class="empty">No purchase shipments yet</td></tr>'}
 function renderSales(){$('salesCount').textContent=db.sales.length+' invoices';$('salesRows').innerHTML=db.sales.length?db.sales.slice().reverse().map(s=>'<tr><td>'+esc(s.date)+'</td><td>'+esc(s.bill)+'</td><td>'+esc(s.shipment)+'</td><td>'+esc(s.model)+'</td><td>'+esc(s.customer)+'</td><td>'+s.qty+'</td><td>'+fmt(s.total)+'</td><td>'+fmt(receivedFor(s))+'</td><td>'+fmt(Math.max(0,s.total-receivedFor(s)))+'</td><td><button class="small danger" data-del-sale="'+s.id+'">Delete</button></td></tr>').join(''):'<tr><td colspan="10" class="empty">No sales yet</td></tr>'}
+function refreshReturnSelectors(){
+ let bills=[...new Set(db.purchases.filter(p=>stockFor(p)>0).map(p=>p.bill))],old=$('rBill').value;
+ $('rBill').innerHTML='<option value="">Select purchase bill</option>'+bills.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
+ $('rBill').value=bills.includes(old)?old:'';
+ refreshReturnLotOptions();
+}
+function refreshReturnLotOptions(){
+ let bill=$('rBill').value,oldS=$('rShipment').value,oldM=$('rModel').value;
+ let lots=db.purchases.filter(p=>p.bill===bill&&stockFor(p)>0);
+ let ships=[...new Set(lots.map(p=>p.shipment))];
+ $('rShipment').innerHTML='<option value="">Select shipment</option>'+ships.map(s=>'<option>'+esc(s)+'</option>').join('');
+ $('rShipment').value=ships.includes(oldS)?oldS:'';
+ let models=[...new Set(lots.filter(p=>p.shipment===$('rShipment').value).map(p=>p.model))];
+ $('rModel').innerHTML='<option value="">Select model</option>'+models.map(m=>'<option>'+esc(m)+'</option>').join('');
+ $('rModel').value=models.includes(oldM)?oldM:'';
+ updateReturnPreview();
+}
+function selectedReturnLots(){return db.purchases.filter(p=>p.bill===$('rBill').value&&p.shipment===$('rShipment').value&&p.model===$('rModel').value&&stockFor(p)>0)}
+function updateReturnPreview(){
+ let p=selectedReturnLots()[0],q=num($('rQty').value);
+ $('rSupplier').value=p?p.seller||'':'';
+ $('rUnit').textContent=fmt(p?p.unit:0);$('rTotal').textContent=fmt(p?p.unit*q:0);
+ $('rBalance').textContent=fmt(p?Math.max(0,billDue(p.bill)-p.unit*q):0);
+}
+function refreshSupplierPaymentSelector(){
+ let old=$('spBill').value,bills=[...new Set(db.purchases.map(p=>p.bill))];
+ $('spBill').innerHTML='<option value="">Select purchase bill</option>'+bills.map(b=>'<option value="'+esc(b)+'">'+esc(b)+' · Due '+fmt(billDue(b))+'</option>').join('');
+ $('spBill').value=bills.includes(old)?old:'';
+ updateSupplierPaymentPreview();
+}
+function updateSupplierPaymentPreview(){
+ let b=$('spBill').value;$('spSupplier').value=b?supplierNames(b):'';
+ $('spNet').textContent=fmt(b?billNet(b):0);$('spPaid').textContent=fmt(b?billSupplierPaid(b):0);$('spDue').textContent=fmt(b?billDue(b):0);
+}
+function renderSupplierAccounts(){
+ let bills=billNames();
+ $('supplierBills').innerHTML=bills.length?bills.map(b=>'<tr><td><b>'+esc(b)+'</b></td><td>'+esc(supplierNames(b))+'</td><td>'+fmt(billPurchase(b))+'</td><td class="red">-'+fmt(billReturns(b))+'</td><td>'+fmt(billNet(b))+'</td><td>'+fmt(billSupplierPaid(b))+'</td><td class="green">'+fmt(billDue(b))+'</td></tr>').join(''):'<tr><td colspan="7" class="empty">No supplier bills yet</td></tr>';
+ $('returnRows').innerHTML=db.returns.length?db.returns.slice().reverse().map(r=>'<tr><td>'+esc(r.returnNo)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.bill)+'</td><td>'+esc(r.model)+'</td><td>'+r.qty+'</td><td class="red">-'+fmt(r.amount)+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">No purchase returns recorded</td></tr>';
+ $('supplierPaymentRows').innerHTML=db.supplierPayments.length?db.supplierPayments.slice().reverse().map(p=>'<tr><td>'+esc(p.receiptNo)+'</td><td>'+esc(p.date)+'</td><td>'+esc(p.bill)+'</td><td>'+esc(p.supplier)+'</td><td>'+fmt(p.amount)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">No supplier payments recorded</td></tr>';
+}
 function renderPaySelector(){let open=db.sales.filter(s=>s.total>receivedFor(s));$('paySale').innerHTML='<option value="">Select sales invoice</option>'+open.map(s=>'<option value="'+s.id+'">'+esc(s.bill)+' / '+esc(s.shipment)+' / '+esc(s.customer)+' / Due '+fmt(s.total-receivedFor(s))+'</option>').join('')}
 function renderPayments(){
  let rows=[];
@@ -150,6 +230,26 @@ function selectedLots(){return db.purchases.filter(p=>p.bill===$('sBill').value&
 function salePreview(){let qty=num($('sQty').value),price=num($('sPrice').value),paid=num($('sPaid').value),lot=selectedLots()[0];$('sTotal').textContent=fmt(qty*price);$('sRemaining').textContent=fmt(Math.max(0,qty*price-paid));$('sUnitCost').textContent=lot?fmt(lot.unit):fmt(0)}
 ['sBill','sShipment','sModel'].forEach((k,i)=>$(k).addEventListener('change',()=>{if(i===0)refreshShipmentOptions();else if(i===1)refreshModelOptions();salePreview()}));
 ['sQty','sPrice','sPaid'].forEach(k=>$(k).addEventListener('input',salePreview));
+$('rBill').addEventListener('change',()=>{refreshReturnLotOptions()});
+$('rShipment').addEventListener('change',()=>{let old=$('rModel').value;let models=[...new Set(db.purchases.filter(p=>p.bill===$('rBill').value&&p.shipment===$('rShipment').value&&stockFor(p)>0).map(p=>p.model))];$('rModel').innerHTML='<option value="">Select model</option>'+models.map(m=>'<option>'+esc(m)+'</option>').join('');$('rModel').value=models.includes(old)?old:'';updateReturnPreview()});
+$('rModel').addEventListener('change',updateReturnPreview);$('rQty').addEventListener('input',updateReturnPreview);
+$('spBill').addEventListener('change',updateSupplierPaymentPreview);
+$('saveReturn').onclick=()=>{
+ let lots=selectedReturnLots(),qty=num($('rQty').value),p=lots.find(x=>stockFor(x)>=qty);
+ if(!p||!Number.isInteger(qty)||qty<1){setStatus('rStatus','Select a purchase bill, shipment, model and valid return quantity within available stock.',false);return}
+ let imeis=listImeis($('rImeis').value),sold=db.sales.filter(s=>s.purchaseId===p.id).flatMap(s=>s.imeis||[]),returned=db.returns.filter(x=>x.purchaseId===p.id).flatMap(x=>x.imeis||[]);
+ if((p.imeis||[]).length){if(imeis.length!==qty||new Set(imeis).size!==imeis.length||imeis.some(x=>!p.imeis.includes(x)||sold.includes(x)||returned.includes(x))){setStatus('rStatus','Enter exactly '+qty+' valid, unsold and not-yet-returned IMEI(s).',false);return}}
+ else if(imeis.length){setStatus('rStatus','This purchase lot has no recorded IMEIs. Leave IMEI blank.',false);return}
+ let id=uid(),date=$('rDate').value||today(),ret={id,purchaseId:p.id,bill:p.bill,shipment:p.shipment,model:p.model,supplier:p.seller||'',date,qty,amount:qty*p.unit,unit:p.unit,imeis,returnNo:'PRT-'+date.replace(/-/g,'')+'-'+id.slice(-5).toUpperCase()};
+ db.returns.push(ret);if(persist()){$('rQty').value='1';$('rImeis').value='';setStatus('rStatus','Purchase return '+ret.returnNo+' saved. Stock and supplier payable reduced by '+fmt(ret.amount)+'.')}
+};
+$('saveSupplierPayment').onclick=()=>{
+ let bill=$('spBill').value,amount=num($('spAmount').value),due=bill?billDue(bill):0;
+ if(!bill||amount<=0){setStatus('spStatus','Select a supplier bill and enter the amount paid.',false);return}
+ if(amount>due){setStatus('spStatus','Payment cannot exceed the remaining payable '+fmt(due)+'.',false);return}
+ let id=uid(),date=$('spDate').value||today(),pay={id,bill,supplier:supplierNames(bill),date,amount,method:$('spMethod').value,reference:$('spReference').value.trim(),receiptNo:'SP-'+date.replace(/-/g,'')+'-'+id.slice(-5).toUpperCase()};
+ db.supplierPayments.push(pay);if(persist()){$('spAmount').value='';$('spReference').value='';setStatus('spStatus','Supplier payment saved. Remaining payable: '+fmt(billDue(bill)))}
+};
 $('savePurchase').onclick=()=>{let bill=$('pBill').value.trim(),shipment=$('pShipment').value.trim(),model=$('pModel').value.trim(),qty=num($('pQty').value),price=num($('pPrice').value),rate=num($('pRate').value),duty=num($('pDuty').value),imeis=listImeis($('pImeis').value);if(!bill||!shipment||!model||!Number.isInteger(qty)||qty<1){setStatus('pStatus','Bill number, shipment number, model and whole-number quantity are required.',false);return}if([price,rate,duty].some(x=>x<0)){setStatus('pStatus','Amounts cannot be negative.',false);return}if(imeis.length&&imeis.length!==qty){setStatus('pStatus','IMEI count ('+imeis.length+') must match quantity ('+qty+').',false);return}let all=db.purchases.flatMap(p=>p.imeis||[]);if(new Set(imeis).size!==imeis.length||imeis.some(x=>all.includes(x))){setStatus('pStatus','Duplicate IMEI found. Every device IMEI must be unique.',false);return}let base=price*rate,unit=base+duty,p={id:uid(),bill,shipment,date:$('pDate').value||today(),model,seller:$('pSeller').value.trim(),currency:$('pCurrency').value,price,rate,duty,qty,imeis,base,unit,total:unit*qty};db.purchases.push(p);if(persist()){['pBill','pShipment','pModel','pSeller','pPrice','pRate','pDuty','pQty','pImeis'].forEach(k=>$(k).value='');$('pDate').value=today();pCalc();setStatus('pStatus','Purchase shipment saved successfully.')}};
 $('clearPurchase').onclick=()=>{['pBill','pShipment','pModel','pSeller','pPrice','pRate','pDuty','pQty','pImeis'].forEach(k=>$(k).value='');$('pDate').value=today();pCalc();setStatus('pStatus','')};
 $('purchaseRows').addEventListener('click',e=>{let b=e.target.closest('[data-del-purchase]');if(!b)return;let id=b.dataset.delPurchase;if(db.sales.some(s=>s.purchaseId===id)){alert('This shipment has linked sales. Delete its sales records first.');return}if(confirm('Delete this purchase shipment?')){db.purchases=db.purchases.filter(p=>p.id!==id);persist()}});
@@ -161,7 +261,7 @@ $('savePayment').onclick=()=>{let saleId=$('paySale').value,amount=num($('payAmo
 $('exportData').onclick=()=>{let blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dubai-purchasing-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('backupStatus','Backup downloaded. Keep this file in a safe place.')};
 $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let restored=normalize(JSON.parse(reader.result));if(confirm('Replace all current records with this backup?')){db=restored;if(persist())setStatus('backupStatus','Backup restored successfully.')}}catch(err){setStatus('backupStatus','This backup file is invalid or damaged.',false)}e.target.value=''};reader.readAsText(f)};
 $('clearAll').onclick=()=>{if(confirm('Permanently delete ALL purchase, sales and payment records from this browser? Download a backup first if needed.')&&confirm('Final confirmation: delete every record?')){db=emptyDB();persist();setStatus('backupStatus','All records cleared.')}}
-document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchase','sales','payments','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
-$('monthFilter').value=today().slice(0,7);$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();pCalc();render();
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchase','sales','payments','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
+$('monthFilter').value=today().slice(0,7);$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('spDate').value=today();pCalc();render();
 </script>
 </body></html>
