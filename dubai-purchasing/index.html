@@ -11,20 +11,9 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 @media(max-width:480px){.grid{gap:7px}.kpi{padding:11px}.kpi strong{font-size:18px}.formgrid{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.wrap{margin:11px auto;padding:0 9px}header{padding:15px}.panel{padding:11px}.tab,button{padding:9px 11px}}
 </style>
 </head>
-<body>
-<header><div><h1>Dubai Purchasing</h1><p>Purchase · Sales · IMEI · Shipment · Warehouse</p></div><span class="pill">BMT · FREE GITHUB EDITION</span></header>
+<body style="visibility:hidden">
+<header><div><h1>Dubai Purchasing</h1><p>Purchase · Sales · IMEI · Shipment · Warehouse</p></div><span class="pill" id="cloudState">Checking cloud access…</span><a href="./admin.html" style="color:#fff;font-size:12px;text-decoration:underline">Admin</a></header>
 <div class="wrap">
-<div class="panel" id="cloudPanel" style="margin-bottom:13px">
- <div class="sectionhead"><h2>Secure Cloud Account</h2><span class="pill" id="cloudState">Firebase not configured</span></div>
- <p class="hint" id="cloudMessage">Your records will sync across your devices after Firebase is connected. Create your own login below; do not share your password.</p>
- <div class="formgrid" id="cloudLoginFields">
-  <div class="field"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="Your email address"></div>
-  <div class="field"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
- </div>
- <div class="actions" id="cloudLoginActions"><button class="primary" id="cloudSignIn">Sign In</button><button id="cloudSignUp">Create Account</button><button id="cloudReset">Forgot Password</button></div>
- <div class="actions hidden" id="cloudLogoutActions"><button class="danger" id="cloudSignOut">Sign Out</button></div>
- <div class="status" id="cloudStatus" role="status"></div>
-</div>
 <nav>
 <button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
 </nav>
@@ -207,37 +196,30 @@ function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return norm
 let db=load();
 let firebaseReady=false,cloudReady=false,cloudUser=null,cloudUnsubscribe=null,cloudWriteQueue=Promise.resolve();
 function cloudConfigured(){let c=window.DUBAI_FIREBASE_CONFIG;return !!(c&&c.apiKey&&c.authDomain&&c.projectId&&c.appId&&!JSON.stringify(c).includes('PASTE_'))}
-function saveCloud(){if(!firebaseReady||!cloudReady||!cloudUser)return;let snapshot=JSON.parse(JSON.stringify(db));cloudWriteQueue=cloudWriteQueue.then(()=>firebase.firestore().collection('dubaiPurchasingUsers').doc(cloudUser.uid).set({data:snapshot,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})).then(()=>{setStatus('cloudStatus','Saved securely to Firebase.');}).catch(e=>{setStatus('cloudStatus','Local save succeeded, but Firebase sync failed: '+(e.message||e),false)});}
+function saveCloud(){if(!firebaseReady||!cloudReady||!cloudUser)return;let snapshot=JSON.parse(JSON.stringify(db));cloudWriteQueue=cloudWriteQueue.then(()=>firebase.firestore().collection('dubaiPurchasingUsers').doc(cloudUser.uid).set({data:snapshot,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})).then(()=>{$('cloudState').textContent='Cloud synced';}).catch(e=>{$('cloudState').textContent='Cloud sync issue';console.warn('Firebase sync failed',e)});}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();saveCloud();return true}catch(e){alert('Could not save. Browser storage may be full. Download a backup and free some space.');return false}}
 function initFirebase(){
- if(!cloudConfigured()||!window.firebase){$('cloudState').textContent='Firebase setup required';$('cloudMessage').textContent='The app code is prepared. Add your Firebase Web App configuration and enable Email/Password sign-in plus Firestore to activate cloud sync.';return}
+ if(!cloudConfigured()||!window.firebase){document.body.style.visibility='visible';$('cloudState').textContent='Firebase setup required';alert('Firebase configuration is missing. Please contact the administrator.');return}
  try{
   firebase.initializeApp(window.DUBAI_FIREBASE_CONFIG);firebaseReady=true;
-  $('cloudState').textContent='Firebase ready';
-  $('cloudMessage').textContent='Sign in to securely sync purchases, sales, IMEIs, payments, expenses and partnership records across your devices.';
   const auth=firebase.auth(),docRef=uid=>firebase.firestore().collection('dubaiPurchasingUsers').doc(uid);
-  $('cloudSignIn').onclick=()=>auth.signInWithEmailAndPassword($('cloudEmail').value.trim(),$('cloudPassword').value).catch(e=>setStatus('cloudStatus',e.message,false));
-  $('cloudSignUp').onclick=()=>{let email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(password.length<6){setStatus('cloudStatus','Use a password with at least 6 characters.',false);return}auth.createUserWithEmailAndPassword(email,password).catch(e=>setStatus('cloudStatus',e.message,false))};
-  $('cloudReset').onclick=()=>{let email=$('cloudEmail').value.trim();if(!email){setStatus('cloudStatus','Enter your email first.',false);return}auth.sendPasswordResetEmail(email).then(()=>setStatus('cloudStatus','Password reset email sent.')).catch(e=>setStatus('cloudStatus',e.message,false))};
-  $('cloudSignOut').onclick=()=>auth.signOut();
   auth.onAuthStateChanged(async user=>{
    if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}
    cloudUser=user;cloudReady=false;
-   $('cloudLoginFields').classList.toggle('hidden',!!user);$('cloudLoginActions').classList.toggle('hidden',!!user);$('cloudLogoutActions').classList.toggle('hidden',!user);
-   if(!user){$('cloudState').textContent='Signed out';$('cloudMessage').textContent='Sign in to load your cloud records. Local browser data is not shared between devices.';return}
-   $('cloudState').textContent='Connecting…';setStatus('cloudStatus','Loading your secure Firebase records…');
+   if(!user){window.location.replace('./admin.html');return}
+   $('cloudState').textContent='Connecting to Firebase…';
    try{
     let snap=await docRef(user.uid).get();
     if(snap.exists&&snap.data().data){db=normalize(snap.data().data);localStorage.setItem(KEY,JSON.stringify(db));}
     else {db=emptyDB();localStorage.setItem(KEY,JSON.stringify(db));await docRef(user.uid).set({data:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
-    cloudReady=true;render();$('cloudState').textContent='Cloud synced';setStatus('cloudStatus','Connected. This account is syncing with Firebase.');
+    cloudReady=true;render();$('cloudState').textContent='Cloud synced';document.body.style.visibility='visible';
     cloudUnsubscribe=docRef(user.uid).onSnapshot(s=>{
      if(!s.exists||!s.data().data)return;
      let remote=normalize(s.data().data);db=remote;localStorage.setItem(KEY,JSON.stringify(db));render();
-    },e=>setStatus('cloudStatus','Live sync issue: '+e.message,false));
-   }catch(e){$('cloudState').textContent='Connection error';setStatus('cloudStatus','Firebase could not load records: '+e.message,false)}
+    },e=>{$('cloudState').textContent='Live sync issue';console.warn('Firebase live sync issue',e)});
+   }catch(e){$('cloudState').textContent='Cloud connection error';document.body.style.visibility='visible';alert('Firebase could not load records: '+e.message)}
   });
- }catch(e){$('cloudState').textContent='Configuration error';setStatus('cloudStatus',e.message,false)}
+ }catch(e){$('cloudState').textContent='Configuration error';document.body.style.visibility='visible';alert(e.message)}
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function listImeis(v){return String(v||'').split(/[\n,;\t ]+/).map(x=>x.trim()).filter(Boolean)}
