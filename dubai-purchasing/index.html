@@ -442,6 +442,7 @@ $('startImeiScan').onclick=async()=>{
 };
 
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','imei','purchase','sales','payments','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
+initFirebase();
 $('monthFilter').value=today().slice(0,7);$('exDate').value=today();$('wdDate').value=today();$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('spDate').value=today();$('dpDate').value=today();pCalc();render();
 </script>
 </body></html>
