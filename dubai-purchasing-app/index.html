@@ -20,6 +20,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 </nav>
 <section id="dashboard">
 <div class="grid">
+<div class="kpi"><span>Total Purchase Bills</span><strong id="kBillCount">0</strong><em>Separate bill dashboards</em></div>
 <div class="kpi"><span>Total Purchased Quantity</span><strong id="kPurchased">0</strong><em>Units received</em></div>
 <div class="kpi"><span>Total Sold Quantity</span><strong id="kSold">0</strong><em>Units sold</em></div>
 <div class="kpi"><span>Warehouse Quantity</span><strong id="kStock">0</strong><em>Available units</em></div>
@@ -32,7 +33,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="kpi"><span>Gross Profit</span><strong id="kProfit">Rs. 0</strong><em>Sales less sold-unit cost</em></div>
 </div>
 <div class="cols">
-<div class="panel"><h2>Bill-wise Summary</h2><div class="tablewrap"><table><thead><tr><th>Bill No.</th><th>Purchased</th><th>Sold</th><th>Stock</th><th>Purchase Cost</th><th>Sales</th></tr></thead><tbody id="dashBills"></tbody></table></div></div>
+<div class="panel"><h2>All Bills · Main Summary</h2><p class="hint">Each bill has its own detailed dashboard. This table combines all bills without mixing their individual records.</p><div class="tablewrap"><table><thead><tr><th>Bill No.</th><th>Purchased</th><th>Sold</th><th>Returned</th><th>Stock</th><th>Purchase Cost</th><th>Sales</th><th>Received</th><th>Customer Due</th><th>Supplier Due</th><th>Duty Due</th><th></th></tr></thead><tbody id="dashBills"></tbody></table></div></div>
 <div class="panel"><h2>Monthly Summary</h2><div class="monthrow"><label for="monthFilter">Month</label><input type="month" id="monthFilter"></div><div class="tablewrap"><table><tbody id="monthSummary"></tbody></table></div></div>
 </div>
 <div class="panel subpanel"><div class="sectionhead"><h2>Customer Business Summary</h2><a class="tab" href="./customers.html">Open Full Customer Accounts</a></div><div class="tablewrap"><table><thead><tr><th>Customer Name</th><th>Invoices</th><th>Total Sales</th><th>Received</th><th>Remaining</th><th>Last Sale</th></tr></thead><tbody id="dashCustomers"></tbody></table></div></div>
@@ -270,7 +271,15 @@ function renderCustomerDashboard(){
  $('dashCustomers').innerHTML=rows||'<tr><td colspan="6" class="empty">No customer sales yet</td></tr>';
  $('customerDashRows').innerHTML=rows||'<tr><td colspan="6" class="empty">No customer sales yet</td></tr>';
 }
-function renderDashBills(){let bs=billNames();$('dashBills').innerHTML=bs.length?bs.map(b=>{let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));return '<tr><td><b>'+esc(b)+'</b></td><td>'+ps.reduce((a,p)=>a+p.qty,0)+'</td><td>'+ss.reduce((a,s)=>a+s.qty,0)+'</td><td>'+ps.reduce((a,p)=>a+stockFor(p),0)+'</td><td>'+fmt(ps.reduce((a,p)=>a+p.total,0))+'</td><td>'+fmt(ss.reduce((a,s)=>a+s.total,0))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No purchase bills yet</td></tr>'}
+function renderDashBills(){
+ let bs=billNames();$('kBillCount').textContent=bs.length;
+ $('dashBills').innerHTML=bs.length?bs.map(b=>{
+  let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));
+  let purchased=ps.reduce((a,p)=>a+num(p.qty),0),sold=ss.reduce((a,s)=>a+num(s.qty),0),returned=ps.reduce((a,p)=>a+returnedQty(p),0),stock=ps.reduce((a,p)=>a+stockFor(p),0);
+  let purchase=ps.reduce((a,p)=>a+num(p.total),0),sales=ss.reduce((a,s)=>a+num(s.total),0),received=ss.reduce((a,s)=>a+receivedFor(s),0),due=Math.max(0,sales-received);
+  return '<tr><td><b>'+esc(b)+'</b></td><td>'+purchased+'</td><td>'+sold+'</td><td>'+returned+'</td><td>'+stock+'</td><td>'+fmt(purchase)+'</td><td>'+fmt(sales)+'</td><td>'+fmt(received)+'</td><td>'+fmt(due)+'</td><td>'+fmt(billDue(b))+'</td><td>'+fmt(billDutyDue(b))+'</td><td><button class="small" data-open-bill="'+esc(b)+'">Open Dashboard</button></td></tr>';
+ }).join(''):'<tr><td colspan="12" class="empty">No purchase bills yet</td></tr>';
+}
 function renderMonth(){let m=$('monthFilter').value||today().slice(0,7),ps=db.purchases.filter(p=>(p.date||'').startsWith(m)),ss=db.sales.filter(s=>(s.date||'').startsWith(m)),pp=db.payments.filter(p=>(p.date||'').startsWith(m));let rows=[['Purchases',fmt(ps.reduce((a,p)=>a+p.total,0))],['Sales',fmt(ss.reduce((a,s)=>a+s.total,0))],['Purchased Qty',ps.reduce((a,p)=>a+p.qty,0)],['Sold Qty',ss.reduce((a,s)=>a+s.qty,0)],['Payments Received',fmt(ss.reduce((a,s)=>a+s.paid,0)+pp.reduce((a,p)=>a+p.amount,0))]];$('monthSummary').innerHTML=rows.map(r=>'<tr><th>'+r[0]+'</th><td class="right">'+r[1]+'</td></tr>').join('')}
 function renderPurchases(){$('purchaseCount').textContent=db.purchases.length+' entries';$('purchaseRows').innerHTML=db.purchases.length?db.purchases.slice().reverse().map(p=>'<tr><td>'+esc(p.bill)+'</td><td>'+esc(p.shipment)+'</td><td>'+esc(p.date)+'</td><td>'+esc(p.model)+'</td><td>'+p.qty+'</td><td>'+fmt(p.unit)+'</td><td>'+fmt(p.total)+'</td><td><button class="small danger" data-del-purchase="'+p.id+'">Delete</button></td></tr>').join(''):'<tr><td colspan="8" class="empty">No purchase shipments yet</td></tr>'}
 function renderSales(){$('salesCount').textContent=db.sales.length+' invoices';$('salesRows').innerHTML=db.sales.length?db.sales.slice().reverse().map(s=>'<tr><td>'+esc(s.date)+'</td><td>'+esc(s.bill)+'</td><td>'+esc(s.shipment)+'</td><td>'+esc(s.model)+'</td><td>'+esc(s.customer)+'</td><td>'+s.qty+'</td><td>'+fmt(s.total)+'</td><td>'+fmt(receivedFor(s))+'</td><td>'+fmt(Math.max(0,s.total-receivedFor(s)))+'</td><td><button class="small danger" data-del-sale="'+s.id+'">Delete</button></td></tr>').join(''):'<tr><td colspan="10" class="empty">No sales yet</td></tr>'}
@@ -446,6 +455,7 @@ $('startImeiScan').onclick=async()=>{
 };
 
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','imei','purchase','sales','payments','customers','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
+$('dashBills').addEventListener('click',e=>{let b=e.target.closest('[data-open-bill]');if(!b)return;let tab=document.querySelector('.tab[data-tab="bills"]');if(tab)tab.click();$('billDetails').scrollIntoView({behavior:'smooth',block:'start'})});
 $('monthFilter').value=today().slice(0,7);$('exDate').value=today();$('wdDate').value=today();$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('spDate').value=today();$('dpDate').value=today();pCalc();render();
 </script>
 </body></html>
