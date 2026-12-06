@@ -1,9 +1,11 @@
 // Firebase Web App configuration for BMT Dubai Purchasing.
-// Replace the placeholder values with the config from Firebase Console > Project settings > Your apps.
-// This web config is public by design; NEVER put service-account/private keys here.
+// Public client configuration; never place service-account/private keys here.
 window.DUBAI_FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY_HERE",
-  authDomain: "PASTE_PROJECT_ID_HERE.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID_HERE",
-  appId: "PASTE_APP_ID_HERE"
+  apiKey: "AIzaSyBcXH0FD0dXrNXxYMVAMUJ2C3B6YK6eVhU",
+  authDomain: "bmt-dubai-purchasing.firebaseapp.com",
+  projectId: "bmt-dubai-purchasing",
+  storageBucket: "bmt-dubai-purchasing.firebasestorage.app",
+  messagingSenderId: "110709818871",
+  appId: "1:110709818871:web:abe9d97264ca8b9a2b5af2",
+  measurementId: "G-TNVWJNV6T0"
 };
