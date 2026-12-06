@@ -14,7 +14,17 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <body>
 <header><div><h1>Dubai Purchasing</h1><p>Purchase · Sales · IMEI · Shipment · Warehouse</p></div><span class="pill">BMT · FREE GITHUB EDITION</span></header>
 <div class="wrap">
-<div class="notice"><b>Important:</b> This free version saves data in this browser on this device only. Use Backup regularly. For another phone or computer, download the backup and restore it there. No paid database or cloud sync is connected.</div>
+<div class="panel" id="cloudPanel" style="margin-bottom:13px">
+ <div class="sectionhead"><h2>Secure Cloud Account</h2><span class="pill" id="cloudState">Firebase not configured</span></div>
+ <p class="hint" id="cloudMessage">Your records will sync across your devices after Firebase is connected. Create your own login below; do not share your password.</p>
+ <div class="formgrid" id="cloudLoginFields">
+  <div class="field"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="Your email address"></div>
+  <div class="field"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+ </div>
+ <div class="actions" id="cloudLoginActions"><button class="primary" id="cloudSignIn">Sign In</button><button id="cloudSignUp">Create Account</button><button id="cloudReset">Forgot Password</button></div>
+ <div class="actions hidden" id="cloudLogoutActions"><button class="danger" id="cloudSignOut">Sign Out</button></div>
+ <div class="status" id="cloudStatus" role="status"></div>
+</div>
 <nav>
 <button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
 </nav>
@@ -183,6 +193,10 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <section id="bills" class="hidden"><div class="panel"><div class="sectionhead"><h2>Bills & Shipments</h2><span class="pill">Bill-wise / shipment-wise stock</span></div><div id="billDetails"></div></div></section>
 <section id="backup" class="hidden"><div class="panel"><h2>Backup & Restore</h2><p class="muted">Download all purchase bills, shipments, IMEIs, sales invoices, customer receipts, supplier returns and supplier payments as a JSON backup. Restore a backup to move your data to another browser or device.</p><div class="actions"><button class="primary" id="exportData">Download Backup</button><label class="tab" for="importFile">Restore Backup</label><input id="importFile" type="file" accept="application/json" class="hidden"><button class="danger" id="clearAll">Delete All Records</button></div><div id="backupStatus" class="status" role="status"></div><p class="hint">Keep backup files safely. Clearing browser data or changing devices can remove local records. There is no automatic cloud backup in this free edition.</p></div></section>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="./firebase-config.js"></script>
 <script>
 'use strict';
 const KEY='dubaiPurchasingTrialV2';
@@ -191,7 +205,40 @@ const $=id=>document.getElementById(id),num=v=>Number(v)||0,fmt=v=>'Rs. '+num(v)
 function normalize(x){if(!x||!Array.isArray(x.purchases)||!Array.isArray(x.sales)||!Array.isArray(x.payments))throw Error('Invalid backup');let purchases=x.purchases.map(p=>({...p,qty:num(p.qty),unit:num(p.unit),total:num(p.total),base:num(p.base??(num(p.unit)-num(p.duty))),duty:num(p.duty),dealName:p.dealName||'',imeis:Array.isArray(p.imeis)?p.imeis:[]}));let returns=(Array.isArray(x.returns)?x.returns:[]).map(r=>{let p=purchases.find(p=>p.id===r.purchaseId),qty=num(r.qty),base=p?num(p.base):num(r.unit);return{...r,qty,amount:qty*base,landedAmount:num(r.landedAmount)||qty*(p?num(p.unit):num(r.unit)),imeis:Array.isArray(r.imeis)?r.imeis:[]}});return{version:5,purchases,returns,supplierPayments:Array.isArray(x.supplierPayments)?x.supplierPayments.map(p=>({...p,amount:num(p.amount)})):[],dutyPayments:Array.isArray(x.dutyPayments)?x.dutyPayments.map(p=>({...p,amount:num(p.amount)})):[],sales:x.sales.map(s=>({...s,qty:num(s.qty),price:num(s.price),total:num(s.total),paid:num(s.paid),imeis:Array.isArray(s.imeis)?s.imeis:(s.imei?[s.imei]:[])})),payments:x.payments.map(p=>({...p,amount:num(p.amount)})),expenses:Array.isArray(x.expenses)?x.expenses.map(e=>({...e,amount:num(e.amount)})):[],withdrawals:Array.isArray(x.withdrawals)?x.withdrawals.map(w=>({...w,amount:num(w.amount)})):[],closedDeals:Array.isArray(x.closedDeals)?x.closedDeals:[],settings:{yourShare:Math.max(0,Math.min(100,num(x.settings?.yourShare??50)))}}}
 function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return normalize(x);let legacy=JSON.parse(localStorage.getItem('dubaiPurchasingTrialV1'));if(legacy){let migrated=normalize(legacy);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){console.warn('Local data could not be loaded',e)}return emptyDB()}
 let db=load();
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();return true}catch(e){alert('Could not save. Browser storage may be full. Download a backup and free some space.');return false}}
+let firebaseReady=false,cloudReady=false,cloudUser=null,cloudUnsubscribe=null,cloudWriteQueue=Promise.resolve();
+function cloudConfigured(){let c=window.DUBAI_FIREBASE_CONFIG;return !!(c&&c.apiKey&&c.authDomain&&c.projectId&&c.appId&&!JSON.stringify(c).includes('PASTE_'))}
+function saveCloud(){if(!firebaseReady||!cloudReady||!cloudUser)return;let snapshot=JSON.parse(JSON.stringify(db));cloudWriteQueue=cloudWriteQueue.then(()=>firebase.firestore().collection('dubaiPurchasingUsers').doc(cloudUser.uid).set({data:snapshot,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})).then(()=>{setStatus('cloudStatus','Saved securely to Firebase.');}).catch(e=>{setStatus('cloudStatus','Local save succeeded, but Firebase sync failed: '+(e.message||e),false)});}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();saveCloud();return true}catch(e){alert('Could not save. Browser storage may be full. Download a backup and free some space.');return false}}
+function initFirebase(){
+ if(!cloudConfigured()||!window.firebase){$('cloudState').textContent='Firebase setup required';$('cloudMessage').textContent='The app code is prepared. Add your Firebase Web App configuration and enable Email/Password sign-in plus Firestore to activate cloud sync.';return}
+ try{
+  firebase.initializeApp(window.DUBAI_FIREBASE_CONFIG);firebaseReady=true;
+  $('cloudState').textContent='Firebase ready';
+  $('cloudMessage').textContent='Sign in to securely sync purchases, sales, IMEIs, payments, expenses and partnership records across your devices.';
+  const auth=firebase.auth(),docRef=uid=>firebase.firestore().collection('dubaiPurchasingUsers').doc(uid);
+  $('cloudSignIn').onclick=()=>auth.signInWithEmailAndPassword($('cloudEmail').value.trim(),$('cloudPassword').value).catch(e=>setStatus('cloudStatus',e.message,false));
+  $('cloudSignUp').onclick=()=>{let email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(password.length<6){setStatus('cloudStatus','Use a password with at least 6 characters.',false);return}auth.createUserWithEmailAndPassword(email,password).catch(e=>setStatus('cloudStatus',e.message,false))};
+  $('cloudReset').onclick=()=>{let email=$('cloudEmail').value.trim();if(!email){setStatus('cloudStatus','Enter your email first.',false);return}auth.sendPasswordResetEmail(email).then(()=>setStatus('cloudStatus','Password reset email sent.')).catch(e=>setStatus('cloudStatus',e.message,false))};
+  $('cloudSignOut').onclick=()=>auth.signOut();
+  auth.onAuthStateChanged(async user=>{
+   if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}
+   cloudUser=user;cloudReady=false;
+   $('cloudLoginFields').classList.toggle('hidden',!!user);$('cloudLoginActions').classList.toggle('hidden',!!user);$('cloudLogoutActions').classList.toggle('hidden',!user);
+   if(!user){$('cloudState').textContent='Signed out';$('cloudMessage').textContent='Sign in to load your cloud records. Local browser data is not shared between devices.';return}
+   $('cloudState').textContent='Connecting…';setStatus('cloudStatus','Loading your secure Firebase records…');
+   try{
+    let snap=await docRef(user.uid).get();
+    if(snap.exists&&snap.data().data){db=normalize(snap.data().data);localStorage.setItem(KEY,JSON.stringify(db));}
+    else {db=emptyDB();localStorage.setItem(KEY,JSON.stringify(db));await docRef(user.uid).set({data:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
+    cloudReady=true;render();$('cloudState').textContent='Cloud synced';setStatus('cloudStatus','Connected. This account is syncing with Firebase.');
+    cloudUnsubscribe=docRef(user.uid).onSnapshot(s=>{
+     if(!s.exists||!s.data().data)return;
+     let remote=normalize(s.data().data);db=remote;localStorage.setItem(KEY,JSON.stringify(db));render();
+    },e=>setStatus('cloudStatus','Live sync issue: '+e.message,false));
+   }catch(e){$('cloudState').textContent='Connection error';setStatus('cloudStatus','Firebase could not load records: '+e.message,false)}
+  });
+ }catch(e){$('cloudState').textContent='Configuration error';setStatus('cloudStatus',e.message,false)}
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function listImeis(v){return String(v||'').split(/[\n,;\t ]+/).map(x=>x.trim()).filter(Boolean)}
 function setStatus(id,msg,ok=true){$(id).textContent=msg;$(id).className='status '+(ok?'ok':'err')}
