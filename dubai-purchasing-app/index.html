@@ -16,7 +16,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="wrap">
 <div class="notice"><b>Important:</b> This free version saves data in this browser on this device only. Use Backup regularly. For another phone or computer, download the backup and restore it there. No paid database or cloud sync is connected.</div>
 <nav>
-<button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
+<button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="customers">Customer Accounts</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
 </nav>
 <section id="dashboard">
 <div class="grid">
@@ -27,7 +27,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="kpi"><span>Total Purchase Cost</span><strong id="kPurchase">Rs. 0</strong><em>All shipments</em></div>
 <div class="kpi"><span>Total Sales</span><strong id="kSales">Rs. 0</strong><em>Sales revenue</em></div>
 <div class="kpi"><span>Payment Received</span><strong id="kReceived">Rs. 0</strong><em>Customer collections</em></div>
-<div class="kpi"><span>Customer Receivable</span><strong id="kReceivable">Rs. 0</strong><em>Unpaid sales balance</em></div><div class="kpi"><span>Purchase Returns</span><strong id="kReturns">Rs. 0</strong><em>Returned to suppliers</em></div><div class="kpi"><span>Supplier Payments</span><strong id="kSupplierPaid">Rs. 0</strong><em>Paid against purchase bills</em></div><div class="kpi"><span>Supplier Payable (AED converted)</span><strong id="kSupplierDue">Rs. 0</strong><em>Purchase value less returns and supplier payments; duty excluded</em></div><div class="kpi"><span>Duty / Customs Cost</span><strong id="kDutyCost">Rs. 0</strong><em>Separate from supplier account</em></div><div class="kpi"><span>Duty Paid</span><strong id="kDutyPaid">Rs. 0</strong><em>Paid to customs agent / other party</em></div><div class="kpi"><span>Duty Payable</span><strong id="kDutyDue">Rs. 0</strong><em>Remaining duty balance</em></div>
+<div class="kpi"><span>Customer Receivable</span><strong id="kReceivable">Rs. 0</strong><em>Unpaid sales balance</em></div><div class="kpi"><span>Total Customers</span><strong id="kCustomers">0</strong><em>Customers with sales</em></div><div class="kpi"><span>Purchase Returns</span><strong id="kReturns">Rs. 0</strong><em>Returned to suppliers</em></div><div class="kpi"><span>Supplier Payments</span><strong id="kSupplierPaid">Rs. 0</strong><em>Paid against purchase bills</em></div><div class="kpi"><span>Supplier Payable (AED converted)</span><strong id="kSupplierDue">Rs. 0</strong><em>Purchase value less returns and supplier payments; duty excluded</em></div><div class="kpi"><span>Duty / Customs Cost</span><strong id="kDutyCost">Rs. 0</strong><em>Separate from supplier account</em></div><div class="kpi"><span>Duty Paid</span><strong id="kDutyPaid">Rs. 0</strong><em>Paid to customs agent / other party</em></div><div class="kpi"><span>Duty Payable</span><strong id="kDutyDue">Rs. 0</strong><em>Remaining duty balance</em></div>
 <div class="kpi"><span>Cost of Goods Sold</span><strong id="kCogs">Rs. 0</strong><em>Cost of units sold</em></div>
 <div class="kpi"><span>Gross Profit</span><strong id="kProfit">Rs. 0</strong><em>Sales less sold-unit cost</em></div>
 </div>
@@ -35,6 +35,17 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="panel"><h2>Bill-wise Summary</h2><div class="tablewrap"><table><thead><tr><th>Bill No.</th><th>Purchased</th><th>Sold</th><th>Stock</th><th>Purchase Cost</th><th>Sales</th></tr></thead><tbody id="dashBills"></tbody></table></div></div>
 <div class="panel"><h2>Monthly Summary</h2><div class="monthrow"><label for="monthFilter">Month</label><input type="month" id="monthFilter"></div><div class="tablewrap"><table><tbody id="monthSummary"></tbody></table></div></div>
 </div>
+<div class="panel subpanel"><div class="sectionhead"><h2>Customer Business Summary</h2><a class="tab" href="./customers.html">Open Full Customer Accounts</a></div><div class="tablewrap"><table><thead><tr><th>Customer Name</th><th>Invoices</th><th>Total Sales</th><th>Received</th><th>Remaining</th><th>Last Sale</th></tr></thead><tbody id="dashCustomers"></tbody></table></div></div>
+</section>
+
+<section id="customers" class="hidden">
+ <div class="grid">
+  <div class="kpi"><span>Total Customer Sales</span><strong id="cdSales">Rs. 0</strong></div>
+  <div class="kpi"><span>Total Received</span><strong id="cdReceived">Rs. 0</strong></div>
+  <div class="kpi"><span>Total Outstanding</span><strong id="cdDue">Rs. 0</strong></div>
+  <div class="kpi"><span>Total Customers</span><strong id="cdCount">0</strong></div>
+ </div>
+ <div class="panel"><div class="sectionhead"><h2>Customer Accounts</h2><a class="tab" href="./customers.html">Open Detailed Ledger</a></div><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Invoices</th><th>Total Sales</th><th>Received</th><th>Outstanding</th><th>Last Sale</th></tr></thead><tbody id="customerDashRows"></tbody></table></div></div>
 </section>
 
 <section id="purchaseDashboard" class="hidden">
@@ -242,7 +253,19 @@ function renderExtraDashboards(){
 function render(){
  const t=totals();[['kPurchased',t.purchased],['kSold',t.sold],['kStock',t.stock],['kStockCost',fmt(t.stockCost)],['kPurchase',fmt(t.purchase)],['kSales',fmt(t.sales)],['kReceived',fmt(t.received)],['kReceivable',fmt(t.receivable)],['kReturns',fmt(t.returns)],['kSupplierPaid',fmt(t.supplierPaid)],['kSupplierDue',fmt(t.supplierDue)],['kDutyCost',fmt(t.dutyCost)],['kDutyPaid',fmt(t.dutyPaid)],['kDutyDue',fmt(t.dutyDue)],['kCogs',fmt(t.cogs)],['kProfit',fmt(t.profit)]].forEach(([k,v])=>$(k).textContent=v);
  $('kProfit').className=t.profit>=0?'green':'red';
- renderDashBills();renderMonth();renderImeiSearch();renderPurchases();renderSales();renderExtraDashboards();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();renderSupplierAccounts();renderDutyAccounts();refreshReturnSelectors();refreshSupplierPaymentSelector();refreshDutyPaymentSelector();
+ renderDashBills();renderCustomerDashboard();renderMonth();renderImeiSearch();renderPurchases();renderSales();renderExtraDashboards();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();renderSupplierAccounts();renderDutyAccounts();refreshReturnSelectors();refreshSupplierPaymentSelector();refreshDutyPaymentSelector();
+}
+function customerStats(){
+ let map=new Map();
+ db.sales.forEach(s=>{let name=String(s.customer||'').trim();if(!name)return;let key=name.toLocaleLowerCase();if(!map.has(key))map.set(key,{name,sales:[],total:0,received:0,due:0,last:''});let c=map.get(key);c.sales.push(s);c.total+=num(s.total);c.received+=receivedFor(s);c.due+=Math.max(0,num(s.total)-receivedFor(s));if(!c.last||String(s.date||'')>c.last)c.last=s.date||''});
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+function renderCustomerDashboard(){
+ let cs=customerStats(),sales=cs.reduce((a,c)=>a+c.total,0),paid=cs.reduce((a,c)=>a+c.received,0),due=cs.reduce((a,c)=>a+c.due,0);
+ $('kCustomers').textContent=cs.length;$('cdSales').textContent=fmt(sales);$('cdReceived').textContent=fmt(paid);$('cdDue').textContent=fmt(due);$('cdCount').textContent=cs.length;
+ let rows=cs.map(c=>'<tr><td><a class="customer-link" href="./customers.html?customer='+encodeURIComponent(c.name)+'">'+esc(c.name)+'</a></td><td>'+c.sales.length+'</td><td>'+fmt(c.total)+'</td><td class="green">'+fmt(c.received)+'</td><td class="'+(c.due>0.005?'red':'green')+'">'+fmt(c.due)+'</td><td>'+esc(c.last||'—')+'</td></tr>').join('');
+ $('dashCustomers').innerHTML=rows||'<tr><td colspan="6" class="empty">No customer sales yet</td></tr>';
+ $('customerDashRows').innerHTML=rows||'<tr><td colspan="6" class="empty">No customer sales yet</td></tr>';
 }
 function renderDashBills(){let bs=billNames();$('dashBills').innerHTML=bs.length?bs.map(b=>{let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));return '<tr><td><b>'+esc(b)+'</b></td><td>'+ps.reduce((a,p)=>a+p.qty,0)+'</td><td>'+ss.reduce((a,s)=>a+s.qty,0)+'</td><td>'+ps.reduce((a,p)=>a+stockFor(p),0)+'</td><td>'+fmt(ps.reduce((a,p)=>a+p.total,0))+'</td><td>'+fmt(ss.reduce((a,s)=>a+s.total,0))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No purchase bills yet</td></tr>'}
 function renderMonth(){let m=$('monthFilter').value||today().slice(0,7),ps=db.purchases.filter(p=>(p.date||'').startsWith(m)),ss=db.sales.filter(s=>(s.date||'').startsWith(m)),pp=db.payments.filter(p=>(p.date||'').startsWith(m));let rows=[['Purchases',fmt(ps.reduce((a,p)=>a+p.total,0))],['Sales',fmt(ss.reduce((a,s)=>a+s.total,0))],['Purchased Qty',ps.reduce((a,p)=>a+p.qty,0)],['Sold Qty',ss.reduce((a,s)=>a+s.qty,0)],['Payments Received',fmt(ss.reduce((a,s)=>a+s.paid,0)+pp.reduce((a,p)=>a+p.amount,0))]];$('monthSummary').innerHTML=rows.map(r=>'<tr><th>'+r[0]+'</th><td class="right">'+r[1]+'</td></tr>').join('')}
@@ -394,7 +417,7 @@ $('startImeiScan').onclick=async()=>{
  }catch(e){await stopImeiCamera();setStatus('imeiScanStatus','Camera could not start. Allow camera access and open this page over HTTPS. '+(e.message||''),false)}
 };
 
-document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','imei','purchase','sales','payments','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','imei','purchase','sales','payments','customers','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
 $('monthFilter').value=today().slice(0,7);$('exDate').value=today();$('wdDate').value=today();$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('spDate').value=today();$('dpDate').value=today();pCalc();render();
 </script>
 </body></html>
