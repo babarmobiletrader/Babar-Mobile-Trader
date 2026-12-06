@@ -386,8 +386,8 @@ $('startImeiScan').onclick=async()=>{
   if(!window.Html5Qrcode){
    await new Promise((resolve,reject)=>{let sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('Scanner library could not load'));document.head.appendChild(sc)});
   }
-  imeiScanner=new Html5Qrcode('imeiScanner');
-  await imeiScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:150},formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.ITF,Html5QrcodeSupportedFormats.QR_CODE]},async(decoded)=>{
+  imeiScanner=new Html5Qrcode('imeiScanner',{formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.ITF,Html5QrcodeSupportedFormats.QR_CODE]});
+  await imeiScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:150}},async(decoded)=>{
    $('imeiSearch').value=String(decoded).trim();renderImeiSearch();setStatus('imeiScanStatus','Scanned: '+decoded);await stopImeiCamera();
   },()=>{});
   setStatus('imeiScanStatus','Camera is active. Point it at the IMEI barcode.');
