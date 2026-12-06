@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b50"><title>Customer Accounts | Dubai Purchasing</title>
+<style>
+:root{--navy:#102b50;--blue:#1769aa;--bg:#f3f6fa;--line:#e1e8f0;--muted:#64748b;--green:#13845b;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182638;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(115deg,#102b50,#1769aa);color:#fff;padding:18px max(14px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:#d7e8f8}.wrap{max-width:1200px;margin:18px auto;padding:0 14px}
+button,.btn{border:0;border-radius:9px;padding:9px 12px;background:#e5edf6;color:#17324f;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:var(--blue);color:white}.panel,.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:0 3px 12px #18395b08}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:21px;margin-top:4px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel h2{font-size:17px;margin:0 0 12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:190px;padding:10px;border:1px solid #cfd9e5;border-radius:8px;font:inherit}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#617187;background:#f8fafc}
+.num{text-align:right;font-variant-numeric:tabular-nums}.green{color:var(--green);font-weight:700}.red{color:var(--red);font-weight:700}.muted{color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+.customer-link{border:0;background:none;color:var(--blue);padding:0;font:inherit;font-weight:750;text-align:left;cursor:pointer}.tag{border-radius:20px;padding:3px 8px;background:#eaf2fb;color:#245780;font-size:11px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.mini{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px}.mini span{display:block;font-size:11px;color:var(--muted)}.mini strong{display:block;font-size:17px;margin-top:3px}
+.invoice{border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0}.invoice-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.invoice h3{font-size:14px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.notice{background:#fff8e8;border:1px solid #f0dba9;color:#70551b;padding:10px 12px;border-radius:9px;font-size:12px;margin-bottom:13px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wrap{padding:0 9px;margin:11px auto}header{padding:15px}.panel{padding:11px}.kpi{padding:11px}.kpi strong{font-size:18px}.grid{gap:7px}}
+</style>
+</head>
+<body>
+<header><div><h1>Customer Accounts</h1><p>Customer-wise sales · Invoice payments · Outstanding balance</p></div><a class="btn" href="./index.html">← Back to Import Mobile</a></header>
+<div class="wrap">
+<div class="notice"><b>Data source:</b> This page reads the same Dubai Purchasing records saved by the main app in this browser. It does not create duplicate sales or payment entries. Use the same browser/device where your records were entered.</div>
+<div class="grid">
+ <div class="kpi"><span>Total Customer Sales</span><strong id="allSales">Rs. 0</strong></div>
+ <div class="kpi"><span>Total Received</span><strong id="allReceived" class="green">Rs. 0</strong></div>
+ <div class="kpi"><span>Total Outstanding</span><strong id="allDue" class="red">Rs. 0</strong></div>
+ <div class="kpi"><span>Customers</span><strong id="customerCount">0</strong></div>
+</div>
+<section id="listView" class="panel">
+ <div class="invoice-head"><div><h2>Customer List</h2><div class="sub">Select a customer name to open their complete account and bill-wise payment history.</div></div><span class="tag" id="recordCount">0 invoices</span></div>
+ <div class="toolbar"><input id="search" placeholder="Search customer name or invoice number"><select id="statusFilter" aria-label="Filter customers" style="padding:10px;border:1px solid #cfd9e5;border-radius:8px"><option value="all">All customers</option><option value="due">With balance</option><option value="clear">Fully paid</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>Customer</th><th>Invoices</th><th>Total Sales</th><th>Received</th><th>Outstanding</th><th>Last Sale</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+</section>
+<section id="detailView" class="hidden">
+ <div class="panel">
+  <div class="invoice-head"><div><button id="backBtn">← All Customers</button><h2 id="customerTitle" style="margin-top:10px">Customer</h2><div class="sub" id="customerMeta"></div></div><span class="tag">Customer Ledger</span></div>
+  <div class="cards">
+   <div class="mini"><span>Total Business / Sales</span><strong id="custSales">Rs. 0</strong></div>
+   <div class="mini"><span>Total Received</span><strong id="custReceived" class="green">Rs. 0</strong></div>
+   <div class="mini"><span>Remaining Balance</span><strong id="custDue" class="red">Rs. 0</strong></div>
+   <div class="mini"><span>Total Bills</span><strong id="custBills">0</strong></div>
+   <div class="mini"><span>Total Units</span><strong id="custUnits">0</strong></div>
+   <div class="mini"><span>First Sale</span><strong id="custFirst">—</strong></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:12px"><h2>Bill-wise Account & Payment History</h2><div id="invoiceDetails"></div></div>
+</section>
+</div>
+<script>
+'use strict';
+const KEY='dubaiPurchasingTrialV2';
+const $=id=>document.getElementById(id), n=v=>Number(v)||0;
+const fmt=v=>'Rs. '+n(v).toLocaleString('en-PK',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.sales))return d}catch(e){}return null}
+let db=load(),selectedCustomer='';
+function received(s){return n(s.paid)+(db.payments||[]).filter(p=>p.saleId===s.id).reduce((a,p)=>a+n(p.amount),0)}
+function customers(){
+ const map=new Map();
+ (db?.sales||[]).forEach(s=>{const name=String(s.customer||'').trim();if(!name)return;const key=name.toLocaleLowerCase();if(!map.has(key))map.set(key,{name,sales:[],total:0,paid:0,due:0,units:0,last:'',first:''});const c=map.get(key);c.sales.push(s);c.total+=n(s.total);c.paid+=received(s);c.due+=Math.max(0,n(s.total)-received(s));c.units+=n(s.qty);if(!c.first||String(s.date)<c.first)c.first=s.date||'';if(!c.last||String(s.date)>c.last)c.last=s.date||''});
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+function renderSummary(cs){const sales=cs.reduce((a,c)=>a+c.total,0),paid=cs.reduce((a,c)=>a+c.paid,0),due=cs.reduce((a,c)=>a+c.due,0);$('allSales').textContent=fmt(sales);$('allReceived').textContent=fmt(paid);$('allDue').textContent=fmt(due);$('customerCount').textContent=cs.length;$('recordCount').textContent=(db?.sales||[]).length+' invoices'}
+function renderList(){
+ if(!db){$('customerRows').innerHTML='<tr><td colspan="6" class="empty">No saved records found in this browser. Open the main Import Mobile app in the same browser and check that sales have been saved.</td></tr>';return}
+ const q=$('search').value.trim().toLowerCase(),status=$('statusFilter').value;
+ const rows=customers().filter(c=>(!q||c.name.toLowerCase().includes(q)||c.sales.some(s=>String(s.invoiceNo||'').toLowerCase().includes(q)))&&(status==='all'||(status==='due'?c.due>0.005:c.due<=0.005)));
+ $('customerRows').innerHTML=rows.length?rows.map(c=>'<tr><td><button class="customer-link" data-customer="'+esc(c.name)+'">'+esc(c.name)+'</button></td><td>'+c.sales.length+'</td><td class="num">'+fmt(c.total)+'</td><td class="num green">'+fmt(c.paid)+'</td><td class="num '+(c.due>0.005?'red':'green')+'">'+fmt(c.due)+'</td><td>'+esc(c.last||'—')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">No customers match this search.</td></tr>';
+}
+function renderDetail(name){
+ const c=customers().find(x=>x.name.toLowerCase()===name.toLowerCase());if(!c)return;
+ selectedCustomer=c.name;$('listView').classList.add('hidden');$('detailView').classList.remove('hidden');
+ $('customerTitle').textContent=c.name;$('customerMeta').textContent='Customer account · '+c.sales.length+' invoice(s) · Last sale: '+(c.last||'—');
+ $('custSales').textContent=fmt(c.total);$('custReceived').textContent=fmt(c.paid);$('custDue').textContent=fmt(c.due);$('custBills').textContent=c.sales.length;$('custUnits').textContent=c.units;$('custFirst').textContent=c.first||'—';
+ const ordered=[...c.sales].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ $('invoiceDetails').innerHTML=ordered.map(s=>{
+  const extra=(db.payments||[]).filter(p=>p.saleId===s.id).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+  const advance=n(s.paid),paid=received(s),due=Math.max(0,n(s.total)-paid);
+  const payments=(advance>0?'<tr><td>'+esc(s.date||'—')+'</td><td>'+esc(s.advanceReceiptNo||'Initial payment')+'</td><td>Initial Payment</td><td class="num green">'+fmt(advance)+'</td><td>—</td></tr>':'')+extra.map(p=>'<tr><td>'+esc(p.date||'—')+'</td><td>'+esc(p.receiptNo||'—')+'</td><td>'+esc(p.method||'—')+(p.reference?' · Ref: '+esc(p.reference):'')+(p.notes?' · '+esc(p.notes):'')+'</td><td class="num green">'+fmt(p.amount)+'</td><td>—</td></tr>').join('');
+  return '<article class="invoice"><div class="invoice-head"><div><h3>'+esc(s.invoiceNo||'Sales Invoice')+'</h3><div class="sub">Sale date: '+esc(s.date||'—')+' · Purchase bill: '+esc(s.bill||'—')+' · Shipment: '+esc(s.shipment||'—')+'</div><div class="sub">'+esc(s.model||'')+' · Quantity: '+n(s.qty)+' · Unit price: '+fmt(s.price)+'</div></div><span class="tag">'+(due<=0.005?'Paid':'Payment Due')+'</span></div><div class="cards"><div class="mini"><span>Bill Amount</span><strong>'+fmt(s.total)+'</strong></div><div class="mini"><span>Received</span><strong class="green">'+fmt(paid)+'</strong></div><div class="mini"><span>Balance</span><strong class="'+(due>0.005?'red':'green')+'">'+fmt(due)+'</strong></div></div><b style="font-size:12px">Payments received against this bill</b><div class="tablewrap"><table style="min-width:520px"><thead><tr><th>Date</th><th>Receipt No.</th><th>Method / Reference / Notes</th><th class="num">Amount Received</th><th>Status</th></tr></thead><tbody>'+(payments||'<tr><td colspan="5" class="empty">No payment received yet for this bill.</td></tr>')+'</tbody></table></div></article>';
+ }).join('')||'<div class="empty">No sales invoices recorded for this customer.</div>';
+}
+$('customerRows').addEventListener('click',e=>{const b=e.target.closest('[data-customer]');if(b)renderDetail(b.dataset.customer)});
+$('backBtn').onclick=()=>{$('detailView').classList.add('hidden');$('listView').classList.remove('hidden');selectedCustomer=''};
+$('search').addEventListener('input',renderList);$('statusFilter').addEventListener('change',renderList);
+function refresh(){db=load();const cs=customers();renderSummary(cs);renderList();if(selectedCustomer)renderDetail(selectedCustomer)}
+if(!db){$('customerRows').innerHTML='<tr><td colspan="6" class="empty">No saved records found. Please open the main app in the same browser and save sales first.</td></tr>';renderSummary([])}else refresh();
+window.addEventListener('storage',e=>{if(e.key===KEY)refresh()});
+</script>
+</body></html>
