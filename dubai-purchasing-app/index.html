@@ -16,7 +16,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="wrap">
 <div class="notice"><b>Important:</b> This free version saves data in this browser on this device only. Use Backup regularly. For another phone or computer, download the backup and restore it there. No paid database or cloud sync is connected.</div>
 <nav>
-<button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
+<button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
 </nav>
 <section id="dashboard">
 <div class="grid">
@@ -96,6 +96,18 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <p class="hint">Foreign price × conversion rate = supplier amount in PKR. Duty / customs is a separate expense and is never added to the Dubai supplier's payable balance.</p>
 </div>
 <div class="panel subpanel"><div class="sectionhead"><h2>Purchase Shipments</h2><span class="pill" id="purchaseCount">0 entries</span></div><div class="tablewrap"><table><thead><tr><th>Bill</th><th>Shipment</th><th>Date</th><th>Model</th><th>Qty</th><th>Cost / Unit</th><th>Total Cost</th><th></th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
+</section>
+<section id="imei" class="hidden">
+<div class="panel"><div class="sectionhead"><h2>IMEI Search & Camera Scan</h2><span class="pill">Stock · Sold · Returned</span></div>
+<div class="formgrid">
+<div class="field span2"><label>Search IMEI / Last 4 Digits</label><input id="imeiSearch" inputmode="numeric" placeholder="Enter full IMEI or last 4 digits"></div>
+<div class="field"><label>Search Customer</label><input id="imeiCustomerSearch" placeholder="Customer name"></div>
+</div>
+<div class="actions"><button class="primary" id="startImeiScan">Scan with Camera</button><button id="stopImeiScan">Stop Camera</button><button id="clearImeiSearch">Clear Search</button></div>
+<div id="imeiScanner" style="max-width:420px;margin:12px auto"></div>
+<div id="imeiScanStatus" class="status" role="status">Search by IMEI or customer, or scan the phone barcode using your camera.</div>
+<div class="tablewrap subpanel"><table><thead><tr><th>IMEI</th><th>Status</th><th>Purchase Bill</th><th>Shipment</th><th>Model</th><th>Customer</th><th>Sale Date</th></tr></thead><tbody id="imeiRows"></tbody></table></div>
+</div>
 </section>
 <section id="sales" class="hidden">
 <div class="panel"><h2>Add Sales Invoice</h2>
@@ -230,7 +242,7 @@ function renderExtraDashboards(){
 function render(){
  const t=totals();[['kPurchased',t.purchased],['kSold',t.sold],['kStock',t.stock],['kStockCost',fmt(t.stockCost)],['kPurchase',fmt(t.purchase)],['kSales',fmt(t.sales)],['kReceived',fmt(t.received)],['kReceivable',fmt(t.receivable)],['kReturns',fmt(t.returns)],['kSupplierPaid',fmt(t.supplierPaid)],['kSupplierDue',fmt(t.supplierDue)],['kDutyCost',fmt(t.dutyCost)],['kDutyPaid',fmt(t.dutyPaid)],['kDutyDue',fmt(t.dutyDue)],['kCogs',fmt(t.cogs)],['kProfit',fmt(t.profit)]].forEach(([k,v])=>$(k).textContent=v);
  $('kProfit').className=t.profit>=0?'green':'red';
- renderDashBills();renderMonth();renderPurchases();renderSales();renderExtraDashboards();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();renderSupplierAccounts();renderDutyAccounts();refreshReturnSelectors();refreshSupplierPaymentSelector();refreshDutyPaymentSelector();
+ renderDashBills();renderMonth();renderImeiSearch();renderPurchases();renderSales();renderExtraDashboards();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();renderSupplierAccounts();renderDutyAccounts();refreshReturnSelectors();refreshSupplierPaymentSelector();refreshDutyPaymentSelector();
 }
 function renderDashBills(){let bs=billNames();$('dashBills').innerHTML=bs.length?bs.map(b=>{let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));return '<tr><td><b>'+esc(b)+'</b></td><td>'+ps.reduce((a,p)=>a+p.qty,0)+'</td><td>'+ss.reduce((a,s)=>a+s.qty,0)+'</td><td>'+ps.reduce((a,p)=>a+stockFor(p),0)+'</td><td>'+fmt(ps.reduce((a,p)=>a+p.total,0))+'</td><td>'+fmt(ss.reduce((a,s)=>a+s.total,0))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No purchase bills yet</td></tr>'}
 function renderMonth(){let m=$('monthFilter').value||today().slice(0,7),ps=db.purchases.filter(p=>(p.date||'').startsWith(m)),ss=db.sales.filter(s=>(s.date||'').startsWith(m)),pp=db.payments.filter(p=>(p.date||'').startsWith(m));let rows=[['Purchases',fmt(ps.reduce((a,p)=>a+p.total,0))],['Sales',fmt(ss.reduce((a,s)=>a+s.total,0))],['Purchased Qty',ps.reduce((a,p)=>a+p.qty,0)],['Sold Qty',ss.reduce((a,s)=>a+s.qty,0)],['Payments Received',fmt(ss.reduce((a,s)=>a+s.paid,0)+pp.reduce((a,p)=>a+p.amount,0))]];$('monthSummary').innerHTML=rows.map(r=>'<tr><th>'+r[0]+'</th><td class="right">'+r[1]+'</td></tr>').join('')}
@@ -342,7 +354,47 @@ $('savePayment').onclick=()=>{let saleId=$('paySale').value,amount=num($('payAmo
 $('exportData').onclick=()=>{let blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dubai-purchasing-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('backupStatus','Backup downloaded. Keep this file in a safe place.')};
 $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let restored=normalize(JSON.parse(reader.result));if(confirm('Replace all current records with this backup?')){db=restored;if(persist())setStatus('backupStatus','Backup restored successfully.')}}catch(err){setStatus('backupStatus','This backup file is invalid or damaged.',false)}e.target.value=''};reader.readAsText(f)};
 $('clearAll').onclick=()=>{if(confirm('Permanently delete ALL purchase, sales and payment records from this browser? Download a backup first if needed.')&&confirm('Final confirmation: delete every record?')){db=emptyDB();persist();setStatus('backupStatus','All records cleared.')}}
-document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','purchase','sales','payments','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
+
+// IMEI inventory search and camera barcode scanning
+function imeiInventory(){
+ let rows=[];
+ db.purchases.forEach(p=>(p.imeis||[]).forEach(imei=>{
+  let sale=db.sales.find(x=>x.purchaseId===p.id&&(x.imeis||[]).includes(imei));
+  let returned=db.returns.some(x=>x.purchaseId===p.id&&(x.imeis||[]).includes(imei));
+  rows.push({imei,status:returned?'Returned':sale?'Sold':'In Stock',bill:p.bill,shipment:p.shipment,model:p.model,customer:sale?.customer||'',date:sale?.date||''});
+ }));
+ return rows;
+}
+function renderImeiSearch(){
+ let q=($('imeiSearch')?.value||'').trim().toLowerCase(),c=($('imeiCustomerSearch')?.value||'').trim().toLowerCase();
+ let rows=imeiInventory().filter(x=>(!q||x.imei.toLowerCase().includes(q)||x.imei.slice(-4)===q)&&(!c||x.customer.toLowerCase().includes(c)));
+ $('imeiRows').innerHTML=rows.length?rows.map(x=>'<tr><td><b>'+esc(x.imei)+'</b></td><td class="'+(x.status==='In Stock'?'green':x.status==='Returned'?'red':'')+'">'+x.status+'</td><td>'+esc(x.bill)+'</td><td>'+esc(x.shipment)+'</td><td>'+esc(x.model)+'</td><td>'+esc(x.customer||'—')+'</td><td>'+esc(x.date||'—')+'</td></tr>').join(''):'<tr><td colspan="7" class="empty">No matching IMEI records found</td></tr>';
+}
+let imeiScanner=null;
+async function stopImeiCamera(){
+ if(imeiScanner){try{await imeiScanner.stop();await imeiScanner.clear()}catch(e){}imeiScanner=null}
+ $('imeiScanner').innerHTML='';
+}
+$('imeiSearch').addEventListener('input',renderImeiSearch);
+$('imeiCustomerSearch').addEventListener('input',renderImeiSearch);
+$('clearImeiSearch').onclick=()=>{$('imeiSearch').value='';$('imeiCustomerSearch').value='';renderImeiSearch();setStatus('imeiScanStatus','Search cleared.')};
+$('stopImeiScan').onclick=()=>stopImeiCamera();
+$('startImeiScan').onclick=async()=>{
+ await stopImeiCamera();
+ setStatus('imeiScanStatus','Opening camera. Please allow camera permission.');
+ try{
+  if(!window.Html5Qrcode){
+   await new Promise((resolve,reject)=>{let sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('Scanner library could not load'));document.head.appendChild(sc)});
+  }
+  imeiScanner=new Html5Qrcode('imeiScanner');
+  await imeiScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:150},formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.ITF,Html5QrcodeSupportedFormats.QR_CODE]},async(decoded)=>{
+   $('imeiSearch').value=String(decoded).trim();renderImeiSearch();setStatus('imeiScanStatus','Scanned: '+decoded);await stopImeiCamera();
+  },()=>{});
+  setStatus('imeiScanStatus','Camera is active. Point it at the IMEI barcode.');
+ }catch(e){await stopImeiCamera();setStatus('imeiScanStatus','Camera could not start. Allow camera access and open this page over HTTPS. '+(e.message||''),false)}
+};
+
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','imei','purchase','sales','payments','supplier','bills','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
 $('monthFilter').value=today().slice(0,7);$('exDate').value=today();$('wdDate').value=today();$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('spDate').value=today();$('dpDate').value=today();pCalc();render();
 </script>
 </body></html>
