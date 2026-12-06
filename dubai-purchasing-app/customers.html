@@ -90,7 +90,7 @@ $('customerRows').addEventListener('click',e=>{const b=e.target.closest('[data-c
 $('backBtn').onclick=()=>{$('detailView').classList.add('hidden');$('listView').classList.remove('hidden');selectedCustomer=''};
 $('search').addEventListener('input',renderList);$('statusFilter').addEventListener('change',renderList);
 function refresh(){db=load();const cs=customers();renderSummary(cs);renderList();if(selectedCustomer)renderDetail(selectedCustomer)}
-if(!db){$('customerRows').innerHTML='<tr><td colspan="6" class="empty">No saved records found. Please open the main app in the same browser and save sales first.</td></tr>';renderSummary([])}else refresh();
+if(!db){$('customerRows').innerHTML='<tr><td colspan="6" class="empty">No saved records found. Please open the main app in the same browser and save sales first.</td></tr>';renderSummary([])}else{refresh();const requested=new URLSearchParams(window.location.search).get('customer');if(requested)renderDetail(requested)}
 window.addEventListener('storage',e=>{if(e.key===KEY)refresh()});
 </script>
 </body></html>
