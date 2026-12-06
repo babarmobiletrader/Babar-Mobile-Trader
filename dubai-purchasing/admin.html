@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b50"><title>Admin Login | Dubai Purchasing</title>
+<style>
+:root{--navy:#102b50;--blue:#1769aa;--line:#e1e8f0;--muted:#64748b;--green:#13845b;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#182638;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(115deg,#102b50,#1769aa);color:#fff;padding:22px max(16px,calc((100% - 900px)/2))}
+header h1{margin:0;font-size:23px}header p{margin:4px 0 0;color:#d7e8f8}
+main{max-width:480px;margin:38px auto;padding:0 15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 20px #18395b0d}
+h2{font-size:19px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;margin:0 0 18px}
+.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:650;color:#4b5c70}
+input{width:100%;padding:12px;border:1px solid #cfd9e5;border-radius:9px;font:inherit}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+button,a.btn{border:0;border-radius:9px;padding:11px 14px;background:#e5edf6;color:#17324f;font-weight:700;cursor:pointer;text-decoration:none}
+button.primary,a.primary{background:var(--blue);color:white}button.danger{background:#fff0f0;color:var(--red)}
+.status{min-height:20px;margin-top:13px;font-size:13px;color:var(--green)}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:20px}
+</style>
+</head>
+<body>
+<header><h1>Babar Mobile Trader</h1><p>Dubai Purchasing · Admin Access</p></header>
+<main><div class="card">
+<h2>Admin Login</h2>
+<p class="muted">Sign in to securely open the Dubai Purchasing software. Your records are stored in your Firebase account.</p>
+<div id="loginBox">
+<div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Your email address"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div>
+<div class="actions"><button class="primary" id="signIn">Sign In</button><button id="signUp">Create Account</button><button id="reset">Forgot Password</button></div>
+</div>
+<div id="accountBox" class="hidden">
+<p id="accountInfo" class="muted"></p>
+<div class="actions"><a class="btn primary" href="./index.html">Open Dubai Purchasing</a><button class="danger" id="signOut">Sign Out</button></div>
+</div>
+<div id="status" class="status" role="status"></div>
+</div><footer>BMT · Secure Admin Access</footer></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const say=(m,bad=false)=>{$('status').textContent=m;$('status').style.color=bad?'#b54747':'#13845b'};
+if(!window.DUBAI_FIREBASE_CONFIG||!window.firebase){say('Firebase configuration is missing. Please contact the administrator.',true)}
+else{
+ try{
+  firebase.initializeApp(window.DUBAI_FIREBASE_CONFIG);
+  const auth=firebase.auth();
+  $('signIn').onclick=()=>auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value).then(()=>say('Signed in successfully.')).catch(e=>say(e.message,true));
+  $('signUp').onclick=()=>{let email=$('email').value.trim(),password=$('password').value;if(password.length<6){say('Use a password with at least 6 characters.',true);return}auth.createUserWithEmailAndPassword(email,password).then(()=>say('Account created successfully.')).catch(e=>say(e.message,true))};
+  $('reset').onclick=()=>{let email=$('email').value.trim();if(!email){say('Enter your email address first.',true);return}auth.sendPasswordResetEmail(email).then(()=>say('Password reset email sent.')).catch(e=>say(e.message,true))};
+  $('signOut').onclick=()=>auth.signOut().then(()=>say('Signed out.'));
+  auth.onAuthStateChanged(user=>{
+   $('loginBox').classList.toggle('hidden',!!user);$('accountBox').classList.toggle('hidden',!user);
+   if(user){$('accountInfo').textContent='Signed in as '+user.email+'. Open the software or sign out here.';say('Firebase account connected.')}
+   else $('accountInfo').textContent='';
+  });
+ }catch(e){say(e.message,true)}
+}
+</script>
+</body></html>
