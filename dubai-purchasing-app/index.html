@@ -331,26 +331,26 @@ function renderBillDetails(){
  let bs=billNames();
  $('billDetails').innerHTML=bs.length?bs.map(b=>{
   let ps=db.purchases.filter(p=>p.bill===b),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));
-  let purchased=ps.reduce((a,p)=>a+p.qty,0),sold=ss.reduce((a,s)=>a+s.qty,0),remaining=ps.reduce((a,p)=>a+stockFor(p),0);
+  let purchased=ps.reduce((a,p)=>a+p.qty,0),sold=ss.reduce((a,s)=>a+s.qty,0),returned=ps.reduce((a,p)=>a+returnedQty(p),0),remaining=ps.reduce((a,p)=>a+stockFor(p),0);
   let purchaseCost=ps.reduce((a,p)=>a+num(p.total),0),salesValue=ss.reduce((a,s)=>a+num(s.total),0);
   let collected=ss.reduce((a,s)=>a+receivedFor(s),0),customerDue=Math.max(0,salesValue-collected);
   let supplierPaid=billSupplierPaid(b),supplierDueAmount=billDue(b),dutyTotal=billDuty(b),dutyPaidAmount=billDutyPaid(b),dutyDueAmount=billDutyDue(b);
   let groups=new Map();
-  ps.forEach(p=>{let key=String(p.shipment||'')+'||'+String(p.model||'');if(!groups.has(key))groups.set(key,{shipment:p.shipment,model:p.model,lots:[],qty:0,sold:0,remaining:0,cost:0,sales:0,received:0,due:0});let g=groups.get(key);g.lots.push(p);g.qty+=num(p.qty);g.sold+=soldQty(p);g.remaining+=stockFor(p);g.cost+=num(p.total);});
+  ps.forEach(p=>{let key=String(p.shipment||'')+'||'+String(p.model||'');if(!groups.has(key))groups.set(key,{shipment:p.shipment,model:p.model,lots:[],qty:0,sold:0,remaining:0,returned:0,cost:0,sales:0,received:0,due:0});let g=groups.get(key);g.lots.push(p);g.qty+=num(p.qty);g.sold+=soldQty(p);g.remaining+=stockFor(p);g.returned+=returnedQty(p);g.cost+=num(p.total);});
   ss.forEach(s=>{let key=String(s.shipment||'')+'||'+String(s.model||'');let g=groups.get(key);if(g){g.sales+=num(s.total);g.received+=receivedFor(s);g.due+=Math.max(0,num(s.total)-receivedFor(s));}});
-  let moduleRows=[...groups.values()].map(g=>'<tr><td>'+esc(g.shipment)+'</td><td>'+esc(g.model)+'</td><td>'+g.qty+'</td><td>'+g.sold+'</td><td class="green">'+g.remaining+'</td><td>'+fmt(g.cost)+'</td><td>'+fmt(g.sales)+'</td><td>'+fmt(g.received)+'</td><td>'+fmt(g.due)+'</td><td>'+(g.remaining===0?'<span class="pill" style="background:#fee2e2;color:#991b1b">LOCKED · SOLD OUT</span>':'<span class="pill">OPEN · '+g.remaining+' LEFT</span>')+'</td></tr>').join('');
+  let moduleRows=[...groups.values()].map(g=>'<tr><td>'+esc(g.shipment)+'</td><td>'+esc(g.model)+'</td><td>'+g.qty+'</td><td>'+g.sold+'</td><td>'+g.returned+'</td><td class="green">'+g.remaining+'</td><td>'+fmt(g.cost)+'</td><td>'+fmt(g.sales)+'</td><td>'+fmt(g.received)+'</td><td>'+fmt(g.due)+'</td><td>'+(g.remaining===0?'<span class="pill" style="background:#fee2e2;color:#991b1b">LOCKED · SOLD OUT</span>':'<span class="pill">OPEN · '+g.remaining+' LEFT</span>')+'</td></tr>').join('');
   return '<div style="padding:13px 0;border-bottom:1px solid var(--line)"><div class="sectionhead"><b>Purchase Bill: '+esc(b)+'</b><span class="pill">'+ps.length+' purchase entries</span></div>'+
   '<div class="grid" style="margin:10px 0">'+
   '<div class="kpi"><span>Purchased</span><strong>'+purchased+'</strong><em>Mobile units</em></div>'+
   '<div class="kpi"><span>Sold</span><strong>'+sold+'</strong><em>Mobile units</em></div>'+
-  '<div class="kpi"><span>Remaining</span><strong>'+remaining+'</strong><em>Warehouse units</em></div>'+
+  '<div class="kpi"><span>Returned</span><strong>'+returned+'</strong><em>Returned to supplier</em></div>'+\n  '<div class="kpi"><span>Remaining</span><strong>'+remaining+'</strong><em>Warehouse units</em></div>'+
   '<div class="kpi"><span>Purchase Cost</span><strong>'+fmt(purchaseCost)+'</strong><em>All shipments</em></div>'+
   '<div class="kpi"><span>Sales Value</span><strong>'+fmt(salesValue)+'</strong><em>Sales invoices</em></div>'+
   '<div class="kpi"><span>Customer Received</span><strong>'+fmt(collected)+'</strong><em>Payments received</em></div>'+
   '<div class="kpi"><span>Customer Balance</span><strong>'+fmt(customerDue)+'</strong><em>Sales amount still due</em></div>'+
   '<div class="kpi"><span>Supplier Paid / Due</span><strong>'+fmt(supplierPaid)+' / '+fmt(supplierDueAmount)+'</strong><em>Supplier account</em></div>'+
   '<div class="kpi"><span>Duty Paid / Due</span><strong>'+fmt(dutyPaidAmount)+' / '+fmt(dutyDueAmount)+'</strong><em>Duty account</em></div></div>'+
-  '<h3 style="margin:12px 0 7px">Shipment / Module-wise Detail</h3><div class="tablewrap"><table><thead><tr><th>Shipment</th><th>Module / Model</th><th>Purchased</th><th>Sold</th><th>Remaining</th><th>Purchase Cost</th><th>Sales</th><th>Received</th><th>Customer Due</th><th>Module Status</th></tr></thead><tbody>'+moduleRows+'</tbody></table></div>'+
+  '<h3 style="margin:12px 0 7px">Shipment / Module-wise Detail</h3><div class="tablewrap"><table><thead><tr><th>Shipment</th><th>Module / Model</th><th>Purchased</th><th>Sold</th><th>Returned</th><th>Remaining</th><th>Purchase Cost</th><th>Sales</th><th>Received</th><th>Customer Due</th><th>Module Status</th></tr></thead><tbody>'+moduleRows+'</tbody></table></div>'+
   '<p class="hint">A module is automatically locked for new sales when its remaining quantity reaches zero. It becomes available again only if stock is legitimately restored/adjusted.</p></div>';
  }).join(''):'<div class="empty">No bills yet. Add your first purchase shipment.</div>';
 }
