@@ -9,10 +9,23 @@
 nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;border-radius:9px;padding:10px 13px;background:#e5edf6;color:#17324f;font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--blue);color:white}button.danger{background:#fff0f0;color:var(--red)}button.small{padding:6px 9px;font-size:12px}.panel,.kpi{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:0 3px 12px #18395b08}.panel h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:21px;margin-top:4px;overflow-wrap:anywhere}.kpi em{font-size:11px;color:var(--muted);font-style:normal}.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;color:#4b5c70;font-weight:650}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cfd9e5;border-radius:8px;font:inherit;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.span2{grid-column:span 2}.span3{grid-column:span 3}.hint{color:var(--muted);font-size:12px;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#617187;background:#f8fafc}td.num{text-align:right;font-variant-numeric:tabular-nums}.right{text-align:right}.green{color:var(--green);font-weight:700}.red{color:var(--red);font-weight:700}.hidden{display:none!important}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}.pill{border-radius:20px;padding:3px 8px;background:#eaf2fb;color:#245780;font-size:11px;font-weight:700}.notice{background:#fff8e8;border:1px solid #f0dba9;color:#70551b;padding:10px 12px;border-radius:9px;font-size:12px;margin-bottom:13px}.totals{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;padding-top:11px;font-weight:700}.empty{padding:20px;text-align:center;color:var(--muted)}.monthrow{display:flex;gap:8px;align-items:center;margin-bottom:10px}.monthrow input{padding:8px;border:1px solid var(--line);border-radius:8px}.subpanel{margin-top:13px}.status{font-size:12px;margin-top:9px;min-height:18px}.status.ok{color:var(--green)}.status.err{color:var(--red)}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.span3{grid-column:span 2}}
 @media(max-width:480px){.grid{gap:7px}.kpi{padding:11px}.kpi strong{font-size:18px}.formgrid{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.wrap{margin:11px auto;padding:0 9px}header{padding:15px}.panel{padding:11px}.tab,button{padding:9px 11px}}
+
+#loginScreen{max-width:470px;margin:55px auto;padding:0 15px}.loginCard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:0 5px 20px #18395b0d}.loginCard h2{margin:0 0 7px;font-size:21px}.loginCard p{color:var(--muted);font-size:13px;margin:0 0 18px}.loginField{display:flex;flex-direction:column;gap:6px;margin:13px 0}.loginField label{font-size:13px;font-weight:650;color:#4b5c70}.loginField input{width:100%;padding:12px;border:1px solid #cfd9e5;border-radius:9px;font:inherit}.loginActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.loginStatus{min-height:20px;margin-top:13px;font-size:13px;color:var(--green)}@media(max-width:480px){#loginScreen{margin:25px auto}.loginCard{padding:18px}}
 </style>
 </head>
 <body style="visibility:hidden">
-<header><div><h1>Dubai Purchasing</h1><p>Purchase · Sales · IMEI · Shipment · Warehouse</p></div><span class="pill" id="cloudState">Checking cloud access…</span><a href="./admin.html" style="color:#fff;font-size:12px;text-decoration:underline">Admin</a></header>
+<section id="loginScreen" class="hidden">
+ <div class="loginCard">
+  <h2>Dubai Purchasing Login</h2>
+  <p>Sign in to access your purchasing, sales, IMEI and shipment records. Your data syncs securely with Firebase.</p>
+  <div class="loginField"><label for="loginEmail">Email Address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your email"></div>
+  <div class="loginField"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+  <div class="loginActions"><button class="primary" id="loginSignIn">Sign In</button><button id="loginSignUp">Create Account</button><button id="loginReset">Forgot Password</button></div>
+  <div id="loginStatus" class="loginStatus" role="status"></div>
+ </div>
+</section>
+<div id="softwareShell" class="hidden">
+<header><div><h1>Dubai Purchasing</h1><p>Purchase · Sales · IMEI · Shipment · Warehouse</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pill" id="cloudState">Connecting…</span><button id="softwareSignOut" style="background:#fff;color:#17324f">Sign Out</button></div></header>
 <div class="wrap">
 <nav>
 <button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Expenses & Deal Profit</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="backup">Backup</button>
@@ -182,6 +195,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <section id="bills" class="hidden"><div class="panel"><div class="sectionhead"><h2>Bills & Shipments</h2><span class="pill">Bill-wise / shipment-wise stock</span></div><div id="billDetails"></div></div></section>
 <section id="backup" class="hidden"><div class="panel"><h2>Backup & Restore</h2><p class="muted">Download all purchase bills, shipments, IMEIs, sales invoices, customer receipts, supplier returns and supplier payments as a JSON backup. Restore a backup to move your data to another browser or device.</p><div class="actions"><button class="primary" id="exportData">Download Backup</button><label class="tab" for="importFile">Restore Backup</label><input id="importFile" type="file" accept="application/json" class="hidden"><button class="danger" id="clearAll">Delete All Records</button></div><div id="backupStatus" class="status" role="status"></div><p class="hint">Keep backup files safely. Clearing browser data or changing devices can remove local records. There is no automatic cloud backup in this free edition.</p></div></section>
 </div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -199,15 +213,20 @@ function cloudConfigured(){let c=window.DUBAI_FIREBASE_CONFIG;return !!(c&&c.api
 function saveCloud(){if(!firebaseReady||!cloudReady||!cloudUser)return;let snapshot=JSON.parse(JSON.stringify(db));cloudWriteQueue=cloudWriteQueue.then(()=>firebase.firestore().collection('dubaiPurchasingUsers').doc(cloudUser.uid).set({data:snapshot,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})).then(()=>{$('cloudState').textContent='Cloud synced';}).catch(e=>{$('cloudState').textContent='Cloud sync issue';console.warn('Firebase sync failed',e)});}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));render();saveCloud();return true}catch(e){alert('Could not save. Browser storage may be full. Download a backup and free some space.');return false}}
 function initFirebase(){
- if(!cloudConfigured()||!window.firebase){document.body.style.visibility='visible';$('cloudState').textContent='Firebase setup required';alert('Firebase configuration is missing. Please contact the administrator.');return}
+ if(!cloudConfigured()||!window.firebase){document.body.style.visibility='visible';$('loginScreen').classList.remove('hidden');$('loginStatus').textContent='Firebase configuration is missing. Please contact the administrator.';$('loginStatus').style.color='var(--red)';return}
  try{
   firebase.initializeApp(window.DUBAI_FIREBASE_CONFIG);firebaseReady=true;
   const auth=firebase.auth(),docRef=uid=>firebase.firestore().collection('dubaiPurchasingUsers').doc(uid);
+  const loginMessage=(m,bad=false)=>{$('loginStatus').textContent=m;$('loginStatus').style.color=bad?'var(--red)':'var(--green)'};
+  $('loginSignIn').onclick=()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){loginMessage('Enter your email and password.',true);return}auth.signInWithEmailAndPassword(email,password).catch(e=>loginMessage(e.message,true))};
+  $('loginSignUp').onclick=()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||password.length<6){loginMessage('Enter a valid email and a password with at least 6 characters.',true);return}auth.createUserWithEmailAndPassword(email,password).catch(e=>loginMessage(e.message,true))};
+  $('loginReset').onclick=()=>{const email=$('loginEmail').value.trim();if(!email){loginMessage('Enter your email address first.',true);return}auth.sendPasswordResetEmail(email).then(()=>loginMessage('Password reset email sent.')).catch(e=>loginMessage(e.message,true))};
+  $('softwareSignOut').onclick=()=>auth.signOut().catch(e=>alert('Sign out failed: '+e.message));
   auth.onAuthStateChanged(async user=>{
    if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}
    cloudUser=user;cloudReady=false;
-   if(!user){window.location.replace('./admin.html');return}
-   $('cloudState').textContent='Connecting to Firebase…';
+   if(!user){$('softwareShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginPassword').value='';loginMessage('Please sign in to continue.');document.body.style.visibility='visible';return}
+   $('loginScreen').classList.add('hidden');$('softwareShell').classList.remove('hidden');$('cloudState').textContent='Connecting to Firebase…';
    try{
     let snap=await docRef(user.uid).get();
     if(snap.exists&&snap.data().data){db=normalize(snap.data().data);localStorage.setItem(KEY,JSON.stringify(db));}
@@ -219,7 +238,7 @@ function initFirebase(){
     },e=>{$('cloudState').textContent='Live sync issue';console.warn('Firebase live sync issue',e)});
    }catch(e){$('cloudState').textContent='Cloud connection error';document.body.style.visibility='visible';alert('Firebase could not load records: '+e.message)}
   });
- }catch(e){$('cloudState').textContent='Configuration error';document.body.style.visibility='visible';alert(e.message)}
+ }catch(e){document.body.style.visibility='visible';$('loginScreen').classList.remove('hidden');$('loginStatus').textContent=e.message;$('loginStatus').style.color='var(--red)'}
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function listImeis(v){return String(v||'').split(/[\n,;\t ]+/).map(x=>x.trim()).filter(Boolean)}
