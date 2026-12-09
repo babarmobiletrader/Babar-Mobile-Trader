@@ -524,8 +524,8 @@ async function stopImeiCamera(){
  if(imeiScanner){try{await imeiScanner.stop();await imeiScanner.clear()}catch(e){}imeiScanner=null}
  $('imeiScanner').innerHTML='';$('stopImeiScan').classList.add('hidden');
 }
-$('searchImeiButton').onclick=()=>{imeiSearchSubmitted=true;renderImeiSearch();setStatus('imeiScanStatus','Search completed.')};
-['imeiSearch','imeiCustomerSearch'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();imeiSearchSubmitted=true;renderImeiSearch();setStatus('imeiScanStatus','Search completed.')}}));
+function submitImeiSearch(){let q=$('imeiSearch').value.trim(),c=$('imeiCustomerSearch').value.trim();if(!q&&!c){imeiSearchSubmitted=false;renderImeiSearch();setStatus('imeiScanStatus','Enter an IMEI / last 4 digits or customer name first.',false);return}imeiSearchSubmitted=true;renderImeiSearch();setStatus('imeiScanStatus','Search completed.')}\n$('searchImeiButton').onclick=submitImeiSearch;
+['imeiSearch','imeiCustomerSearch'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitImeiSearch()}}));
 $('clearImeiSearch').onclick=()=>{$('imeiSearch').value='';$('imeiCustomerSearch').value='';imeiSearchSubmitted=false;renderImeiSearch();setStatus('imeiScanStatus','Search cleared.')};
 $('stopImeiScan').onclick=()=>stopImeiCamera();
 $('startImeiScan').onclick=async()=>{
