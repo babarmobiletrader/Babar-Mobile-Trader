@@ -298,7 +298,7 @@ function renderPurchaseImeiFields(){
  wrap.querySelectorAll('.imei-device-details select').forEach(el=>el.addEventListener('change',syncPurchaseImeiDetails));
  syncPurchaseImeiValues();
 }
-function syncPurchaseImeiValues(){$('pImeis').value=Array.from($('pImeiFields').querySelectorAll('.p-imei-box')).map(x=>x.value.trim()).filter(Boolean).join('\\n');syncPurchaseImeiDetails()}
+function syncPurchaseImeiValues(){$('pImeis').value=Array.from($('pImeiFields').querySelectorAll('.p-imei-box')).map(x=>x.value.trim()).join('\n');syncPurchaseImeiDetails()}
 $('pQty').addEventListener('input',()=>{pCalc();renderPurchaseImeiFields()});
 ['pPrice','pRate','pDuty'].forEach(k=>$(k).addEventListener('input',pCalc));$('pCurrency').addEventListener('change',purchaseMode);
 function grossSoldQty(p){return db.sales.filter(s=>s.purchaseId===p.id).reduce((a,s)=>a+s.qty,0)}
