@@ -117,7 +117,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="field span2"><label>Search IMEI / Last 4 Digits</label><input id="imeiSearch" inputmode="numeric" placeholder="Enter full IMEI or last 4 digits"></div>
 <div class="field"><label>Search Customer</label><input id="imeiCustomerSearch" placeholder="Customer name"></div>
 </div>
-<div class="actions"><button class="primary" id="startImeiScan">Scan with Camera</button><button id="stopImeiScan">Stop Camera</button><button id="clearImeiSearch">Clear Search</button></div>
+<div class="actions"><button class="primary" id="searchImeiButton">Search</button><button id="startImeiScan">Scan with Camera</button><button id="stopImeiScan" class="hidden">Stop Camera</button><button id="clearImeiSearch">Clear Search</button></div>
 <div id="imeiScanner" style="max-width:420px;margin:12px auto"></div>
 <div id="imeiScanStatus" class="status" role="status">Search by IMEI or customer, or scan the phone barcode using your camera.</div>
 <div class="tablewrap subpanel"><table><thead><tr><th>IMEI</th><th>Status</th><th>Purchase Bill</th><th>Shipment</th><th>Model</th><th>Storage</th><th>Color</th><th>Fault</th><th>Battery</th><th>Customer</th><th>Sale Date</th></tr></thead><tbody id="imeiRows"></tbody></table></div>
@@ -289,9 +289,9 @@ function pCalc(){let b=purchaseBase(),u=purchaseUnit(),q=num($('pQty').value);$(
 function readPurchaseImeiDetails(){try{return JSON.parse($('pImeiDetails').value||'{}')||{}}catch(e){return {}}}
 function syncPurchaseImeiDetails(){let details={};$('pImeiFields').querySelectorAll('.imei-device-card').forEach(card=>{let imei=card.querySelector('.p-imei-box')?.value.trim();if(!imei)return;let storage=card.querySelector('.p-imei-storage')?.value||'',color=card.querySelector('.p-imei-color')?.value.trim()||'',fault=card.querySelector('.p-imei-fault')?.value.trim()||'',battery=card.querySelector('.p-imei-battery')?.value.trim()||'';if(storage||color||fault||battery)details[imei]={storage,color,fault,battery}});$('pImeiDetails').value=JSON.stringify(details)}
 function renderPurchaseImeiFields(){
- let wrap=$('pImeiFields'),qty=Math.max(0,Math.min(500,Math.floor(num($('pQty').value)))),values=listImeis($('pImeis').value),details=readPurchaseImeiDetails();
+ let wrap=$('pImeiFields'),qty=Math.max(0,Math.min(500,Math.floor(num($('pQty').value)))),values=String($('pImeis').value||'').split(/\r?\n/),details=readPurchaseImeiDetails();
  if(!qty){wrap.innerHTML='<span class="hint">Enter Quantity first. IMEI boxes will appear according to the quantity.</span>';$('pImeis').value='';$('pImeiDetails').value='{}';return}
- wrap.innerHTML=Array.from({length:qty},(_,i)=>{let imei=values[i]||'',d=details[imei]||{};return '<div class="imei-device-card"><label>IMEI '+(i+1)+' of '+qty+'</label><input class="p-imei-box" type="text" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Enter 15-digit IMEI '+(i+1)+'" value="'+esc(imei)+'"><button type="button" class="imei-detail-toggle" data-imei-detail="'+i+'">＋ Details</button><div class="imei-device-details hidden" data-imei-panel="'+i+'"><div class="formgrid"><div class="field"><label>Storage</label><select class="p-imei-storage"><option value="">Select storage</option>'+['64 GB','128 GB','256 GB','512 GB','1 TB'].map(v=>'<option value="'+v+'"'+(d.storage===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div><div class="field"><label>Color</label><input class="p-imei-color" type="text" placeholder="Enter color" value="'+esc(d.color||'')+'"></div><div class="field"><label>Fault</label><input class="p-imei-fault" type="text" placeholder="No Fault / describe fault" value="'+esc(d.fault||'')+'"></div><div class="field"><label>Battery Health (%)</label><input class="p-imei-battery" type="number" min="0" max="100" step="1" placeholder="e.g. 92" value="'+esc(d.battery||'')+'"></div></div></div></div>'}).join('');
+ wrap.innerHTML=Array.from({length:qty},(_,i)=>{let imei=values[i]||'',d=details[imei]||{};return '<div class="imei-device-card"><label>Mobile '+(i+1)+' of '+qty+' · IMEI</label><input class="p-imei-box" type="text" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Enter 15-digit IMEI '+(i+1)+'" value="'+esc(imei)+'"><button type="button" class="imei-detail-toggle" data-imei-detail="'+i+'">− Hide Details</button><div class="imei-device-details" data-imei-panel="'+i+'"><div class="formgrid"><div class="field"><label>Storage</label><select class="p-imei-storage"><option value="">Select storage</option>'+['64 GB','128 GB','256 GB','512 GB','1 TB'].map(v=>'<option value="'+v+'"'+(d.storage===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div><div class="field"><label>Color</label><input class="p-imei-color" type="text" placeholder="Enter color" value="'+esc(d.color||'')+'"></div><div class="field"><label>Fault</label><input class="p-imei-fault" type="text" placeholder="No Fault / describe fault" value="'+esc(d.fault||'')+'"></div><div class="field"><label>Battery Health (%)</label><input class="p-imei-battery" type="number" min="0" max="100" step="1" placeholder="e.g. 92" value="'+esc(d.battery||'')+'"></div></div></div></div>'}).join('');
  wrap.querySelectorAll('.p-imei-box').forEach((el,i)=>{el.addEventListener('input',()=>{syncPurchaseImeiValues();syncPurchaseImeiDetails()});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();let next=wrap.querySelectorAll('.p-imei-box')[i+1];if(next)next.focus()}})});
  wrap.querySelectorAll('[data-imei-detail]').forEach(btn=>btn.addEventListener('click',()=>{let panel=wrap.querySelector('[data-imei-panel="'+btn.dataset.imeiDetail+'"]');panel.classList.toggle('hidden');btn.textContent=panel.classList.contains('hidden')?'＋ Details':'− Hide Details'}));
  wrap.querySelectorAll('.imei-device-details input,.imei-device-details select').forEach(el=>el.addEventListener('input',syncPurchaseImeiDetails));
@@ -512,7 +512,9 @@ function imeiInventory(){
  }));
  return rows;
 }
+let imeiSearchSubmitted=false;
 function renderImeiSearch(){
+ if(!imeiSearchSubmitted){$('imeiRows').innerHTML='<tr><td colspan="11" class="empty">Enter an IMEI / last 4 digits or customer name, then tap Search.</td></tr>';return}
  let q=($('imeiSearch')?.value||'').trim().toLowerCase(),c=($('imeiCustomerSearch')?.value||'').trim().toLowerCase();
  let rows=imeiInventory().filter(x=>(!q||x.imei.toLowerCase().includes(q)||x.imei.slice(-4)===q)&&(!c||x.customer.toLowerCase().includes(c)));
  $('imeiRows').innerHTML=rows.length?rows.map(x=>'<tr><td><b>'+esc(x.imei)+'</b></td><td class="'+(x.status==='In Stock'?'green':x.status==='Returned'?'red':'')+'">'+x.status+'</td><td>'+esc(x.bill)+'</td><td>'+esc(x.shipment)+'</td><td>'+esc(x.model)+'</td><td>'+esc(x.storage)+'</td><td>'+esc(x.color)+'</td><td>'+esc(x.fault)+'</td><td>'+esc(x.battery)+'</td><td>'+esc(x.customer||'—')+'</td><td>'+esc(x.date||'—')+'</td></tr>').join(''):'<tr><td colspan="11" class="empty">No matching IMEI records found</td></tr>';
@@ -520,11 +522,11 @@ function renderImeiSearch(){
 let imeiScanner=null;
 async function stopImeiCamera(){
  if(imeiScanner){try{await imeiScanner.stop();await imeiScanner.clear()}catch(e){}imeiScanner=null}
- $('imeiScanner').innerHTML='';
+ $('imeiScanner').innerHTML='';$('stopImeiScan').classList.add('hidden');
 }
-$('imeiSearch').addEventListener('input',renderImeiSearch);
-$('imeiCustomerSearch').addEventListener('input',renderImeiSearch);
-$('clearImeiSearch').onclick=()=>{$('imeiSearch').value='';$('imeiCustomerSearch').value='';renderImeiSearch();setStatus('imeiScanStatus','Search cleared.')};
+$('searchImeiButton').onclick=()=>{imeiSearchSubmitted=true;renderImeiSearch();setStatus('imeiScanStatus','Search completed.')};
+['imeiSearch','imeiCustomerSearch'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();imeiSearchSubmitted=true;renderImeiSearch();setStatus('imeiScanStatus','Search completed.')}}));
+$('clearImeiSearch').onclick=()=>{$('imeiSearch').value='';$('imeiCustomerSearch').value='';imeiSearchSubmitted=false;renderImeiSearch();setStatus('imeiScanStatus','Search cleared.')};
 $('stopImeiScan').onclick=()=>stopImeiCamera();
 $('startImeiScan').onclick=async()=>{
  await stopImeiCamera();
@@ -535,9 +537,9 @@ $('startImeiScan').onclick=async()=>{
   }
   imeiScanner=new Html5Qrcode('imeiScanner',{formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.ITF,Html5QrcodeSupportedFormats.QR_CODE]});
   await imeiScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:150}},async(decoded)=>{
-   $('imeiSearch').value=String(decoded).trim();renderImeiSearch();setStatus('imeiScanStatus','Scanned: '+decoded);await stopImeiCamera();
+   $('imeiSearch').value=String(decoded).trim();imeiSearchSubmitted=true;renderImeiSearch();setStatus('imeiScanStatus','Scanned: '+decoded);await stopImeiCamera();
   },()=>{});
-  setStatus('imeiScanStatus','Camera is active. Point it at the IMEI barcode.');
+  $('stopImeiScan').classList.remove('hidden');setStatus('imeiScanStatus','Camera is active. Point it at the IMEI barcode.');
  }catch(e){await stopImeiCamera();setStatus('imeiScanStatus','Camera could not start. Allow camera access and open this page over HTTPS. '+(e.message||''),false)}
 };
 
