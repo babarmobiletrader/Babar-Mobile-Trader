@@ -467,7 +467,7 @@ function renderSaleImeiChoices(){
  wrap.querySelectorAll('.s-imei-choice').forEach(el=>el.addEventListener('change',()=>{
   let chosen=[...wrap.querySelectorAll('.s-imei-choice:checked')],ids=[...new Set(chosen.map(x=>x.dataset.purchaseId))];
   if(ids.length>1){el.checked=false;setStatus('sStatus','Please select IMEIs from one purchase entry at a time.',false);return}
-  $('sImeis').value=chosen.map(x=>x.value).join('\\n');
+  $('sImeis').value=chosen.map(x=>x.value).join('\n');
   $('sQty').disabled=chosen.length>0;
   $('sQty').value=String(chosen.length||1);
   salePreview();
