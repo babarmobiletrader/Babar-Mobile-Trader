@@ -341,7 +341,7 @@ function printBillReport(bill){
  let ps=db.purchases.filter(p=>p.bill===bill),ids=ps.map(p=>p.id),ss=db.sales.filter(s=>ids.includes(s.purchaseId));
  if(!ps.length){alert('Purchase bill not found.');return}
  let purchased=ps.reduce((a,p)=>a+num(p.qty),0),sold=ss.reduce((a,s)=>a+num(s.qty),0),returned=ps.reduce((a,p)=>a+returnedQty(p),0),remaining=ps.reduce((a,p)=>a+stockFor(p),0);
- let base=ps.reduce((a,p)=>a+num(p.base??(num(p.unit)-num(p.duty))*num(p.qty)),0);
+ let base=ps.reduce((a,p)=>a+num(p.base??(num(p.unit)-num(p.duty)))*num(p.qty),0);
  let duty=ps.reduce((a,p)=>a+num(p.duty)*num(p.qty),0),landed=ps.reduce((a,p)=>a+num(p.total),0);
  let sales=ss.reduce((a,s)=>a+num(s.total),0),cogs=ss.reduce((a,s)=>a+saleCost(s),0),profit=sales-cogs;
  let received=ss.reduce((a,s)=>a+receivedFor(s),0),customerDue=Math.max(0,sales-received);
