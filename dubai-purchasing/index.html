@@ -595,6 +595,7 @@ document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click
 document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.book!==activeBook)activateBook(b.dataset.book)}));
 syncBookUI();
 initFirebase();
+document.querySelectorAll('input[type="date"]').forEach(el=>{if(!el.value)el.value=today()});
 $('monthFilter').value=today().slice(0,7);$('cbDate').value=today();$('exDate').value=today();$('wdDate').value=today();$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('srDate').value=today();$('spDate').value=today();$('dpDate').value=today();pCalc();render();
 </script>
 </body></html>
