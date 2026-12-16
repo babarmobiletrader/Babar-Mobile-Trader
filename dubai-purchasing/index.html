@@ -398,9 +398,9 @@ function setupReportPrintButtons(){
  ['#purchase .panel.subpanel','Purchase Shipments'],['#sales .panel.subpanel','Sales Records'],['#salesReturns .panel.subpanel','Sales Return History'],
  ['#shopkeeperDashboard','Shopkeeper Account Statement'],['#payments .panel.subpanel','Payment Received Invoices'],
  ['#supplier .panel.subpanel','Supplier Bill Summary'],['#supplier .cols.subpanel .panel:first-child','Purchase Return Invoices'],['#supplier .cols.subpanel .panel:last-child','Supplier Payment Receipts'],
- ['#supplier .panel.subpanel:last-child','Duty & Customs Account'],['#cashBank .panel.subpanel:first-of-type','Cash & Bank Account Balances'],['#cashBank .panel.subpanel:last-of-type','Cash & Bank Transaction History']
+ ['#supplier .panel.subpanel:last-child','Duty & Customs Account'],['#cbAccountRows','Cash & Bank Account Balances'],['#cbTransactionRows','Cash & Bank Transaction History']
  ];
- specs.forEach(([selector,title])=>{let target=document.querySelector(selector);if(!target||target.dataset.reportPrintReady)return;target.dataset.reportPrintReady='1';let h=target.querySelector('.sectionhead')||target.querySelector('h2')?.parentElement||target;let btn=document.createElement('button');btn.type='button';btn.className='small';btn.textContent='Print / PDF';btn.dataset.printReport='1';btn.dataset.printTitle=title;btn.style.marginLeft='8px';h.appendChild(btn);});
+ specs.forEach(([selector,title])=>{let found=document.querySelector(selector),target=found?.matches('tbody')?found.closest('.panel'):found;if(!target||target.dataset.reportPrintReady)return;target.dataset.reportPrintReady='1';let h=target.querySelector('.sectionhead')||target.querySelector('h2')?.parentElement||target;let btn=document.createElement('button');btn.type='button';btn.className='small';btn.textContent='Print / PDF';btn.dataset.printReport='1';btn.dataset.printTitle=title;btn.style.marginLeft='8px';h.appendChild(btn);});
 }
 function render(){
  renderCustomerSuggestions();renderShopkeeperDashboard();renderCashBank();
