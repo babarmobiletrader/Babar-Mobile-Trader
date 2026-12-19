@@ -32,7 +32,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <div class="wrap">
 <div class="bookSwitch" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button type="button" class="primary" data-book="INTERNATIONAL">Dubai / International Book</button><button type="button" data-book="PKR">Pakistan / PKR Book</button></div>
 <nav>
-<button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="expenses">Bill Expenses</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="salesReturns">Sales Return</button><button class="tab" data-tab="shopkeeperDashboard">Shopkeeper Dashboard</button><button class="tab" data-tab="mergeShopkeepers">Merge Shopkeepers</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="cashBank">Cash & Bank</button><button class="tab" data-tab="backup">Backup</button>
+<button class="tab active" data-tab="dashboard">Main Dashboard</button><button class="tab" data-tab="purchaseDashboard">Purchase Dashboard</button><button class="tab" data-tab="salesDashboard">Sales Dashboard</button><button class="tab" data-tab="receivables">Receivables</button><button class="tab" data-tab="expenses">Bill Expenses</button><button class="tab" data-tab="partnership">Partnership</button><button class="tab" data-tab="imei">IMEI Search & Scan</button><button class="tab" data-tab="purchase">Purchase Entry</button><button class="tab" data-tab="sales">Sales Entry</button><button class="tab" data-tab="salesReturns">Sales Return</button><button class="tab" data-tab="shopkeeperDashboard">Shopkeeper Dashboard</button><button class="tab" data-tab="mergeShopkeepers">Merge Shopkeepers</button><button class="tab" data-tab="payments">Payment Received</button><button class="tab" data-tab="supplier">Supplier / Duty</button><button class="tab" data-tab="bills">Bills & Shipments</button><button class="tab" data-tab="cashBank">Cash & Bank</button><button class="tab" data-tab="backup">Backup</button>
 </nav>
 <section id="dashboard">
 <div class="grid">
@@ -65,6 +65,18 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
  </div>
  <div class="panel"><h2>Sales Bill Dashboard</h2><div class="tablewrap"><table><thead><tr><th>Bill</th><th>Shipment</th><th>Invoices</th><th>Units Sold</th><th>Sales</th><th>COGS</th><th>Gross Profit</th></tr></thead><tbody id="salesDashRows"></tbody></table></div></div>
  <div class="panel subpanel"><h2>Sales Details — Customer & Mobile Wise</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Customer / Shopkeeper</th><th>Model</th><th>Qty</th><th>Sale Total</th><th>Received</th><th>Due</th></tr></thead><tbody id="salesDetailDashRows"></tbody></table></div></div>
+</section>
+<section id="receivables" class="hidden">
+ <div class="grid">
+  <div class="kpi"><span>Total Receivables</span><strong id="rcTotal">Rs. 0</strong><em>Outstanding customer balances</em></div>
+  <div class="kpi"><span>Customers with Due</span><strong id="rcCustomers">0</strong><em>Names with unpaid balances</em></div>
+  <div class="kpi"><span>Unpaid Invoices</span><strong id="rcInvoices">0</strong><em>Invoices with remaining balance</em></div>
+ </div>
+ <div class="panel"><div class="sectionhead"><h2>Customer-wise Payment to Collect</h2><button class="small" data-print-report="1" data-print-title="Customer Receivables">Print / PDF</button></div>
+  <div class="field" style="max-width:360px;margin-bottom:10px"><label>Search Customer / Shopkeeper</label><input id="rcSearch" placeholder="Type a name to search"></div>
+  <div class="tablewrap"><table><thead><tr><th>Customer / Shopkeeper</th><th>Account Type</th><th>Unpaid Invoices</th><th class="right">Total Receivable</th></tr></thead><tbody id="receivableRows"></tbody></table></div>
+  <p class="hint">Balances are calculated automatically from sales, returns, post-sale discounts and received payments. Fully paid accounts are not shown.</p>
+ </div>
 </section>
 <section id="expenses" class="hidden">
  <div class="panel"><h2>Add Bill Expense</h2><div class="formgrid">
@@ -350,6 +362,14 @@ function dealStats(name){let ps=dealPurchases(name),ids=ps.map(p=>p.id),ss=db.sa
 function dealIsClosed(name){return db.closedDeals.some(d=>d.name===name)}
 function closeDeal(name){let st=dealStats(name);if(st.stock>0||st.supplierDue>0.005||st.dutyDue>0.005){alert('This deal cannot be closed yet. Sell/return all remaining stock and clear supplier and duty balances first. Remaining stock: '+st.stock+'; supplier payable: '+fmt(st.supplierDue)+'; duty payable: '+fmt(st.dutyDue));return}if(!confirm('Close '+name+'? The final net profit will remain in the reports.'))return;db.closedDeals.push({name,closedAt:today(),profit:st.profit});persist()}
 function allNetProfit(){let sales=db.sales.reduce((a,s)=>a+netSaleTotal(s),0),cogs=db.sales.reduce((a,s)=>a+saleCost(s),0),expenses=db.expenses.reduce((a,e)=>a+num(e.amount),0);return sales-cogs-expenses}
+function renderReceivables(){
+ let groups=new Map();
+ db.sales.forEach(s=>{let due=Math.max(0,netSaleTotal(s)-receivedFor(s));if(due<=0.005)return;let name=String(s.customer||'Unnamed Customer').trim()||'Unnamed Customer',key=name.toLocaleLowerCase();if(!groups.has(key))groups.set(key,{name,due:0,invoices:0,types:new Set()});let g=groups.get(key);g.due+=due;g.invoices++;g.types.add((s.saleType||'shopkeeper')==='walking'?'Walking Customer':'Shopkeeper');});
+ let rows=[...groups.values()].sort((a,b)=>b.due-a.due),q=($('rcSearch')?.value||'').trim().toLocaleLowerCase(),shown=rows.filter(x=>x.name.toLocaleLowerCase().includes(q));
+ $('rcTotal').textContent=fmt(rows.reduce((a,x)=>a+x.due,0));$('rcCustomers').textContent=rows.length;$('rcInvoices').textContent=rows.reduce((a,x)=>a+x.invoices,0);
+ $('receivableRows').innerHTML=shown.length?shown.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc([...x.types].join(' / '))+'</td><td>'+x.invoices+'</td><td class="num red">'+fmt(x.due)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">'+(rows.length?'No matching customer found':'No outstanding customer payments')+'</td></tr>';
+}
+$('rcSearch').addEventListener('input',renderReceivables);
 function renderExtraDashboards(){
  let t=totals(),net=allNetProfit();$('pdPurchase').textContent=fmt(t.purchase);$('pdPaid').textContent=fmt(t.supplierPaid);$('pdDue').textContent=fmt(t.supplierDue);$('pdStock').textContent=t.stock;
  let bills=billNames();$('purchaseDashRows').innerHTML=bills.length?bills.map(b=>{let ps=db.purchases.filter(p=>p.bill===b);return '<tr><td>'+esc(b)+'</td><td>'+esc([...new Set(ps.map(p=>p.dealName).filter(Boolean))].join(', ')||'—')+'</td><td>'+ps.reduce((a,p)=>a+p.qty,0)+'</td><td>'+ps.reduce((a,p)=>a+stockFor(p),0)+'</td><td>'+fmt(billNet(b))+'</td><td>'+fmt(billSupplierPaid(b))+'</td><td>'+fmt(billDue(b))+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">No purchase bills yet</td></tr>';
@@ -440,7 +460,7 @@ function setupReportPrintButtons(){
  specs.forEach(([selector,title])=>{let found=document.querySelector(selector),target=found?.matches('tbody')?found.closest('.panel'):found;if(!target||target.dataset.reportPrintReady)return;target.dataset.reportPrintReady='1';let h=target.querySelector('.sectionhead')||target.querySelector('h2')?.parentElement||target;let btn=document.createElement('button');btn.type='button';btn.className='small';btn.textContent='Print / PDF';btn.dataset.printReport='1';btn.dataset.printTitle=title;btn.style.marginLeft='8px';h.appendChild(btn);});
 }
 function render(){
- renderCustomerSuggestions();renderShopkeeperDashboard();renderCashBank();
+ renderCustomerSuggestions();renderShopkeeperDashboard();renderReceivables();renderCashBank();
  const t=totals(),expenses=db.expenses.reduce((a,e)=>a+num(e.amount),0),netProfit=t.profit-expenses,totalAedPurchase=Math.max(0,db.purchases.filter(p=>p.currency==='AED').reduce((a,p)=>a+num(p.price)*num(p.qty),0)-db.returns.reduce((a,r)=>{let p=db.purchases.find(x=>x.id===r.purchaseId);return a+(p&&p.currency==='AED'?num(p.price)*num(r.qty):0)},0));[['kStockCost',fmt(t.stockCost)],['kPurchase',fmt(t.purchase)],['kSales',fmt(t.sales)],['kReceived',fmt(t.received)],['kReceivable',fmt(t.receivable)],['kReturns',fmt(t.returns)],['kSupplierPaid',fmt(t.supplierPaid)],['kSupplierDue',fmt(t.supplierDue)],['kDutyCost',fmt(t.dutyCost)],['kDutyPaid',fmt(t.dutyPaid)],['kDutyDue',fmt(t.dutyDue)],['kCogs',fmt(t.cogs)],['kProfit',fmt(t.profit)],['kExpenses',fmt(expenses)],['kNetProfit',fmt(netProfit)]].forEach(([k,v])=>$(k).textContent=v);$('kAedPurchase').textContent='AED '+totalAedPurchase.toLocaleString('en-PK',{maximumFractionDigits:2});
  $('kProfit').className=t.profit>=0?'green':'red';$('kNetProfit').className=netProfit>=0?'green':'red';
  renderDashBills();renderMonth();renderImeiSearch();renderPurchases();renderSales();renderSalesReturns();renderExtraDashboards();renderPaySelector();renderPayments();renderBillDetails();refreshSaleSelectors();renderSupplierAccounts();renderDutyAccounts();refreshReturnSelectors();refreshSupplierPaymentSelector();refreshDutyPaymentSelector();
@@ -687,7 +707,7 @@ $('startImeiScan').onclick=async()=>{
  }catch(e){await stopImeiCamera();setStatus('imeiScanStatus','Camera could not start. Allow camera access and open this page over HTTPS. '+(e.message||''),false)}
 };
 
-document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','expenses','partnership','imei','purchase','sales','salesReturns','shopkeeperDashboard','mergeShopkeepers','payments','supplier','bills','cashBank','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','receivables','expenses','partnership','imei','purchase','sales','salesReturns','shopkeeperDashboard','mergeShopkeepers','payments','supplier','bills','cashBank','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
 document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.book!==activeBook)activateBook(b.dataset.book)}));
 syncBookUI();
 initFirebase();
