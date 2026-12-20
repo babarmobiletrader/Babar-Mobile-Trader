@@ -29,7 +29,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
  </div>
 </section>
 <div id="softwareShell" class="hidden">
-<header><div><h1 id="appTitle">Dubai / International Purchasing</h1><p id="appSubtitle">International book · Foreign currency · Conversion · Duty · Shipment · Sales</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pill" id="cloudState">Connecting…</span><button id="softwareSignOut" style="background:#fff;color:#17324f">Sign Out</button></div></header>
+<header><div><h1 id="appTitle">Dubai / International Purchasing</h1><p id="appSubtitle">International book · Foreign currency · Conversion · Duty · Shipment · Sales</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="mainDateTime" class="pill" style="font-variant-numeric:tabular-nums;line-height:1.5;text-align:center;min-width:150px">--/--/---- · --:--:--</span><span class="pill" id="cloudState">Connecting…</span><button id="softwareSignOut" style="background:#fff;color:#17324f">Sign Out</button></div></header>
 <div class="wrap">
 <div class="bookSwitch" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button type="button" class="primary" data-book="INTERNATIONAL">Dubai / International Book</button><button type="button" data-book="PKR">Pakistan / PKR Book</button></div>
 <nav>
@@ -770,6 +770,8 @@ $('startImeiScan').onclick=async()=>{
 
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','receivables','expenses','partnership','imei','purchase','sales','salesReturns','shopkeeperDashboard','mergeShopkeepers','payments','supplier','bills','cashBank','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
 document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.book;if(target===activeBook)return;if(target==='PKR'&&!pkrBookUnlocked){showPkrPasswordGate();return}activateBook(target)}));
+function updateMainDateTime(){const el=$('mainDateTime');if(!el)return;const now=new Date();const date=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});el.textContent=date+' · '+time}
+updateMainDateTime();setInterval(updateMainDateTime,1000);
 syncBookUI();
 initFirebase();
 document.querySelectorAll('input[type="date"]').forEach(el=>{if(!el.value)el.value=today()});
