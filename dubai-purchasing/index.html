@@ -23,7 +23,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
   <p>Sign in to access your purchasing, sales, IMEI and shipment records. Your data syncs securely with Firebase.</p>
   <div class="loginField"><label for="loginEmail">Email Address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your email"></div>
   <div class="loginField"><label for="loginPassword">Password</label><div class="loginPasswordWrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" id="toggleLoginPassword" class="loginPasswordToggle" aria-label="Show password" aria-pressed="false" title="Show password">👁</button></div></div>
-  <div class="loginActions"><button class="primary" id="loginSignIn">Sign In</button><button id="loginSignUp">Create Account</button><button id="loginReset">Forgot Password</button></div>
+  <div class="loginActions"><button class="primary" id="loginSignIn">Sign In</button><button id="loginReset">Forgot Password</button></div>
   <div id="loginStatus" class="loginStatus" role="status"></div>
  </div>
 </section>
@@ -296,7 +296,6 @@ function initFirebase(){
   const loginMessage=(m,bad=false)=>{$('loginStatus').textContent=m;$('loginStatus').style.color=bad?'var(--red)':'var(--green)'};
   $('toggleLoginPassword').onclick=()=>{const field=$('loginPassword'),btn=$('toggleLoginPassword'),show=field.type==='password';field.type=show?'text':'password';btn.textContent=show?'🙈':'👁';btn.setAttribute('aria-label',show?'Hide password':'Show password');btn.setAttribute('title',show?'Hide password':'Show password');btn.setAttribute('aria-pressed',String(show))};
   $('loginSignIn').onclick=()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){loginMessage('Enter your email and password.',true);return}auth.signInWithEmailAndPassword(email,password).catch(e=>loginMessage(e.message,true))};
-  $('loginSignUp').onclick=()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||password.length<6){loginMessage('Enter a valid email and a password with at least 6 characters.',true);return}auth.createUserWithEmailAndPassword(email,password).catch(e=>loginMessage(e.message,true))};
   $('loginReset').onclick=()=>{const email=$('loginEmail').value.trim();if(!email){loginMessage('Enter your email address first.',true);return}auth.sendPasswordResetEmail(email).then(()=>loginMessage('Password reset email sent.')).catch(e=>loginMessage(e.message,true))};
   $('softwareSignOut').onclick=()=>auth.signOut().catch(e=>alert('Sign out failed: '+e.message));
   auth.onAuthStateChanged(async user=>{
