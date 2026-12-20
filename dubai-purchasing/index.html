@@ -13,6 +13,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 #loginScreen{max-width:470px;margin:55px auto;padding:0 15px}.loginCard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:0 5px 20px #18395b0d}.loginCard h2{margin:0 0 7px;font-size:21px}.loginCard p{color:var(--muted);font-size:13px;margin:0 0 18px}.loginField{display:flex;flex-direction:column;gap:6px;margin:13px 0}.loginField label{font-size:13px;font-weight:650;color:#4b5c70}.loginField input{width:100%;padding:12px;border:1px solid #cfd9e5;border-radius:9px;font:inherit}.loginActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.loginStatus{min-height:20px;margin-top:13px;font-size:13px;color:var(--green)}@media(max-width:480px){#loginScreen{margin:25px auto}.loginCard{padding:18px}}
 
 /* Keep Payment Received Invoices compact and align every column with its data. */\n#payments .payment-invoices-table{min-width:0;width:100%;table-layout:fixed}#payments .payment-invoices-table th,#payments .payment-invoices-table td{padding:7px 5px;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}#payments .payment-invoices-table td:nth-child(5),#payments .payment-invoices-table td:nth-child(6){white-space:nowrap}#payments .payment-invoices-table td:nth-child(7){font-size:11px;line-height:1.3}#payments .payment-invoices-table td:last-child{white-space:normal}#payments .payment-invoices-table td:last-child button{display:inline-block;margin:2px 3px 2px 0;padding:6px 7px;font-size:11px}
+.pkrGate{position:fixed;inset:0;z-index:9999;background:#102b50b8;display:flex;align-items:center;justify-content:center;padding:16px}.pkrGate.hidden{display:none!important}.pkrGateCard{width:min(100%,420px);background:#fff;border-radius:15px;padding:22px;box-shadow:0 12px 40px #0004}
 </style>
 </head>
 <body>
@@ -283,6 +284,12 @@ function readBooks(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return
 let bookState=readBooks(),activeBook=bookState.activeBook,db=bookState[activeBook],cashBank=normalizeCashBank(bookState.cashBank);
 function booksSnapshot(){bookState[activeBook]=db;return {version:7,activeBook,books:{INTERNATIONAL:bookState.INTERNATIONAL,PKR:bookState.PKR},cashBank}}
 function activateBook(which){if(which!=='PKR'&&which!=='INTERNATIONAL')return;bookState[activeBook]=db;activeBook=which;db=bookState[activeBook];bookState.activeBook=activeBook;['pBill','pShipment','pDeal','pModel','pSeller','pPrice','pRate','pDuty','pQty','pImeis'].forEach(k=>$(k).value='');['sCustomer','sPrice','sPaid','sImeis'].forEach(k=>$(k).value='');$('sQty').value='1';$('pDate').value=today();$('sDate').value=today();$('sModel').value='';$('sShipment').value='';$('sBill').value='';syncBookUI();persist()}
+let pkrBookUnlocked=false;
+const PKR_BOOK_PASSWORD_HASH='63cd43e56b432c802b16607afae0f33bae7a3b93dcf3dd511ae5d3539844bdd0';
+function showPkrPasswordGate(){$('pkrBookPassword').value='';$('pkrGateStatus').textContent='';$('pkrPasswordGate').classList.remove('hidden');$('pkrBookPassword').focus()}
+function hidePkrPasswordGate(){$('pkrPasswordGate').classList.add('hidden');$('pkrBookPassword').value='';$('pkrGateStatus').textContent=''}
+async function unlockPkrBook(){const value=$('pkrBookPassword').value;if(!value){$('pkrGateStatus').textContent='Enter the PKR Book password.';return}try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');if(hash!==PKR_BOOK_PASSWORD_HASH){$('pkrGateStatus').textContent='Incorrect password. Please try again.';$('pkrBookPassword').value='';return}pkrBookUnlocked=true;hidePkrPasswordGate();activateBook('PKR')}catch(err){$('pkrGateStatus').textContent='Password check unavailable. Please use HTTPS.'}}
+$('pkrBookUnlock').onclick=unlockPkrBook;$('pkrBookCancel').onclick=hidePkrPasswordGate;$('pkrBookPassword').addEventListener('keydown',e=>{if(e.key==='Enter')unlockPkrBook()});
 let firebaseReady=false,cloudReady=false,cloudUser=null,cloudUnsubscribe=null,cloudWriteQueue=Promise.resolve();
 function cloudConfigured(){let c=window.DUBAI_FIREBASE_CONFIG;return !!(c&&c.apiKey&&c.authDomain&&c.projectId&&c.appId&&!JSON.stringify(c).includes('PASTE_'))}
 function saveCloud(){if(!firebaseReady||!cloudReady||!cloudUser)return;let snapshot=JSON.parse(JSON.stringify(booksSnapshot()));cloudWriteQueue=cloudWriteQueue.then(()=>firebase.firestore().collection('dubaiPurchasingUsers').doc(cloudUser.uid).set({data:snapshot,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})).then(()=>{$('cloudState').textContent='Cloud synced';}).catch(e=>{$('cloudState').textContent='Cloud sync issue';console.warn('Firebase sync failed',e)});}
@@ -300,17 +307,17 @@ function initFirebase(){
   $('softwareSignOut').onclick=()=>auth.signOut().catch(e=>alert('Sign out failed: '+e.message));
   auth.onAuthStateChanged(async user=>{
    if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}
-   cloudUser=user;cloudReady=false;
+   cloudUser=user;cloudReady=false;pkrBookUnlocked=false;
    if(!user){$('softwareShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginPassword').value='';loginMessage('Please sign in to continue.');document.body.style.visibility='visible';return}
    $('loginScreen').classList.add('hidden');$('softwareShell').classList.remove('hidden');$('cloudState').textContent='Connecting to Firebase…';
    try{
     let snap=await docRef(user.uid).get();
     if(snap.exists&&snap.data().data){bookState=loadBooks(snap.data().data);activeBook=bookState.activeBook;db=bookState[activeBook];localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));}
     else {bookState={INTERNATIONAL:emptyDB(),PKR:emptyDB(),activeBook:'INTERNATIONAL'};activeBook='INTERNATIONAL';db=bookState.INTERNATIONAL;localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));await docRef(user.uid).set({data:booksSnapshot(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
-    cloudReady=true;syncBookUI();render();$('cloudState').textContent='Cloud synced';document.body.style.visibility='visible';
+    if(activeBook==='PKR'){activeBook='INTERNATIONAL';bookState.activeBook=activeBook;db=bookState.INTERNATIONAL;}cloudReady=true;syncBookUI();render();$('cloudState').textContent='Cloud synced';document.body.style.visibility='visible';persist();
     cloudUnsubscribe=docRef(user.uid).onSnapshot(s=>{
      if(!s.exists||!s.data().data)return;
-     bookState=loadBooks(s.data().data);activeBook=bookState.activeBook;db=bookState[activeBook];localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));syncBookUI();render();
+     bookState=loadBooks(s.data().data);activeBook='INTERNATIONAL';bookState.activeBook=activeBook;db=bookState.INTERNATIONAL;localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));syncBookUI();render();
     },e=>{$('cloudState').textContent='Live sync issue';console.warn('Firebase live sync issue',e)});
    }catch(e){$('cloudState').textContent='Cloud connection error';document.body.style.visibility='visible';alert('Firebase could not load records: '+e.message)}
   });
@@ -749,10 +756,11 @@ $('startImeiScan').onclick=async()=>{
 };
 
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','purchaseDashboard','salesDashboard','receivables','expenses','partnership','imei','purchase','sales','salesReturns','shopkeeperDashboard','mergeShopkeepers','payments','supplier','bills','cashBank','backup'].forEach(k=>$(k).classList.toggle('hidden',k!==b.dataset.tab));render()}));
-document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.book!==activeBook)activateBook(b.dataset.book)}));
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.book;if(target===activeBook)return;if(target==='PKR'&&!pkrBookUnlocked){showPkrPasswordGate();return}activateBook(target)}));
 syncBookUI();
 initFirebase();
 document.querySelectorAll('input[type="date"]').forEach(el=>{if(!el.value)el.value=today()});
 $('adjustDate').value=today();$('monthFilter').value=today().slice(0,7);$('cbDate').value=today();$('exDate').value=today();$('wdDate').value=today();$('monthFilter').addEventListener('change',renderMonth);$('pDate').value=today();$('sDate').value=today();$('payDate').value=today();$('rDate').value=today();$('srDate').value=today();$('spDate').value=today();$('dpDate').value=today();pCalc();render();
 </script>
+<div id="pkrPasswordGate" class="pkrGate hidden" role="dialog" aria-modal="true"><div class="pkrGateCard"><h2>Pakistan / PKR Book Password</h2><p>Enter the separate password to open the Pakistan / PKR Book.</p><div class="loginField"><label for="pkrBookPassword">Password</label><input id="pkrBookPassword" type="password" autocomplete="off" placeholder="Enter PKR Book password"></div><div class="loginActions"><button type="button" class="primary" id="pkrBookUnlock">Unlock PKR Book</button><button type="button" id="pkrBookCancel">Cancel</button></div><div id="pkrGateStatus" class="loginStatus" role="status"></div></div></div>
 </body></html>
