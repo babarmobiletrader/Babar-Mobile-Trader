@@ -68,7 +68,9 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 </section>
 <section id="receivables" class="hidden">
  <div class="grid">
-  <div class="kpi"><span>Total Receivables</span><strong id="rcTotal">Rs. 0</strong><em>Outstanding customer balances</em></div>
+  <div class="kpi"><span>Sale Receivable</span><strong id="rcSaleTotal">Rs. 0</strong><em>Outstanding from sales only</em></div>
+  <div class="kpi"><span>Old Balance Receivable</span><strong id="rcOldTotal">Rs. 0</strong><em>Outstanding opening balances only</em></div>
+  <div class="kpi"><span>Total Receivables</span><strong id="rcTotal">Rs. 0</strong><em>Sale + Old Balance</em></div>
   <div class="kpi"><span>Customers with Due</span><strong id="rcCustomers">0</strong><em>Names with unpaid balances</em></div>
   <div class="kpi"><span>Unpaid Invoices</span><strong id="rcInvoices">0</strong><em>Invoices with remaining balance</em></div>
  </div>
@@ -382,7 +384,7 @@ function renderReceivables(){
  db.sales.forEach(s=>{let due=Math.max(0,netSaleTotal(s)-receivedFor(s));if(due<=0.005)return;let name=String(s.customer||'Unnamed Customer').trim()||'Unnamed Customer',key=name.toLocaleLowerCase();if(!groups.has(key))groups.set(key,{name,due:0,oldDue:0,invoices:0,types:new Set()});let g=groups.get(key);g.due+=due;g.invoices++;g.types.add((s.saleType||'shopkeeper')==='walking'?'Walking Customer':'Shopkeeper');});
  (db.shopkeeperOldBalances||[]).forEach(b=>{let name=String(b.shopkeeper||'').trim(),key=name.toLocaleLowerCase(),paid=(db.shopkeeperOldPayments||[]).filter(p=>p.shopkeeper.toLowerCase()===key&&!p.reversed).reduce((a,p)=>a+num(p.amount),0),oldDue=Math.max(0,num(b.amount)-paid);if(!name||oldDue<=0.005)return;if(!groups.has(key))groups.set(key,{name,due:0,oldDue:0,invoices:0,types:new Set()});let g=groups.get(key);g.due+=oldDue;g.oldDue+=oldDue;g.types.add('Shopkeeper · Old Balance');});
  let rows=[...groups.values()].sort((a,b)=>b.due-a.due),q=($('rcSearch')?.value||'').trim().toLocaleLowerCase(),shown=rows.filter(x=>x.name.toLocaleLowerCase().includes(q));
- $('rcTotal').textContent=fmt(rows.reduce((a,x)=>a+x.due,0));$('rcCustomers').textContent=rows.length;$('rcInvoices').textContent=rows.reduce((a,x)=>a+x.invoices,0);
+ let saleReceivable=rows.reduce((a,x)=>a+x.due-x.oldDue,0),oldReceivable=rows.reduce((a,x)=>a+x.oldDue,0);$('rcSaleTotal').textContent=fmt(saleReceivable);$('rcOldTotal').textContent=fmt(oldReceivable);$('rcTotal').textContent=fmt(saleReceivable+oldReceivable);$('rcCustomers').textContent=rows.length;$('rcInvoices').textContent=rows.reduce((a,x)=>a+x.invoices,0);
  $('receivableRows').innerHTML=shown.length?shown.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc([...x.types].join(' / '))+'</td><td>'+x.invoices+'</td><td class="num">'+fmt(x.oldDue)+'</td><td class="num red">'+fmt(x.due)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">'+(rows.length?'No matching customer found':'No outstanding customer payments')+'</td></tr>';
 }
 $('rcSearch').addEventListener('input',renderReceivables);
