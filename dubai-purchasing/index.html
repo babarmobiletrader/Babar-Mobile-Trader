@@ -318,7 +318,7 @@ function initFirebase(){
     if(activeBook==='PKR'){activeBook='INTERNATIONAL';bookState.activeBook=activeBook;db=bookState.INTERNATIONAL;}cloudReady=true;syncBookUI();render();$('cloudState').textContent='Cloud synced';document.body.style.visibility='visible';persist();
     cloudUnsubscribe=docRef(user.uid).onSnapshot(s=>{
      if(!s.exists||!s.data().data)return;
-     bookState=loadBooks(s.data().data);activeBook='INTERNATIONAL';bookState.activeBook=activeBook;db=bookState.INTERNATIONAL;localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));syncBookUI();render();
+     const selectedBook=activeBook;bookState=loadBooks(s.data().data);activeBook=selectedBook;bookState.activeBook=activeBook;db=bookState[activeBook];localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));syncBookUI();render();
     },e=>{$('cloudState').textContent='Live sync issue';console.warn('Firebase live sync issue',e)});
    }catch(e){$('cloudState').textContent='Cloud connection error';document.body.style.visibility='visible';alert('Firebase could not load records: '+e.message)}
   });
