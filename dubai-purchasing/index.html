@@ -72,6 +72,8 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
   <div class="kpi"><span>Sale Receivable Outstanding Balance</span><strong id="rcSaleDue">Rs. 0</strong></div>
   <div class="kpi"><span>Old Balance Outstanding</span><strong id="rcOldTotal">Rs. 0</strong></div>
   <div class="kpi"><span>Total Outstanding Balance</span><strong id="rcTotal">Rs. 0</strong></div>
+  <div class="kpi"><span>Warehouse Stock Cost (Unsold)</span><strong id="rcStockCost">Rs. 0</strong></div>
+  <div class="kpi"><span>Total Stock + Outstanding Balance</span><strong id="rcStockAndDue">Rs. 0</strong></div>
  </div>
  <div class="panel">
   <div class="sectionhead"><h2>Shopkeeper Outstanding Balances</h2><button class="small" data-print-report="1" data-print-title="Shopkeeper Outstanding Balances">Print / PDF</button></div>
@@ -408,7 +410,9 @@ function renderReceivables(){
  let rows=[...groups.values()].map(x=>({...x,total:x.saleDue+x.oldDue})).sort((a,b)=>b.total-a.total);
  let q=($('rcSearch')?.value||'').trim().toLocaleLowerCase(),shown=rows.filter(x=>x.name.toLocaleLowerCase().includes(q));
  let saleDue=rows.reduce((a,x)=>a+x.saleDue,0),oldDue=rows.reduce((a,x)=>a+x.oldDue,0);
- $('rcSaleDue').textContent=fmt(saleDue);$('rcOldTotal').textContent=fmt(oldDue);$('rcTotal').textContent=fmt(saleDue+oldDue);
+ let outstanding=saleDue+oldDue,warehouseStockCost=totals().stockCost;
+ $('rcSaleDue').textContent=fmt(saleDue);$('rcOldTotal').textContent=fmt(oldDue);$('rcTotal').textContent=fmt(outstanding);
+ $('rcStockCost').textContent=fmt(warehouseStockCost);$('rcStockAndDue').textContent=fmt(warehouseStockCost+outstanding);
  $('receivableRows').innerHTML=shown.length?shown.map(x=>{let note=(db.shopkeeperOldBalances||[]).find(b=>String(b.shopkeeper||'').trim().toLowerCase()===x.name.toLowerCase())?.notes||'';return '<tr><td><b>'+esc(x.name)+'</b></td><td class="num">'+fmt(x.saleDue)+'</td><td class="num">'+fmt(x.oldDue)+'</td><td>'+esc(note||'—')+'</td><td class="num red">'+fmt(x.total)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">'+(rows.length?'No matching shopkeeper found':'No outstanding balances')+'</td></tr>';
  let history=(db.shopkeeperOldPayments||[]).slice().sort(comparePaymentDateTimeNewest);
  $('rcOldPaymentRows').innerHTML=history.length?history.map(p=>'<tr><td>'+esc(displayDate(p.date))+'<br>'+recordedTime(p.recordedAt)+'</td><td>'+esc(p.receiptNo||'—')+(p.reversed?' <span class="red">(Cancelled)</span>':'')+'</td><td>'+esc(p.shopkeeper||'—')+'</td><td>'+esc(p.method||'Cash')+(p.bankAccount?' · '+esc(p.bankAccount):'')+(p.receivedBy?' · '+esc(p.receivedBy):'')+'</td><td>'+esc(p.notes||'—')+'</td><td class="num">'+fmt(p.amount)+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">No Old Balance payments received</td></tr>';
