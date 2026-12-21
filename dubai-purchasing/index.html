@@ -577,7 +577,7 @@ async function shareSingleSalesInvoice(s){
  let status=$('sStatus'),name='BMT-Sales-Invoice-'+String(s.invoiceNo||s.id).replace(/[^a-z0-9_-]/gi,'-')+'.pdf',holder=null;
  try{
   if(!window.html2pdf){await new Promise((resolve,reject)=>{let sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('PDF library could not load'));document.head.appendChild(sc)})}
-  holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:820px;background:#fff;z-index:-1;';holder.innerHTML=buildSalesInvoiceHtml(s).replace(/^[\\s\\S]*?<body[^>]*>/i,'').replace(/<\\/body>[\\s\\S]*$/i,'');
+  holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:820px;background:#fff;z-index:-1;';let parsed=new DOMParser().parseFromString(buildSalesInvoiceHtml(s),'text/html');holder.innerHTML=parsed.body.innerHTML;
   document.body.appendChild(holder);let node=holder.querySelector('.invoice');if(!node)throw Error('Invoice layout could not be prepared');
   if(document.fonts?.ready)await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   let blob=await html2pdf().set({margin:8,filename:name,image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:820},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(node).outputPdf('blob');
