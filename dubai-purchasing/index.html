@@ -464,12 +464,19 @@ async function shareSelectedShopSalesSettlement(){
  let bill=buildSelectedShopSalesSettlement();if(!bill)return;
  try{
   if(!window.html2pdf){await new Promise((resolve,reject)=>{let sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('PDF library could not load'));document.head.appendChild(sc)})}
-  let holder=document.createElement('div');holder.innerHTML=bill.html;let node=holder.querySelector('.page');
-  let blob=await html2pdf().set({margin:8,filename:'BMT-Sales-Settlement.pdf',image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(node).outputPdf('blob');
+  let holder=document.createElement('div');holder.innerHTML=bill.html;
+  holder.style.cssText='position:fixed;left:-10000px;top:0;width:760px;background:#fff;z-index:-1;display:block;overflow:visible';
+  document.body.appendChild(holder);let node=holder.querySelector('.page');
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  if(!node||!node.getBoundingClientRect().width)throw Error('Statement layout could not be prepared');
+  let blob=await html2pdf().set({margin:8,filename:'BMT-Sales-Settlement.pdf',image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:900},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(node).outputPdf('blob');
+  holder.remove();
+  if(!blob||blob.size<1000)throw Error('Generated PDF is empty. Please try Print / Save PDF.');
   let file=new File([blob],'BMT-Sales-Settlement.pdf',{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Sales Settlement',text:'Sales settlement for '+bill.customer+' from Babar Mobile Trader.'});setStatus('shopPaymentStatementStatus','PDF ready. Choose WhatsApp in the share sheet.')}
   else{let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);window.open('https://wa.me/?text='+encodeURIComponent('Sales settlement PDF for '+bill.customer+' is downloaded. Please attach the PDF.'),'_blank');setStatus('shopPaymentStatementStatus','Direct PDF sharing is not supported here. PDF downloaded; attach it in WhatsApp.',false)}
- }catch(e){setStatus('shopPaymentStatementStatus','WhatsApp PDF could not be prepared: '+(e.message||'Unknown error'),false)}
+ }catch(e){document.querySelectorAll('body > div[style*="left: -10000px"]').forEach(x=>x.remove());setStatus('shopPaymentStatementStatus','WhatsApp PDF could not be prepared: '+(e.message||'Unknown error'),false)}
 }
 function shopkeeperPaymentStatementItems(customer){
  let items=[],groups=new Map();
