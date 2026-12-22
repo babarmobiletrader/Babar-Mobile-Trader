@@ -641,22 +641,18 @@ function printSalesInvoice(s){
  frame.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
  let cleaned=false;
  const cleanup=()=>{if(cleaned)return;cleaned=true;setTimeout(()=>frame.remove(),500)};
- frame.onload=()=>{
-  const win=frame.contentWindow;
-  if(!win)return;
-  win.addEventListener('afterprint',cleanup,{once:true});
-  setTimeout(()=>{
-   try{win.focus();win.print();setTimeout(cleanup,1500)}
-   catch(err){setStatus('sStatus','Invoice is ready, but automatic printing was blocked. Please try Print Bill again.',false);cleanup()}
-  },300);
- };
  document.body.appendChild(frame);
- const doc=frame.contentDocument;
- if(!doc){cleanup();setStatus('sStatus','Could not prepare the invoice for printing. Please try again.',false);return}
+ const doc=frame.contentDocument,win=frame.contentWindow;
+ if(!doc||!win){cleanup();setStatus('sStatus','Could not prepare the invoice for printing. Please try again.',false);return}
+ win.addEventListener('afterprint',cleanup,{once:true});
  doc.open();
  doc.write(withWhatsAppShare(buildSalesInvoiceHtml(s),'BMT-Sales-Invoice-'+(s.invoiceNo||s.id)));
  doc.close();
- setTimeout(()=>{if(!cleaned&&frame.isConnected&&!frame.contentWindow?.document?.readyState?.match(/complete/)){cleanup();setStatus('sStatus','Invoice print frame did not finish loading. Please try again.',false)}},15000);
+ setTimeout(()=>{
+  if(cleaned||!frame.isConnected)return;
+  try{win.focus();win.print();setTimeout(cleanup,1500)}
+  catch(err){setStatus('sStatus','Invoice is ready, but automatic printing was blocked. Please try Print Bill again.',false);cleanup()}
+ },700);
 }
 async function shareSingleSalesInvoice(s){
  let name='BMT-Sales-Invoice-'+String(s.invoiceNo||s.id).replace(/[^a-z0-9_-]/gi,'-')+'.pdf';
