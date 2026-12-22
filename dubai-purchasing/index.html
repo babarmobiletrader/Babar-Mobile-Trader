@@ -139,6 +139,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
   <div class="kpi"><span>Total Mobile Value</span><strong id="cmTotalValue">Rs. 0</strong></div>
   <div class="kpi"><span>Sold Value</span><strong id="cmSoldValue">Rs. 0</strong></div>
   <div class="kpi"><span>Remaining Mobile Value</span><strong id="cmRemainingValue">Rs. 0</strong></div>
+  <div class="kpi"><span>Supplier Paid</span><strong id="cmSupplierPaid">Rs. 0</strong></div>
   <div class="kpi"><span>Supplier Remaining Balance</span><strong id="cmSupplierDue">Rs. 0</strong></div>
   <div class="kpi"><span>Cash Payable (Received)</span><strong id="cmCashPayable">Rs. 0</strong></div>
   <div class="kpi"><span>Cash Receivable (Given)</span><strong id="cmCashReceivable">Rs. 0</strong></div>
@@ -856,7 +857,8 @@ function cmRowBillPaymentShare(m){let bill=String(m.bill||''),rows=(db.cashMobil
 function renderCashMobile(){
  let mobiles=db.cashMobileMobiles||[],entries=db.cashMobileEntries||[],payments=db.cashMobilePayments||[];
  let total=mobiles.reduce((a,m)=>a+num(m.qty)*num(m.unitValue),0),sold=mobiles.reduce((a,m)=>a+num(m.soldQty)*num(m.unitValue),0),remaining=mobiles.reduce((a,m)=>a+Math.max(0,num(m.qty)-num(m.soldQty))*num(m.unitValue),0),due=mobiles.reduce((a,m)=>a+cmBaseDue(m),0)-payments.filter(p=>p.bill).reduce((a,p)=>a+num(p.amount),0);
- $('cmTotalValue').textContent=fmt(total);$('cmSoldValue').textContent=fmt(sold);$('cmRemainingValue').textContent=fmt(remaining);$('cmSupplierDue').textContent=fmt(due);
+ let supplierPaidTotal=mobiles.reduce((a,m)=>a+num(m.supplierPaid),0)+payments.reduce((a,p)=>a+num(p.amount),0);
+ $('cmTotalValue').textContent=fmt(total);$('cmSoldValue').textContent=fmt(sold);$('cmRemainingValue').textContent=fmt(remaining);$('cmSupplierPaid').textContent=fmt(supplierPaidTotal);$('cmSupplierDue').textContent=fmt(due);
  $('cmCashPayable').textContent=fmt(entries.filter(x=>x.type==='received').reduce((a,x)=>a+num(x.amount),0));$('cmCashReceivable').textContent=fmt(entries.filter(x=>x.type==='given').reduce((a,x)=>a+num(x.amount),0));
  let selected=$('cmPayBill').value,bills=[...new Set(mobiles.map(m=>String(m.bill||'').trim()).filter(Boolean))];$('cmPayBill').innerHTML='<option value="">Select bill number</option>'+bills.map(b=>'<option value="'+esc(b)+'">'+esc(b)+' — Sold Mobiles Payable '+fmt(cmBillDue(b))+'</option>').join('');$('cmPayBill').value=bills.includes(selected)?selected:'';
  $('cmMobileRows').innerHTML=mobiles.length?mobiles.slice().reverse().map(m=>{let value=num(m.qty)*num(m.unitValue),paid=cmPaid(m)+cmRowBillPaymentShare(m),left=Math.max(0,num(m.qty)-num(m.soldQty));return '<tr><td>'+esc(m.bill||'—')+'</td><td>'+esc(m.shipment||'—')+'</td><td>'+esc(m.model)+'</td><td>'+esc(m.description||'—')+'</td><td>'+num(m.qty)+'</td><td>'+fmt(m.unitValue)+'</td><td>'+fmt(value)+'</td><td>'+num(m.soldQty)+'</td><td>'+fmt(num(m.soldQty)*num(m.unitValue))+'</td><td>'+left+'</td><td>'+fmt(left*num(m.unitValue))+'</td><td><button class="small" data-cm-edit-mobile="'+esc(m.id)+'">Edit</button> <button class="small danger" data-cm-delete-mobile="'+esc(m.id)+'">Delete</button></td></tr>'}).join(''):'<tr><td colspan="11" class="empty">No Cash & Mobile records yet.</td></tr>';
