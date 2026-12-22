@@ -636,7 +636,15 @@ function buildSalesInvoiceHtml(s){
  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sales Invoice '+esc(s.invoiceNo||s.id)+'</title><style>body{font:14px Arial,sans-serif;color:#172b42;margin:28px}.invoice{max-width:760px;margin:auto;border:1px solid #ccd6e2;padding:26px}h1{margin:0;color:#1769aa}h2{margin:8px 0 20px}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:10px;border:1px solid #d8e0e8;text-align:left}th{background:#f3f6fa}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.total{font-size:20px;font-weight:bold}.right{text-align:right}.muted{color:#667085}.actions{margin-top:22px}@media print{button{display:none}.invoice{border:0}}</style></head><body><div class="invoice"><h1>Babar Mobile Trader</h1><p class="muted">Used Mobile Phones · Trading · Commercial Import</p><hr><h2>Sales Invoice</h2><div class="meta"><p><b>Invoice No:</b> '+esc(s.invoiceNo||s.id)+'</p><p><b>Date:</b> '+esc(s.date)+' · '+recordedTime(s.recordedAt)+'</p><p><b>Customer:</b> '+esc(s.customer)+'</p><p><b>Sale Type:</b> '+(s.saleType==='walking'?'Walking Customer':'Shopkeeper')+'</p><p><b>Purchase Bill:</b> '+esc(s.bill)+'</p><p><b>Shipment:</b> '+esc(s.shipment)+'</p></div><table><thead><tr><th>#</th><th>IMEI</th><th>Storage</th><th>Color</th><th>Unit Price (PKR)</th></tr></thead><tbody>'+rows+'</tbody></table><p class="right"><b>Quantity:</b> '+qty+'</p><p class="right total">Invoice Total: '+fmt(total)+'</p><p class="right">Received: '+fmt(received)+'</p><p class="right"><b>Balance Due: '+fmt(balance)+'</b></p><p class="muted">Thank you for your business.</p><div class="actions"><button onclick="window.print()">Print Invoice</button></div></div></body></html>';
 }
 function printSalesInvoice(s){
- let w=window.open('','_blank');if(!w){setStatus('sStatus','Sale saved, but pop-up was blocked. Use Print Bill in Sales Records to print this invoice.',false);return}w.document.open();w.document.write(withWhatsAppShare(buildSalesInvoiceHtml(s),'BMT-Sales-Invoice-'+(s.invoiceNo||s.id)));w.document.close();w.onload=()=>w.print();
+ let w=window.open('about:blank','_blank');
+ if(!w){setStatus('sStatus','Sale saved, but pop-up was blocked. Use Print Bill in Sales Records to print this invoice.',false);return}
+ w.document.open();
+ w.document.write(withWhatsAppShare(buildSalesInvoiceHtml(s),'BMT-Sales-Invoice-'+(s.invoiceNo||s.id)));
+ w.document.close();
+ let fired=false;
+ const doPrint=()=>{if(fired||w.closed)return;fired=true;try{w.focus();w.print()}catch(err){setStatus('sStatus','Invoice opened. Use Print / Save PDF in the invoice window.',false)}};
+ w.onload=()=>setTimeout(doPrint,350);
+ setTimeout(doPrint,1200);
 }
 async function shareSingleSalesInvoice(s){
  let name='BMT-Sales-Invoice-'+String(s.invoiceNo||s.id).replace(/[^a-z0-9_-]/gi,'-')+'.pdf';
