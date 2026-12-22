@@ -1,11 +1,10 @@
 // Firebase Web App configuration for BMT Old Account Book.
-// Replace every placeholder with the Web App config from the NEW Firebase project.
-// Do not copy the configuration from bmt-dubai-purchasing.
+// This configuration belongs only to the separate bmt-old-account-book project.
 window.OLD_ACCOUNT_FIREBASE_CONFIG = {
-  apiKey: "PASTE_NEW_PROJECT_API_KEY",
-  authDomain: "PASTE_NEW_PROJECT.firebaseapp.com",
-  projectId: "PASTE_NEW_PROJECT_ID",
-  storageBucket: "PASTE_NEW_PROJECT.firebasestorage.app",
-  messagingSenderId: "PASTE_NEW_MESSAGING_SENDER_ID",
-  appId: "PASTE_NEW_APP_ID"
+  apiKey: "AIzaSyDa5cOWkHtf9HDSX-YbVN01uQP4sVVT_2g",
+  authDomain: "bmt-old-account-book.firebaseapp.com",
+  projectId: "bmt-old-account-book",
+  storageBucket: "bmt-old-account-book.firebasestorage.app",
+  messagingSenderId: "292922836938",
+  appId: "1:292922836938:web:b1ac2e6cb49215883a3133"
 };
