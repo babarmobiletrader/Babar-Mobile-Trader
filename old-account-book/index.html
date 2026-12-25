@@ -313,7 +313,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <script>
 'use strict';
 const KEY='bmtOldAccountBookV1';
-const LOCAL_DATA_EXISTED_AT_START=!!localStorage.getItem(KEY);
+
 let cloudNeedsInitialChoice=false,cloudPending=false,cloudSyncInProgress=false;
 const emptyDB=()=>({version:9,purchases:[],shopkeeperBills:[],shopkeeperOldBalances:[],shopkeeperOldPayments:[],sales:[],salesReturns:[],saleAdjustments:[],payments:[],customers:[],returns:[],supplierPayments:[],dutyPayments:[],expenses:[],withdrawals:[],investors:[],closedDeals:[],settings:{yourShare:50}});
 const $=id=>document.getElementById(id),num=v=>Number(v)||0,fmt=v=>'Rs. '+num(v).toLocaleString('en-PK',{maximumFractionDigits:2}),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9),today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
@@ -330,6 +330,7 @@ function normalizeCashBank(x){if(!x||!Array.isArray(x.accounts)||!Array.isArray(
 function loadBooks(raw){if(raw&&raw.books&&raw.books.INTERNATIONAL&&raw.books.PKR)return {INTERNATIONAL:normalize(raw.books.INTERNATIONAL),PKR:normalize(raw.books.PKR),activeBook:raw.activeBook==='PKR'?'PKR':'INTERNATIONAL',cashBank:normalizeCashBank(raw.cashBank)};return {...splitLegacyBooks(raw),activeBook:'INTERNATIONAL',cashBank:normalizeCashBank(raw?.cashBank)}}
 function readBooks(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return loadBooks(x)}catch(e){console.warn('Old Account Book local data could not be loaded',e)}return {INTERNATIONAL:emptyDB(),PKR:emptyDB(),activeBook:'INTERNATIONAL'}}
 let bookState=readBooks(),activeBook='INTERNATIONAL',db=bookState.INTERNATIONAL,cashBank=normalizeCashBank(bookState.cashBank);
+const LOCAL_DATA_HAS_RECORDS_AT_START=[bookState.INTERNATIONAL,bookState.PKR].some(b=>Object.keys(b||{}).some(k=>Array.isArray(b[k])&&b[k].length>0))||(cashBank.transactions||[]).length>0||(cashBank.accounts||[]).length>1;
 function booksSnapshot(){bookState[activeBook]=db;return {version:7,activeBook,books:{INTERNATIONAL:bookState.INTERNATIONAL,PKR:bookState.PKR},cashBank}}
 function activateBook(which){if(which!=='PKR'&&which!=='INTERNATIONAL')return;bookState[activeBook]=db;activeBook=which;db=bookState[activeBook];bookState.activeBook=activeBook;['pBill','pShipment','pDeal','pModel','pSeller','pPrice','pRate','pDuty','pQty','pImeis'].forEach(k=>$(k).value='');['sCustomer','sPrice','sPaid','sImeis'].forEach(k=>$(k).value='');$('sQty').value='1';$('pDate').value=today();$('sDate').value=today();$('sModel').value='';$('sShipment').value='';$('sBill').value='';syncBookUI();persist()}
 let pkrBookUnlocked=false;
@@ -346,11 +347,11 @@ function saveCloud(force=false){
  if(!navigator.onLine){cloudPending=true;$('cloudState').textContent='Saved on device · Waiting for internet';return Promise.resolve(false)}
  if(cloudSyncInProgress){cloudPending=true;return cloudWriteQueue}
  const snapshot=JSON.parse(JSON.stringify(booksSnapshot()));
- cloudSyncInProgress=true;$('cloudState').textContent='Syncing…';
+ cloudSyncInProgress=true;cloudPending=false;$('cloudState').textContent='Syncing…';
  cloudWriteQueue=cloudWriteQueue.then(()=>firebase.firestore().collection('oldAccountBookUsers').doc(cloudUser.uid).set({data:snapshot,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}))
- .then(()=>{cloudPending=false;cloudNeedsInitialChoice=false;$('cloudState').textContent='Cloud synced';return true})
+ .then(()=>{cloudNeedsInitialChoice=false;$('cloudState').textContent='Cloud synced';return true})
  .catch(e=>{cloudPending=true;$('cloudState').textContent='Saved on device · Cloud sync pending';console.warn('Firebase sync failed',e);return false})
- .finally(()=>{cloudSyncInProgress=false});
+ .finally(()=>{cloudSyncInProgress=false;if(cloudPending&&!cloudNeedsInitialChoice&&navigator.onLine)saveCloud()});
  return cloudWriteQueue;
 }
 function manualCloudSync(){
@@ -381,7 +382,7 @@ function initFirebase(){
    $('loginScreen').classList.add('hidden');$('softwareShell').classList.remove('hidden');$('cloudState').textContent='Connecting to Firebase…';
    try{
     let snap=await docRef(user.uid).get();
-    if(LOCAL_DATA_EXISTED_AT_START){
+    if(LOCAL_DATA_HAS_RECORDS_AT_START){
      // Keep this browser's records. Never replace them automatically with a cloud snapshot.
      activeBook='INTERNATIONAL';bookState.activeBook=activeBook;db=bookState.INTERNATIONAL;
      cloudNeedsInitialChoice=!!(snap.exists&&snap.data().data);
