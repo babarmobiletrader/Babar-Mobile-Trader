@@ -399,7 +399,11 @@ function initFirebase(){
      localStorage.setItem(KEY,JSON.stringify(booksSnapshot()));cloudReady=true;syncBookUI();render();
      $('cloudState').textContent='New book · Ready';document.body.style.visibility='visible';saveCloud(true);
     }
-   }catch(e){$('cloudState').textContent='Cloud connection error';document.body.style.visibility='visible';alert('Firebase could not load records: '+e.message)}
+   }catch(e){
+    if(LOCAL_DATA_HAS_RECORDS_AT_START){cloudReady=true;cloudNeedsInitialChoice=true;syncBookUI();render();$('cloudState').textContent='Connection unavailable · Local data preserved';}
+    else $('cloudState').textContent='Cloud connection error';
+    document.body.style.visibility='visible';alert('Cloud could not be reached. This device\'s saved records have been kept. Check your internet and use Sync Now when connected. '+e.message)
+   }
   });
  }catch(e){document.body.style.visibility='visible';$('loginScreen').classList.remove('hidden');$('loginStatus').textContent=e.message;$('loginStatus').style.color='var(--red)'}
 }
