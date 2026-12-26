@@ -15,6 +15,26 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 /* Keep Payment Received Invoices compact and align every column with its data. */\n#payments .payment-invoices-table{min-width:0;width:100%;table-layout:fixed}#payments .payment-invoices-table th,#payments .payment-invoices-table td{padding:7px 5px;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}#payments .payment-invoices-table td:nth-child(5),#payments .payment-invoices-table td:nth-child(6){white-space:nowrap}#payments .payment-invoices-table td:nth-child(7){font-size:11px;line-height:1.3}#payments .payment-invoices-table td:last-child{white-space:normal}#payments .payment-invoices-table td:last-child button{display:inline-block;margin:2px 3px 2px 0;padding:6px 7px;font-size:11px}
 .pkrGate{position:fixed;inset:0;z-index:9999;background:#102b50b8;display:flex;align-items:center;justify-content:center;padding:16px}.pkrGate.hidden{display:none!important}.pkrGateCard{width:min(100%,420px);background:#fff;border-radius:15px;padding:22px;box-shadow:0 12px 40px #0004}
 </style>
+<style>
+.fp-overview-dashboard{background:linear-gradient(145deg,#f7fbff,#eef5fc);border:1px solid #c9d9eb;box-shadow:0 8px 26px #173b5d12}
+.fp-overview-dashboard>.sectionhead h2{font-size:20px;color:#12365b}
+.fp-subsection{padding-top:14px;margin-top:14px;border-top:1px solid #d8e4f0}
+.fp-subsection .sectionhead h2{font-size:16px;color:#244565}
+.fp-card{border:1px solid transparent;box-shadow:0 4px 12px #173b5d10;transition:transform .15s ease,box-shadow .15s ease}
+.fp-card span{color:#304b66;font-weight:650}
+.fp-card strong{color:#142f4b}
+.fp-card em{color:#526a82}
+.fp-blue{background:linear-gradient(135deg,#e5f0ff,#f5f9ff);border-color:#c4d9f5}
+.fp-cyan{background:linear-gradient(135deg,#e1f7fb,#f3fcff);border-color:#b8e6ef}
+.fp-violet{background:linear-gradient(135deg,#eeeaff,#faf8ff);border-color:#d8cff7}
+.fp-indigo{background:linear-gradient(135deg,#e8edff,#f7f8ff);border-color:#cbd5fb}
+.fp-amber{background:linear-gradient(135deg,#fff4d9,#fffbef);border-color:#f2dfaa}
+.fp-orange{background:linear-gradient(135deg,#ffeadf,#fff7f1);border-color:#f4d0ba}
+.fp-green{background:linear-gradient(135deg,#e3f6e9,#f5fcf7);border-color:#c2e7ce}
+.fp-teal{background:linear-gradient(135deg,#def6f1,#f3fcfa);border-color:#b8e7dc}
+.fp-slate{background:linear-gradient(135deg,#e9eff5,#f8fafc);border-color:#d1dce7}
+@media(max-width:480px){.fp-overview-dashboard{padding:12px}.fp-subsection{padding-top:11px;margin-top:11px}}
+</style>
 </head>
 <body>
 <style>.imei-device-card{border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0;background:#fff}.imei-detail-toggle{font-size:12px;padding:5px 9px;margin-top:5px}.imei-device-details{margin-top:8px;padding:9px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px}.imei-device-details .formgrid{gap:8px}.imei-device-details label{font-size:11px}.imei-device-details input,.imei-device-details select{padding:7px;font-size:12px}.loginPasswordWrap{display:flex;align-items:stretch;gap:6px}.loginPasswordWrap input{flex:1;min-width:0}.loginPasswordToggle{min-width:46px;padding:8px 12px;background:#eef3f8;color:#17324f;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:18px;line-height:1}</style>
@@ -55,35 +75,38 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 </section>
 
 <section id="financialPosition" class="hidden">
- <div class="panel">
-  <div class="sectionhead"><h2>Business Purchase, Sales &amp; Gross Profit</h2><span class="pill">Read-only · Dubai / International Book</span></div>
-  <div class="grid">
-   <div class="kpi"><span>Total Purchase (Duty Included)</span><strong id="fpPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
-   <div class="kpi"><span>Total Sales</span><strong id="fpSales">Rs. 0</strong><em>Net sales after sales returns and adjustments</em></div>
-   <div class="kpi"><span>Gross Profit</span><strong id="fpGrossProfit">Rs. 0</strong><em>Net sales less cost of units sold</em></div>
-   <div class="kpi"><span>Total Business Value</span><strong id="fpBusinessValue">Rs. 0</strong><em>Total purchase value + gross profit</em></div>
+ <div class="panel fp-overview-dashboard">
+  <div class="sectionhead"><h2>Business Financial Overview</h2><span class="pill">Read-only · Dubai / International Book</span></div>
+  <div class="fp-subsection">
+   <div class="sectionhead"><h2>Business Purchase, Sales &amp; Gross Profit</h2><span class="pill">Business performance</span></div>
+   <div class="grid">
+    <div class="kpi fp-card fp-blue"><span>Total Purchase (Duty Included)</span><strong id="fpPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
+    <div class="kpi fp-card fp-cyan"><span>Total Sales</span><strong id="fpSales">Rs. 0</strong><em>Net sales after sales returns and adjustments</em></div>
+    <div class="kpi fp-card fp-violet"><span>Gross Profit</span><strong id="fpGrossProfit">Rs. 0</strong><em>Net sales less cost of units sold</em></div>
+    <div class="kpi fp-card fp-indigo"><span>Total Business Value</span><strong id="fpBusinessValue">Rs. 0</strong><em>Total purchase value + gross profit</em></div>
+   </div>
   </div>
- </div>
- <div class="panel subpanel">
-  <div class="sectionhead"><h2>Expenses, Investor &amp; Net Amount</h2><span class="pill">Profit calculation</span></div>
-  <div class="grid">
-   <div class="kpi"><span>Total Expenses</span><strong id="fpExpenses">Rs. 0</strong><em>Recorded business expenses</em></div>
-   <div class="kpi"><span>Investor Fixed Amount</span><strong id="fpInvestor">Rs. 0</strong><em>Agreed investor amount linked to purchase bills</em></div>
-   <div class="kpi"><span>Net Profit</span><strong id="fpNetProfit">Rs. 0</strong><em>Gross profit less expenses and investor amount</em></div>
-   <div class="kpi"><span>Actual Net Amount</span><strong id="fpActualNet">Rs. 0</strong><em>Net profit + the four amounts shown below</em></div>
+  <div class="fp-subsection">
+   <div class="sectionhead"><h2>Expenses, Investor &amp; Net Amount</h2><span class="pill">Profit calculation</span></div>
+   <div class="grid">
+    <div class="kpi fp-card fp-amber"><span>Total Expenses</span><strong id="fpExpenses">Rs. 0</strong><em>Recorded business expenses</em></div>
+    <div class="kpi fp-card fp-orange"><span>Investor Fixed Amount</span><strong id="fpInvestor">Rs. 0</strong><em>Agreed investor amount linked to purchase bills</em></div>
+    <div class="kpi fp-card fp-green"><span>Net Profit</span><strong id="fpNetProfit">Rs. 0</strong><em>Gross profit less expenses and investor amount</em></div>
+    <div class="kpi fp-card fp-teal"><span>Actual Net Amount</span><strong id="fpActualNet">Rs. 0</strong><em>Total purchase + gross profit − expenses − investor amount</em></div>
+   </div>
   </div>
- </div>
- <div class="panel subpanel">
-  <div class="sectionhead"><h2>Where Is the Actual Net Amount?</h2><span class="pill">Current amount location</span></div>
-  <div class="grid">
-   <div class="kpi"><span>Warehouse Stock</span><strong id="fpStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
-   <div class="kpi"><span>Market Receivable</span><strong id="fpReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
-   <div class="kpi"><span>Total Supplier Paid</span><strong id="fpSupplierPaidForInvestment">Rs. 0</strong><em>Amount already paid to suppliers</em></div>
-   <div class="kpi"><span>Total Amount</span><strong id="fpLocatedTotal">Rs. 0</strong><em>Warehouse Stock + Market Receivable + Total Supplier Paid</em></div>
-   <div class="kpi"><span>Remaining Supplier Payment</span><strong id="fpSupplierRemainingForInvestment">Rs. 0</strong><em>Supplier amount still payable</em></div>
-   <div class="kpi"><span>Personal Investment</span><strong id="fpPersonalInvestment">Rs. 0</strong><em>Total Amount − Remaining Supplier Payment</em></div>
-   <div class="kpi"><span>Cash in Hand</span><strong id="fpCash">Rs. 0</strong><em>Current Cash account balances</em></div>
-   <div class="kpi"><span>Bank Balance</span><strong id="fpBank">Rs. 0</strong><em>Current Bank account balances</em></div>
+  <div class="fp-subsection">
+   <div class="sectionhead"><h2>Where Is the Actual Net Amount?</h2><span class="pill">Current amount location</span></div>
+   <div class="grid">
+    <div class="kpi fp-card fp-blue"><span>Warehouse Stock</span><strong id="fpStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
+    <div class="kpi fp-card fp-cyan"><span>Market Receivable</span><strong id="fpReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
+    <div class="kpi fp-card fp-violet"><span>Total Supplier Paid</span><strong id="fpSupplierPaidForInvestment">Rs. 0</strong><em>Amount already paid to suppliers</em></div>
+    <div class="kpi fp-card fp-indigo"><span>Total Amount</span><strong id="fpLocatedTotal">Rs. 0</strong><em>Warehouse Stock + Market Receivable + Total Supplier Paid</em></div>
+    <div class="kpi fp-card fp-amber"><span>Remaining Supplier Payment</span><strong id="fpSupplierRemainingForInvestment">Rs. 0</strong><em>Supplier amount still payable</em></div>
+    <div class="kpi fp-card fp-green"><span>Personal Investment</span><strong id="fpPersonalInvestment">Rs. 0</strong><em>Total Amount − Remaining Supplier Payment</em></div>
+    <div class="kpi fp-card fp-teal"><span>Cash in Hand</span><strong id="fpCash">Rs. 0</strong><em>Current Cash account balances</em></div>
+    <div class="kpi fp-card fp-slate"><span>Bank Balance</span><strong id="fpBank">Rs. 0</strong><em>Current Bank account balances</em></div>
+   </div>
   </div>
  </div>
  <div class="panel subpanel">
