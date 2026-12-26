@@ -18,7 +18,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <style>
 .fp-overview-dashboard{background:linear-gradient(145deg,#f7fbff,#eef5fc);border:1px solid #c9d9eb;box-shadow:0 8px 26px #173b5d12}
 .fp-overview-dashboard>.sectionhead h2{font-size:20px;color:#12365b}
-.fp-subsection{padding-top:14px;margin-top:14px;border-top:1px solid #d8e4f0}
+.fp-subsection{padding-top:8px;margin-top:10px;border-top:0}
 .fp-subsection .sectionhead h2{font-size:16px;color:#244565}
 .fp-card{border:1px solid transparent;box-shadow:0 4px 12px #173b5d10;transition:transform .15s ease,box-shadow .15s ease}
 .fp-card span{color:#304b66;font-weight:650}
@@ -110,6 +110,18 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
     <div class="kpi fp-card fp-slate"><span>Bank Balance</span><strong id="fpBank">Rs. 0</strong><em>Current Bank account balances</em></div>
    </div>
   </div>
+  <div class="fp-subsection">
+   <div class="sectionhead"><h2>Final Amount Position</h2><span class="pill">Business funds overview</span></div>
+   <div class="grid">
+    <div class="kpi"><span>Total Purchasing (Including Duty)</span><strong id="fpFinalPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
+    <div class="kpi"><span>Total Purchasing (Including Duty) + Net Profit</span><strong id="fpFinalPurchaseProfit">Rs. 0</strong><em>Total landed purchasing plus net profit</em></div>
+    <div class="kpi"><span>Total Supplier + Duty Paid</span><strong id="fpFinalPaid">Rs. 0</strong><em>Supplier Paid + Duty Paid</em></div>
+    <div class="kpi"><span>Warehouse Stock</span><strong id="fpFinalStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
+    <div class="kpi"><span>Market Receivable</span><strong id="fpFinalReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
+    <div class="kpi"><span>Personal Investment</span><strong id="fpFinalPersonalInvestment">Rs. 0</strong><em>Expected Business Amount − Net Profit</em></div>
+   </div>
+   <p class="hint">Read-only summary calculated from existing purchase, payment, stock, receivable and Financial Position records. No business entries are created or changed.</p>
+  </div>
  </div>
  <div class="panel subpanel">
   <div class="sectionhead"><h2>Supplier &amp; Duty Payment Position</h2><span class="pill">Separate + Combined Summary</span></div>
@@ -132,18 +144,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
    <div class="kpi"><span>Total Remaining Payable</span><strong id="fpCombinedRemaining">Rs. 0</strong><em>Remaining Supplier + Remaining Duty</em></div>
   </div>
  </div>
- <div class="panel subpanel">
-  <div class="sectionhead"><h2>Final Amount Position</h2><span class="pill">Business funds overview</span></div>
-  <div class="grid">
-   <div class="kpi"><span>Total Purchasing (Including Duty)</span><strong id="fpFinalPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
-   <div class="kpi"><span>Total Purchasing (Including Duty) + Net Profit</span><strong id="fpFinalPurchaseProfit">Rs. 0</strong><em>Total landed purchasing plus net profit</em></div>
-   <div class="kpi"><span>Total Supplier + Duty Paid</span><strong id="fpFinalPaid">Rs. 0</strong><em>Supplier Paid + Duty Paid</em></div>
-   <div class="kpi"><span>Warehouse Stock</span><strong id="fpFinalStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
-   <div class="kpi"><span>Market Receivable</span><strong id="fpFinalReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
-   <div class="kpi"><span>Personal Investment</span><strong id="fpFinalPersonalInvestment">Rs. 0</strong><em>Expected Business Amount − Net Profit</em></div>
-  </div>
-  <p class="hint">Read-only summary calculated from existing purchase, payment, stock, receivable and Financial Position records. No business entries are created or changed.</p>
- </div>
+
 </section>
 <section id="purchaseDashboard" class="hidden">
  <div class="grid">
