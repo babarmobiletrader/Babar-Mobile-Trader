@@ -680,7 +680,7 @@ function renderFinancialPosition(){
  $('fpGrossProfit').className=t.profit>=0?'green':'red';
  $('fpNetProfit').className=netProfit>=0?'green':'red';
  $('fpActualNet').className=actualNet>=0?'green':'red';
- $('fpDifference').className=Math.abs(difference)<0.01?'green':'red';
+ const fpDifferenceEl=$('fpDifference');if(fpDifferenceEl)fpDifferenceEl.className=Math.abs(difference)<0.01?'green':'red';
 }
 function render(){
  renderCustomerSuggestions();renderShopkeeperDashboard();renderReceivables();renderCashBank();renderFinancialPosition();renderHeldMobiles();renderCashMobile();
