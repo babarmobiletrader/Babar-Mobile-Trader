@@ -81,6 +81,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
    <div class="kpi"><span>Cash in Hand</span><strong id="fpCash">Rs. 0</strong><em>Current Cash account balances</em></div>
    <div class="kpi"><span>Bank Balance</span><strong id="fpBank">Rs. 0</strong><em>Current Bank account balances</em></div>
    <div class="kpi"><span>Total Supplier + Duty Paid</span><strong id="fpTotalPaid">Rs. 0</strong><em>Supplier Paid + Duty Paid</em></div>
+   <div class="kpi"><span>Personal Investment</span><strong id="fpPersonalInvestment">Rs. 0</strong><em>Stock + Receivable + Supplier &amp; Duty Paid − Actual Net Amount</em></div>
   </div>
  </div>
  <div class="panel subpanel">
@@ -672,8 +673,9 @@ function renderFinancialPosition(){
  const supplierTotal=t.supplierPaid+t.supplierDue;
  const supplierAed=supplierAedSummary();
  const locatedTotal=stock+receivable+cashTotal+bankTotal;
+ const personalInvestment=stock+receivable+t.supplierPaid+t.dutyPaid-actualNet;
  const difference=actualNet-locatedTotal;
- [['fpTotalPayable',fmt(t.supplierDue+t.dutyDue)],['fpTotalPaid',fmt(t.supplierPaid+t.dutyPaid)],['fpPurchase',fmt(t.purchase)],['fpSales',fmt(t.sales)],['fpGrossProfit',fmt(t.profit)],['fpBusinessValue',fmt(businessValue)],['fpExpenses',fmt(expenses)],['fpInvestor',fmt(investorAmount)],['fpNetProfit',fmt(netProfit)],['fpActualNet',fmt(actualNet)],['fpStock',fmt(stock)],['fpReceivable',fmt(receivable)],['fpCash',fmt(cashTotal)],['fpBank',fmt(bankTotal)],['fpSupplierTotal',fmt(supplierTotal)],['fpSupplierAed','AED '+num(supplierAed.aed).toLocaleString('en-PK',{maximumFractionDigits:2})],['fpSupplierPaid',fmt(t.supplierPaid)],['fpSupplierDue',fmt(t.supplierDue)],['fpDutyTotal',fmt(t.dutyCost)],['fpDutyPaid',fmt(t.dutyPaid)],['fpDutyDue',fmt(t.dutyDue)],['fpLocatedTotal',fmt(locatedTotal)],['fpDifference',fmt(difference)],['fpClosingActual',fmt(actualNet)],['fpClosingProfit',fmt(netProfit)]].forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value});
+ [['fpTotalPayable',fmt(t.supplierDue+t.dutyDue)],['fpTotalPaid',fmt(t.supplierPaid+t.dutyPaid)],['fpPersonalInvestment',fmt(personalInvestment)],['fpPurchase',fmt(t.purchase)],['fpSales',fmt(t.sales)],['fpGrossProfit',fmt(t.profit)],['fpBusinessValue',fmt(businessValue)],['fpExpenses',fmt(expenses)],['fpInvestor',fmt(investorAmount)],['fpNetProfit',fmt(netProfit)],['fpActualNet',fmt(actualNet)],['fpStock',fmt(stock)],['fpReceivable',fmt(receivable)],['fpCash',fmt(cashTotal)],['fpBank',fmt(bankTotal)],['fpSupplierTotal',fmt(supplierTotal)],['fpSupplierAed','AED '+num(supplierAed.aed).toLocaleString('en-PK',{maximumFractionDigits:2})],['fpSupplierPaid',fmt(t.supplierPaid)],['fpSupplierDue',fmt(t.supplierDue)],['fpDutyTotal',fmt(t.dutyCost)],['fpDutyPaid',fmt(t.dutyPaid)],['fpDutyDue',fmt(t.dutyDue)],['fpLocatedTotal',fmt(locatedTotal)],['fpDifference',fmt(difference)],['fpClosingActual',fmt(actualNet)],['fpClosingProfit',fmt(netProfit)]].forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value});
  $('fpGrossProfit').className=t.profit>=0?'green':'red';
  $('fpNetProfit').className=netProfit>=0?'green':'red';
  $('fpActualNet').className=actualNet>=0?'green':'red';
