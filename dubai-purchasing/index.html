@@ -56,37 +56,33 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 
 <section id="financialPosition" class="hidden">
  <div class="panel">
-  <div class="sectionhead"><h2>Profit &amp; Loss Summary</h2><span class="pill">Read-only · Current book</span></div>
+  <div class="sectionhead"><h2>Business Purchase, Sales &amp; Gross Profit</h2><span class="pill">Read-only · Dubai / International Book</span></div>
   <div class="grid">
-   <div class="kpi"><span>Total Purchasing (Duty Included)</span><strong id="fpPurchase">Rs. 0</strong><em>Net purchase cost after purchase returns</em></div>
-   <div class="kpi"><span>Total Sales</span><strong id="fpSales">Rs. 0</strong><em>Net sales after returns / cancellations</em></div>
-   <div class="kpi"><span>Gross Profit</span><strong id="fpGrossProfit">Rs. 0</strong><em>Sales less cost of units sold</em></div>
+   <div class="kpi"><span>Total Purchase (Duty Included)</span><strong id="fpPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
+   <div class="kpi"><span>Total Sales</span><strong id="fpSales">Rs. 0</strong><em>Net sales after sales returns and adjustments</em></div>
+   <div class="kpi"><span>Gross Profit</span><strong id="fpGrossProfit">Rs. 0</strong><em>Net sales less cost of units sold</em></div>
+   <div class="kpi"><span>Total Business Value</span><strong id="fpBusinessValue">Rs. 0</strong><em>Total purchase value + gross profit</em></div>
+  </div>
+ </div>
+ <div class="panel subpanel">
+  <div class="sectionhead"><h2>Expenses, Investor &amp; Net Amount</h2><span class="pill">Profit calculation</span></div>
+  <div class="grid">
    <div class="kpi"><span>Total Expenses</span><strong id="fpExpenses">Rs. 0</strong><em>Recorded business expenses</em></div>
-   <div class="kpi"><span>Net Profit</span><strong id="fpNetProfit">Rs. 0</strong><em>Gross profit less expenses</em></div>
+   <div class="kpi"><span>Investor Fixed Amount</span><strong id="fpInvestor">Rs. 0</strong><em>Agreed investor amount linked to purchase bills</em></div>
+   <div class="kpi"><span>Net Profit</span><strong id="fpNetProfit">Rs. 0</strong><em>Gross profit less expenses and investor amount</em></div>
+   <div class="kpi"><span>Actual Net Amount</span><strong id="fpActualNet">Rs. 0</strong><em>Net profit + the four amounts shown below</em></div>
   </div>
  </div>
  <div class="panel subpanel">
-  <div class="sectionhead"><h2>Where Is My Business Money?</h2><span class="pill">Current position</span></div>
+  <div class="sectionhead"><h2>Where Is the Actual Net Amount?</h2><span class="pill">Four-part amount matching</span></div>
   <div class="grid">
+   <div class="kpi"><span>Supplier Payable</span><strong id="fpSupplierDue">Rs. 0</strong><em>Remaining amount owed to suppliers</em></div>
+   <div class="kpi"><span>Duty Payable</span><strong id="fpDutyDue">Rs. 0</strong><em>Remaining unpaid duty</em></div>
    <div class="kpi"><span>Warehouse Stock</span><strong id="fpStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
-   <div class="kpi"><span>Market Receivable</span><strong id="fpReceivable">Rs. 0</strong><em>Unpaid customer sales only</em></div>
-   <div class="kpi"><span>Cash in Hand</span><strong id="fpCash">Rs. 0</strong></div>
-   <div class="kpi"><span>All Bank Accounts</span><strong id="fpBanks">Rs. 0</strong></div>
-   <div class="kpi"><span>Total Cash &amp; Bank</span><strong id="fpCashBank">Rs. 0</strong><em>Read from existing Cash &amp; Bank</em></div>
-   <div class="kpi"><span>Total Current Assets</span><strong id="fpAssets">Rs. 0</strong><em>Stock + Receivable + Cash &amp; Bank</em></div>
+   <div class="kpi"><span>Market Receivable</span><strong id="fpReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
   </div>
-  <div class="tablewrap"><table><thead><tr><th>Cash / Bank Account</th><th>Type</th><th class="right">Current Balance</th></tr></thead><tbody id="fpAccountRows"></tbody></table></div>
+  <p class="hint">Matching rule: Actual Net Amount = Net Profit + Supplier Payable + Duty Payable + Warehouse Stock + Market Receivable. When all four lower amounts become zero, Actual Net Amount will equal Net Profit. This is a read-only calculation; it does not create or change entries. Cash &amp; Bank and Old Balance are not included.</p>
  </div>
- <div class="panel subpanel">
-  <h2>Amounts Still Payable</h2>
-  <div class="grid">
-   <div class="kpi"><span>Supplier Payable</span><strong id="fpSupplierDue">Rs. 0</strong><em>Current purchase suppliers</em></div>
-   <div class="kpi"><span>Duty Payable</span><strong id="fpDutyDue">Rs. 0</strong><em>Unpaid duty / customs cost</em></div>
-   <div class="kpi"><span>Total Current Payables</span><strong id="fpTotalPayables">Rs. 0</strong></div>
-   <div class="kpi"><span>Net Business Position</span><strong id="fpNetPosition">Rs. 0</strong><em>Current assets less current payables</em></div>
-  </div>
- </div>
- <p class="hint">This is a read-only summary. It does not create, edit, or delete transactions and does not change the existing Cash &amp; Bank cashbook. Cash &amp; Bank balances are displayed exactly as recorded in that separate cashbook, which is shared by both purchasing books. Old Balance is excluded.</p>
 </section>
 <section id="purchaseDashboard" class="hidden">
  <div class="grid">
@@ -642,15 +638,17 @@ function setupReportPrintButtons(){
  specs.forEach(([selector,title])=>{let found=document.querySelector(selector),target=found?.matches('tbody')?found.closest('.panel'):found;if(!target||target.dataset.reportPrintReady)return;target.dataset.reportPrintReady='1';let h=target.querySelector('.sectionhead')||target.querySelector('h2')?.parentElement||target;let btn=document.createElement('button');btn.type='button';btn.className='small';btn.textContent='Print / PDF';btn.dataset.printReport='1';btn.dataset.printTitle=title;btn.style.marginLeft='8px';h.appendChild(btn);});
 }
 function renderFinancialPosition(){
- const t=totals(),expenses=db.expenses.reduce((a,e)=>a+num(e.amount),0),netProfit=t.profit-expenses;
- const accountRows=cashBank.accounts.map(a=>({account:a,balance:cbAccountBalance(a.id)}));
- const cash=accountRows.filter(x=>x.account.type==='Cash').reduce((a,x)=>a+x.balance,0);
- const banks=accountRows.filter(x=>x.account.type==='Bank').reduce((a,x)=>a+x.balance,0);
- const cashBankTotal=cash+banks,assets=t.stockCost+t.receivable+cashBankTotal;
- const totalPayables=t.supplierDue+t.dutyDue,netPosition=assets-totalPayables;
- [['fpPurchase',fmt(t.purchase)],['fpSales',fmt(t.sales)],['fpGrossProfit',fmt(t.profit)],['fpExpenses',fmt(expenses)],['fpNetProfit',fmt(netProfit)],['fpStock',fmt(t.stockCost)],['fpReceivable',fmt(t.receivable)],['fpCash',fmt(cash)],['fpBanks',fmt(banks)],['fpCashBank',fmt(cashBankTotal)],['fpAssets',fmt(assets)],['fpSupplierDue',fmt(t.supplierDue)],['fpDutyDue',fmt(t.dutyDue)],['fpTotalPayables',fmt(totalPayables)],['fpNetPosition',fmt(netPosition)]].forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value});
- $('fpGrossProfit').className=t.profit>=0?'green':'red';$('fpNetProfit').className=netProfit>=0?'green':'red';$('fpNetPosition').className=netPosition>=0?'green':'red';
- $('fpAccountRows').innerHTML=accountRows.length?accountRows.map(x=>'<tr><td><b>'+esc(x.account.name)+'</b></td><td>'+esc(x.account.type)+'</td><td class="num">'+fmt(x.balance)+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">No Cash / Bank accounts available</td></tr>';
+ const t=totals();
+ const expenses=db.expenses.reduce((a,e)=>a+num(e.amount),0);
+ const investorAmount=(db.investors||[]).filter(v=>v.bill).reduce((a,v)=>a+num(v.agreedAmount),0);
+ const netProfit=t.profit-expenses-investorAmount;
+ const stock=t.stockCost,receivable=t.receivable,supplierDue=t.supplierDue,dutyDue=t.dutyDue;
+ const actualNet=netProfit+supplierDue+dutyDue+stock+receivable;
+ const businessValue=t.purchase+t.profit;
+ [['fpPurchase',fmt(t.purchase)],['fpSales',fmt(t.sales)],['fpGrossProfit',fmt(t.profit)],['fpBusinessValue',fmt(businessValue)],['fpExpenses',fmt(expenses)],['fpInvestor',fmt(investorAmount)],['fpNetProfit',fmt(netProfit)],['fpActualNet',fmt(actualNet)],['fpSupplierDue',fmt(supplierDue)],['fpDutyDue',fmt(dutyDue)],['fpStock',fmt(stock)],['fpReceivable',fmt(receivable)]].forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value});
+ $('fpGrossProfit').className=t.profit>=0?'green':'red';
+ $('fpNetProfit').className=netProfit>=0?'green':'red';
+ $('fpActualNet').className=actualNet>=0?'green':'red';
 }
 function render(){
  renderCustomerSuggestions();renderShopkeeperDashboard();renderReceivables();renderCashBank();renderFinancialPosition();renderHeldMobiles();renderCashMobile();
