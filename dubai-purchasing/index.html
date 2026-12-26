@@ -76,54 +76,32 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 
 <section id="financialPosition" class="hidden">
  <div class="panel fp-overview-dashboard">
-  <div class="sectionhead"><h2>Business Financial Overview</h2><span class="pill">Read-only · Dubai / International Book</span></div>
-  <div class="fp-subsection">
-   <div class="sectionhead"><h2>Business Purchase, Sales &amp; Gross Profit</h2><span class="pill">Business performance</span></div>
-   <div class="grid">
-    <div class="kpi fp-card fp-blue"><span>Total Purchase (Duty Included)</span><strong id="fpPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
-    <div class="kpi fp-card fp-cyan"><span>Total Sales</span><strong id="fpSales">Rs. 0</strong><em>Net sales after sales returns and adjustments</em></div>
-    <div class="kpi fp-card fp-violet"><span>Gross Profit</span><strong id="fpGrossProfit">Rs. 0</strong><em>Net sales less cost of units sold</em></div>
-    <div class="kpi fp-card fp-indigo"><span>Total Business Value</span><strong id="fpBusinessValue">Rs. 0</strong><em>Total purchase value + gross profit</em></div>
-   </div>
+  <div class="grid">
+   <div class="kpi fp-card fp-blue"><span>Total Purchase (Duty Included)</span><strong id="fpPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
+   <div class="kpi fp-card fp-cyan"><span>Total Sales</span><strong id="fpSales">Rs. 0</strong><em>Net sales after sales returns and adjustments</em></div>
+   <div class="kpi fp-card fp-violet"><span>Gross Profit</span><strong id="fpGrossProfit">Rs. 0</strong><em>Net sales less cost of units sold</em></div>
+   <div class="kpi fp-card fp-indigo"><span>Total Business Value</span><strong id="fpBusinessValue">Rs. 0</strong><em>Total purchase value + gross profit</em></div>
+   <div class="kpi fp-card fp-amber"><span>Total Expenses</span><strong id="fpExpenses">Rs. 0</strong><em>Recorded business expenses</em></div>
+   <div class="kpi fp-card fp-orange"><span>Investor Fixed Amount</span><strong id="fpInvestor">Rs. 0</strong><em>Agreed investor amount linked to purchase bills</em></div>
+   <div class="kpi fp-card fp-green"><span>Net Profit</span><strong id="fpNetProfit">Rs. 0</strong><em>Gross profit less expenses and investor amount</em></div>
+   <div class="kpi fp-card fp-teal"><span>Actual Net Amount</span><strong id="fpActualNet">Rs. 0</strong><em>Total purchase + gross profit − expenses − investor amount</em></div>
+   <div class="kpi fp-card fp-blue"><span>Warehouse Stock</span><strong id="fpStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
+   <div class="kpi fp-card fp-cyan"><span>Market Receivable</span><strong id="fpReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
+   <div class="kpi fp-card fp-violet"><span>Total Supplier + Duty Paid</span><strong id="fpSupplierPaidForInvestment">Rs. 0</strong><em>Supplier Paid + Duty Paid</em></div>
+   <div class="kpi fp-card fp-indigo"><span>Total Actual Amount in Business</span><strong id="fpLocatedTotal">Rs. 0</strong><em>Warehouse Stock + Market Receivable</em></div>
+   <div class="kpi fp-card fp-amber"><span>Remaining Supplier + Duty</span><strong id="fpSupplierRemainingForInvestment">Rs. 0</strong><em>Amount still payable to Supplier + Duty</em></div>
+   <div class="kpi fp-card fp-indigo"><span>Expected Business Amount</span><strong id="fpExpectedBusinessAmount">Rs. 0</strong><em>Total Actual Amount in Business − Remaining Supplier + Duty</em></div>
+   <div class="kpi fp-card fp-teal"><span>Net Profit</span><strong id="fpInvestmentNetProfit">Rs. 0</strong><em>Net Profit included in Expected Business Amount</em></div>
+   <div class="kpi fp-card fp-green"><span>Personal Investment</span><strong id="fpPersonalInvestment">Rs. 0</strong><em>Expected Business Amount − Net Profit</em></div>
+   <div class="kpi fp-card fp-teal"><span>Cash in Hand</span><strong id="fpCash">Rs. 0</strong><em>Current Cash account balances</em></div>
+   <div class="kpi fp-card fp-slate"><span>Bank Balance</span><strong id="fpBank">Rs. 0</strong><em>Current Bank account balances</em></div>
   </div>
-  <div class="fp-subsection">
-   <div class="sectionhead"><h2>Expenses, Investor &amp; Net Amount</h2><span class="pill">Profit calculation</span></div>
-   <div class="grid">
-    <div class="kpi fp-card fp-amber"><span>Total Expenses</span><strong id="fpExpenses">Rs. 0</strong><em>Recorded business expenses</em></div>
-    <div class="kpi fp-card fp-orange"><span>Investor Fixed Amount</span><strong id="fpInvestor">Rs. 0</strong><em>Agreed investor amount linked to purchase bills</em></div>
-    <div class="kpi fp-card fp-green"><span>Net Profit</span><strong id="fpNetProfit">Rs. 0</strong><em>Gross profit less expenses and investor amount</em></div>
-    <div class="kpi fp-card fp-teal"><span>Actual Net Amount</span><strong id="fpActualNet">Rs. 0</strong><em>Total purchase + gross profit − expenses − investor amount</em></div>
-   </div>
-  </div>
-  <div class="fp-subsection">
-   <div class="sectionhead"><h2>Where Is the Actual Net Amount?</h2><span class="pill">Current amount location</span></div>
-   <div class="grid">
-    <div class="kpi fp-card fp-blue"><span>Warehouse Stock</span><strong id="fpStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
-    <div class="kpi fp-card fp-cyan"><span>Market Receivable</span><strong id="fpReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
-    <div class="kpi fp-card fp-violet"><span>Total Supplier + Duty Paid</span><strong id="fpSupplierPaidForInvestment">Rs. 0</strong><em>Supplier Paid + Duty Paid</em></div>
-    <div class="kpi fp-card fp-indigo"><span>Total Actual Amount in Business</span><strong id="fpLocatedTotal">Rs. 0</strong><em>Warehouse Stock + Market Receivable</em></div>
-    <div class="kpi fp-card fp-amber"><span>Remaining Supplier + Duty</span><strong id="fpSupplierRemainingForInvestment">Rs. 0</strong><em>Amount still payable to Supplier + Duty</em></div>
-    <div class="kpi fp-card fp-indigo"><span>Expected Business Amount</span><strong id="fpExpectedBusinessAmount">Rs. 0</strong><em>Total Actual Amount in Business − Remaining Supplier + Duty</em></div>
-    <div class="kpi fp-card fp-teal"><span>Net Profit</span><strong id="fpInvestmentNetProfit">Rs. 0</strong><em>Net Profit included in Expected Business Amount</em></div>
-    <div class="kpi fp-card fp-green"><span>Personal Investment</span><strong id="fpPersonalInvestment">Rs. 0</strong><em>Expected Business Amount − Net Profit</em></div>
-    <div class="kpi fp-card fp-teal"><span>Cash in Hand</span><strong id="fpCash">Rs. 0</strong><em>Current Cash account balances</em></div>
-    <div class="kpi fp-card fp-slate"><span>Bank Balance</span><strong id="fpBank">Rs. 0</strong><em>Current Bank account balances</em></div>
-   </div>
-  </div>
-  <div class="fp-subsection">
-   <div class="sectionhead"><h2>Final Amount Position</h2><span class="pill">Business funds overview</span></div>
-   <div class="grid">
-    <div class="kpi"><span>Total Purchasing (Including Duty)</span><strong id="fpFinalPurchase">Rs. 0</strong><em>Net landed purchase cost after purchase returns</em></div>
-    <div class="kpi"><span>Total Purchasing (Including Duty) + Net Profit</span><strong id="fpFinalPurchaseProfit">Rs. 0</strong><em>Total landed purchasing plus net profit</em></div>
-    <div class="kpi"><span>Total Supplier + Duty Paid</span><strong id="fpFinalPaid">Rs. 0</strong><em>Supplier Paid + Duty Paid</em></div>
-    <div class="kpi"><span>Warehouse Stock</span><strong id="fpFinalStock">Rs. 0</strong><em>Unsold stock at landed cost</em></div>
-    <div class="kpi"><span>Market Receivable</span><strong id="fpFinalReceivable">Rs. 0</strong><em>Unpaid customer / shopkeeper sales</em></div>
-    <div class="kpi"><span>Personal Investment</span><strong id="fpFinalPersonalInvestment">Rs. 0</strong><em>Expected Business Amount − Net Profit</em></div>
-   </div>
-   <p class="hint">Read-only summary calculated from existing purchase, payment, stock, receivable and Financial Position records. No business entries are created or changed.</p>
+  <div hidden>
+   <span id="fpFinalPurchase"></span><span id="fpFinalPurchaseProfit"></span><span id="fpFinalPaid"></span>
+   <span id="fpFinalStock"></span><span id="fpFinalReceivable"></span><span id="fpFinalPersonalInvestment"></span>
   </div>
  </div>
- <div class="panel subpanel">
+  <div class="panel subpanel">
   <div class="sectionhead"><h2>Supplier &amp; Duty Payment Position</h2><span class="pill">Separate + Combined Summary</span></div>
   <h3 class="subpanel">Supplier Payment</h3>
   <div class="grid">
@@ -144,7 +122,6 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
    <div class="kpi"><span>Total Remaining Payable</span><strong id="fpCombinedRemaining">Rs. 0</strong><em>Remaining Supplier + Remaining Duty</em></div>
   </div>
  </div>
-
 </section>
 <section id="purchaseDashboard" class="hidden">
  <div class="grid">
