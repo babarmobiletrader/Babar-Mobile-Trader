@@ -677,6 +677,32 @@ function saveLinkedCashBank(sourceType,sourceId,split,direction,date,note){
  split.forEach(x=>{const available=direction==='out'?Math.max(0,cbAccountBalance(x.accountId)):x.amount,posted=direction==='out'?Math.min(x.amount,available):x.amount;shortfall+=Math.max(0,x.amount-posted);if(posted>0.005)cashBank.transactions.push({id:uid(),accountId:x.accountId,direction,amount:posted,date:date||today(),note,createdAt:stampNow(),sourceType,sourceId,requestedAmount:x.amount})});
  return shortfall;
 }
+function ensureIncomingCashBankLink(sourceType,sourceId,allocations,date,note){
+ if(!Array.isArray(allocations)||!allocations.length)return false;
+ let changed=false;
+ allocations.forEach(x=>{
+  const account=cashBank.accounts.find(a=>a.id===x.accountId),amount=num(x.amount);
+  if(!account||amount<=0.005)return;
+  const exists=cashBank.transactions.some(t=>t.sourceType===sourceType&&t.sourceId===sourceId&&t.accountId===x.accountId);
+  if(!exists){cashBank.transactions.push({id:uid(),accountId:x.accountId,direction:'in',amount,date:date||today(),note,createdAt:stampNow(),sourceType,sourceId,requestedAmount:amount});changed=true}
+ });
+ return changed;
+}
+function reconcileIncomingCashBankLinks(){
+ if(activeBook!=='INTERNATIONAL')return false;
+ let changed=false;
+ (db.sales||[]).forEach(s=>{
+  if(num(s.paid)>0)changed=ensureIncomingCashBankLink('sale-initial',s.id,s.cashAllocations,s.date,'Initial sale payment · '+(s.invoiceNo||s.id))||changed;
+ });
+ const groups=new Map();
+ (db.payments||[]).filter(p=>!p.reversed).forEach(p=>{
+  const batch=String(p.batchId||''),sourceType=batch?'customer-payment-batch':'customer-payment',sourceId=batch||p.id;
+  const key=sourceType+'|'+sourceId;
+  if(!groups.has(key))groups.set(key,{sourceType,sourceId,allocations:p.cashAllocations||[],date:p.date,note:'Customer payment received · '+(p.receiptNo||'Payment')});
+ });
+ groups.forEach(g=>{changed=ensureIncomingCashBankLink(g.sourceType,g.sourceId,g.allocations,g.date,g.note)||changed});
+ return changed;
+}
 function removeLinkedCashBank(sourceType,sourceId){cashBank.transactions=cashBank.transactions.filter(t=>!(t.sourceType===sourceType&&t.sourceId===sourceId))}
 function resetCashBankSplit(prefix){const panel=$(prefix+'SplitPanel');if(!panel)return;$(prefix+'SplitCashOn').checked=false;$(prefix+'SplitBankOn').checked=false;$(prefix+'SplitCashAmount').value='';$(prefix+'SplitBankAmount').value='';panel._update?.()}
 function setCashBankSplit(prefix,allocations){resetCashBankSplit(prefix);(allocations||[]).forEach(x=>{const a=cashBank.accounts.find(v=>v.id===x.accountId);if(!a)return;if(a.type==='Cash'){$(prefix+'SplitCashOn').checked=true;$(prefix+'SplitCashAmount').value=num(x.amount)}else{$(prefix+'SplitBankOn').checked=true;$(prefix+'SplitBankAccount').value=a.id;$(prefix+'SplitBankAmount').value=num(x.amount)}});$(prefix+'SplitPanel')?._update?.()}
@@ -749,6 +775,7 @@ function renderFinancialPosition(){
  const fpDifferenceEl=$('fpDifference');if(fpDifferenceEl)fpDifferenceEl.className=Math.abs(difference)<0.01?'green':'red';
 }
 function render(){
+ const cashLinksReconciled=reconcileIncomingCashBankLinks();if(cashLinksReconciled){try{localStorage.setItem(KEY,JSON.stringify(booksSnapshot()))}catch(e){}saveCloud()}
  renderCustomerSuggestions();renderShopkeeperDashboard();renderReceivables();renderCashBank();renderFinancialPosition();renderHeldMobiles();renderCashMobile();
  const t=totals(),expenses=db.expenses.reduce((a,e)=>a+num(e.amount),0),netProfit=t.profit-expenses,totalAedPurchase=Math.max(0,db.purchases.filter(p=>p.currency==='AED').reduce((a,p)=>a+num(p.price)*num(p.qty),0)-db.returns.reduce((a,r)=>{let p=db.purchases.find(x=>x.id===r.purchaseId);return a+(p&&p.currency==='AED'?num(p.price)*num(r.qty):0)},0));[['kStockCost',fmt(t.stockCost)],['kPurchase',fmt(t.purchase)],['kSales',fmt(t.sales)],['kReceived',fmt(t.received)],['kReceivable',fmt(t.receivable)],['kReturns',fmt(t.returns)],['kSupplierPaid',fmt(t.supplierPaid)],['kSupplierDue',fmt(t.supplierDue)],['kDutyCost',fmt(t.dutyCost)],['kDutyPaid',fmt(t.dutyPaid)],['kDutyDue',fmt(t.dutyDue)],['kCogs',fmt(t.cogs)],['kProfit',fmt(t.profit)],['kExpenses',fmt(expenses)],['kNetProfit',fmt(netProfit)]].forEach(([k,v])=>$(k).textContent=v);$('kAedPurchase').textContent='AED '+totalAedPurchase.toLocaleString('en-PK',{maximumFractionDigits:2});
  $('kProfit').className=t.profit>=0?'green':'red';$('kNetProfit').className=netProfit>=0?'green':'red';
