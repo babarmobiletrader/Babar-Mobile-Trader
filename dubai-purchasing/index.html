@@ -732,8 +732,8 @@ function renderFinancialPosition(){
  const bankTotal=cashBank.accounts.filter(a=>a.type==='Bank').reduce((sum,a)=>sum+cbAccountBalance(a.id),0);
  const supplierTotal=t.supplierPaid+t.supplierDue;
  const supplierAed=supplierAedSummary();
- if(!Number.isFinite(Number(db.cashBankInvestmentBaseline)))db.cashBankInvestmentBaseline=cashTotal+bankTotal;
- let cashAdjustment=0;if(activeBook==='INTERNATIONAL'){if(db.cashBankInvestmentBaseline==null||!Number.isFinite(Number(db.cashBankInvestmentBaseline)))db.cashBankInvestmentBaseline=cashTotal+bankTotal;cashAdjustment=cashTotal+bankTotal-num(db.cashBankInvestmentBaseline)}
+ const cashOpeningTotal=cashBank.accounts.reduce((sum,a)=>sum+num(a.openingBalance),0);
+ const cashAdjustment=activeBook==='INTERNATIONAL'?(cashTotal+bankTotal-cashOpeningTotal):0;
  const locatedTotal=stock+receivable+cashAdjustment;
  const totalSupplierAndDutyPaid=t.supplierPaid+t.dutyPaid;
  const remainingSupplierAndDuty=t.supplierDue+t.dutyDue;
