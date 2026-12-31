@@ -389,7 +389,17 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="/dubai-purchasing/firebase-config.js"></script>
+<script>
+window.DUBAI_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBcXH0FD0dXrNXxYMVAMUJ2C3B6YK6eVhU",
+  authDomain: "bmt-dubai-purchasing.firebaseapp.com",
+  projectId: "bmt-dubai-purchasing",
+  storageBucket: "bmt-dubai-purchasing.firebasestorage.app",
+  messagingSenderId: "110709818871",
+  appId: "1:110709818871:web:abe9d97264ca8b9a2b5af2",
+  measurementId: "G-TNVWJNV6T0"
+};
+</script>
 <div id="pkrPasswordGate" class="pkrGate hidden" role="dialog" aria-modal="true"><div class="pkrGateCard"><h2>Pakistan / PKR Book Password</h2><p>Enter the separate password to open the Pakistan / PKR Book.</p><div class="loginField"><label for="pkrBookPassword">Password</label><div class="loginPasswordWrap"><input id="pkrBookPassword" type="password" autocomplete="off" placeholder="Enter PKR Book password"><button type="button" id="togglePkrBookPassword" class="loginPasswordToggle" aria-label="Show password" aria-pressed="false" title="Show password">👁</button></div></div><div class="loginActions"><button type="button" class="primary" id="pkrBookUnlock">Unlock PKR Book</button><button type="button" id="pkrBookCancel">Cancel</button></div><div id="pkrGateStatus" class="loginStatus" role="status"></div></div></div>
 <script>
 'use strict';
